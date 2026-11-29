@@ -1,0 +1,45 @@
+/* Ciepły terminal — page geometry (v1.28). Requires tokens.css + components.css.
+   Kept apart from components on purpose: these are page-level decisions taken from the accepted review views
+   (prototypes/ds-widoki/ds.css, 2026-11-24), not component rules. A screen may override them; components may not. */
+
+.ct-page-body { margin: 0; min-height: 100vh; padding-bottom: 96px; } /* room for the toast */
+.ct-page { max-width: 1240px; margin: 0 auto; padding: var(--ct-s6) var(--ct-s5) 0; }
+
+/* page title: h1 at the name size (22px, rule 10) + one two-tone sentence instead of a subtitle (rule 6) */
+.ct-page__title { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--ct-s3) var(--ct-s5); margin: 0 0 var(--ct-s5); }
+.ct-page__title h1 { margin: 0; font: 500 var(--ct-size-name)/1.2 var(--ct-font-sans); letter-spacing: -.01em; color: var(--ct-text-strong); }
+.ct-page__title p { margin: 6px 0 0; font-size: var(--ct-size-small); }
+
+.ct-section { margin-top: var(--ct-s6); }
+.ct-gap { margin-top: var(--ct-s4); }
+.ct-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ct-s2); }
+.ct-pad { padding: var(--ct-s4) 18px; }
+
+/* main column + aside (dashboard 340px, form 320px); stacks at ≤ 1000px */
+.ct-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--ct-s5); align-items: start; }
+.ct-cols--form { grid-template-columns: minmax(0, 1fr) 320px; }
+.ct-cols__aside { position: sticky; top: var(--ct-s5); display: grid; gap: var(--ct-s4); }
+
+/* filter bar: search grows, list boxes 230px each */
+.ct-filters { display: grid; grid-template-columns: minmax(200px, 1fr) auto; gap: var(--ct-s3); margin-bottom: var(--ct-s3); }
+.ct-filters__selects { display: flex; gap: var(--ct-s2); }
+.ct-filters__selects > .ct-field { width: 230px; }
+
+/* selectable list row: checkbox column + .ct-row columns (used under .ct-listhead) */
+.ct-row--select { grid-template-columns: 28px 44px minmax(0, 1fr) auto; }
+.ct-row--select .ct-check { padding-top: 1px; }
+.ct-row--select:has(input:checked) { background: var(--ct-bg-selected); }
+
+@media (max-width: 1000px) {
+  .ct-cols, .ct-cols--form { grid-template-columns: 1fr; }
+  .ct-cols__aside { position: static; }
+}
+@media (max-width: 760px) {
+  .ct-page { padding: var(--ct-s5) var(--ct-s4) 0; }
+  .ct-filters { grid-template-columns: 1fr; }
+  .ct-filters__selects { flex-wrap: wrap; }
+  .ct-filters__selects > .ct-field { flex: 1; width: auto; min-width: 0; }
+  .ct-row--select { grid-template-columns: 28px minmax(0, 1fr); }
+  .ct-row--select > .ct-label { display: none; }
+  .ct-row--select .ct-row__side { grid-column: 2; }
+}

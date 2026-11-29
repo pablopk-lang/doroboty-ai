@@ -1,6 +1,7 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import screeningScenario from "@/features/screening/data/scenario.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
 const id = z
@@ -72,6 +73,8 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  /** Prepared screening-scenario candidate: data only, not offered in the person picker. */
+  scenarioOnly: z.boolean().optional(),
 });
 export const stages = [
   "submitted",
@@ -104,6 +107,18 @@ export const nextStages: Record<Stage, Stage[]> = {
   withdrawn: [],
   hired: [],
 };
+/**
+ * Prepared contribution card (simulated, not model output). Every quote must be a verbatim
+ * fragment of the application answer; the state schema enforces this.
+ */
+export const contributionSchema = z.object({
+  status: z.enum(["described", "unclear", "missing"]),
+  area: shortText,
+  own: z.array(text.min(1)).max(10),
+  team: z.array(text.min(1)).max(10),
+  result: z.array(text.min(1)).max(10),
+});
+export type Contribution = z.infer<typeof contributionSchema>;
 const applicationSchema = z.object({
   id,
   candidateId: id,
@@ -122,6 +137,7 @@ const applicationSchema = z.object({
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
     .max(30),
+  contribution: contributionSchema.optional(),
 });
 const draftSchema = z.object({
   candidateId: id,
@@ -170,6 +186,13 @@ export const stateSchema = z
       )
         problem("Invalid application reference");
       keys.add(key);
+      if (
+        a.contribution &&
+        [...a.contribution.own, ...a.contribution.team, ...a.contribution.result].some(
+          (quote) => !a.answer.includes(quote),
+        )
+      )
+        problem("Contribution quote is not part of the answer");
       if (a.events[0]?.stage !== "submitted" || a.events.at(-1)?.stage !== a.stage)
         problem("Invalid application history");
       for (let i = 1; i < a.events.length; i++) {
@@ -220,7 +243,7 @@ export function initialState(): State {
     version: 1,
     activePersonId: null,
     ...marketplace,
-    people,
+    people: [...people, ...screeningScenario.people],
     applications: [],
     saved: [],
     drafts: [],
@@ -244,6 +267,7 @@ export function initialState(): State {
     stage: "submitted",
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
+  state.applications.push(...z.array(applicationSchema).parse(screeningScenario.applications));
   return stateSchema.parse(state);
 }
 export function publishedJobs(state: State): JobWithCompany[] {

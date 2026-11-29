@@ -995,3 +995,30 @@ test("candidate snapshot supports custom CV and long content at desktop and mobi
     record.answer,
   );
 });
+
+test("screening shows the contribution card and shares decisions with the existing process view", async ({
+  page,
+}) => {
+  await choose(page, "Joanna Lis");
+  await page.getByRole("link", { name: "Screening", exact: true }).first().click();
+  await expect(
+    page.getByRole("heading", { name: "Screening zgłoszeń", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".ct-row")).toHaveCount(6);
+  await page.getByRole("link", { name: /Kuba Mazur/ }).click();
+  await expect(page.getByRole("heading", { name: "Co zrobił sam", exact: true })).toBeVisible();
+  await expect(page.locator(".ct-claim mark")).toHaveText(
+    "Ja uruchomiłem ewaluację i pipeline indeksowania",
+  );
+  await page.getByRole("button", { name: "Zaproś na rozmowę" }).click();
+  await expect(page.getByText("Stan: zaproszony.")).toBeVisible();
+  const axe = await new AxeBuilder({ page }).include(".screening").analyze();
+  expect(axe.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""))).toEqual(
+    [],
+  );
+  await page.reload();
+  await page.goto("/#/app/kandydaci");
+  await expect(page.getByText("Zaproszenie na rozmowę").first()).toBeVisible();
+  await page.goto("/#/auth/sign-in");
+  await expect(page.getByRole("button", { name: "Wejdź jako Kuba Mazur" })).toHaveCount(0);
+});

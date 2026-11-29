@@ -1,0 +1,373 @@
+/* Ciepły terminal — base components. Requires tokens.css.
+   Class prefix: ct-. Anatomy and usage rules: references/components.md */
+
+.ct { background: var(--ct-bg-base); color: var(--ct-text-body); font: 400 var(--ct-size-body)/var(--ct-leading) var(--ct-font-sans); -webkit-font-smoothing: antialiased; }
+.ct *, .ct *::before, .ct *::after { box-sizing: border-box; }
+.ct :where(a) { color: var(--ct-text-strong); text-underline-offset: 3px; } /* :where keeps specificity at 0,1,0 so .ct-btn on <a> wins (v1.4 fix) */
+.ct :focus-visible { outline: 2px solid var(--ct-focus); outline-offset: 2px; }
+
+/* ---------- text primitives ---------- */
+.ct-label { font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
+.ct-ix::before { content: "[ "; } .ct-ix::after { content: " ]"; }
+.ct-rule { display: flex; align-items: center; gap: var(--ct-s3); margin: 0 0 var(--ct-s3); }
+.ct-rule::after { content: ""; flex: 1; height: 1px; background: var(--ct-line); }
+.ct-two-tone { color: var(--ct-text-strong); margin: 0; }
+.ct-two-tone .ct-ctx { color: var(--ct-text-muted); }
+.ct-name { font: 500 var(--ct-size-name)/1.2 var(--ct-font-sans); letter-spacing: -.01em; color: var(--ct-text-strong); margin: 0; overflow-wrap: anywhere; }
+.ct-score { font: 400 12px/1.4 var(--ct-font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ct-text-muted); }
+.ct-score__note { text-transform: none; letter-spacing: 0; } /* "(pomocniczo)" stays lowercase */
+
+/* ---------- metrics bar ---------- */
+.ct-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--ct-border); margin: 0 0 var(--ct-s5); }
+.ct-metrics > div { padding: 14px var(--ct-s4); border-right: var(--ct-border); min-width: 0; }
+.ct-metrics > div:last-child { border-right: 0; }
+.ct-metrics b { display: block; font: 500 var(--ct-size-metric)/1 var(--ct-font-sans); letter-spacing: -.02em; color: var(--ct-text-strong); margin-bottom: var(--ct-s2); }
+
+/* ---------- list ---------- */
+.ct-list { list-style: none; margin: 0; padding: 0; }
+.ct-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: var(--ct-s3); align-items: start; padding: var(--ct-s3) 0; border-top: 1px dashed var(--ct-line); color: inherit; text-decoration: none; }
+.ct-list > li:last-child .ct-row, .ct-row:last-child { border-bottom: 1px dashed var(--ct-line); }
+a.ct-row:hover { background: var(--ct-bg-selected); }
+.ct-row[aria-current="true"], .ct-row[aria-current="page"] { background: var(--ct-bg-selected); box-shadow: inset 2px 0 0 var(--ct-text-strong); padding-left: var(--ct-s2); margin-left: calc(var(--ct-s2) * -1); }
+.ct-row__title { margin: 0; font: 500 var(--ct-size-row-title)/1.3 var(--ct-font-sans); color: var(--ct-text-strong); overflow-wrap: anywhere; }
+.ct-row__meta { margin: 3px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+.ct-row__side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+/* ---------- chip (state) ---------- */
+.ct-chip { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--ct-size-label)/1 var(--ct-font-mono); letter-spacing: .03em; padding: 5px 7px; border: var(--ct-border); border-radius: var(--ct-radius-chip); color: var(--ct-text-body); white-space: nowrap; }
+.ct-chip::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--ct-neutral-mark); }
+.ct-chip--signal { color: var(--ct-signal); border-color: color-mix(in srgb, var(--ct-signal) 45%, transparent); }
+.ct-chip--signal::before { background: var(--ct-signal); }
+.ct-chip--unclear::before { background: var(--ct-unclear); }
+/* decision chip: tinted fill sets it apart from evidence chips (outline + square) */
+.ct-chip--invite, .ct-chip--hold, .ct-chip--reject { --ct-dec: var(--ct-neutral-mark); color: var(--ct-dec); background: color-mix(in srgb, var(--ct-dec) 10%, transparent); border-color: color-mix(in srgb, var(--ct-dec) 50%, transparent); }
+.ct-chip--invite::before, .ct-chip--hold::before, .ct-chip--reject::before { background: var(--ct-dec); }
+.ct-chip--invite { --ct-dec: var(--ct-dec-invite); }
+.ct-chip--hold   { --ct-dec: var(--ct-dec-hold); }
+.ct-chip--reject { --ct-dec: var(--ct-dec-reject); }
+
+/* ---------- panel + numbered steps ---------- */
+.ct-panel { background: var(--ct-bg-raised); border: var(--ct-border); border-radius: var(--ct-radius-panel); overflow: hidden; }
+.ct-panel__head { padding: var(--ct-s4) 18px; border-bottom: var(--ct-border); }
+.ct-step + .ct-step { border-top: var(--ct-border); }
+.ct-step__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--ct-s3); padding: var(--ct-s4) 18px; border-bottom: var(--ct-border); }
+.ct-step__n { font: 400 22px/1 var(--ct-font-mono); color: var(--ct-text-muted); }
+.ct-step__title { margin: 0; font: 400 var(--ct-size-step)/1.2 var(--ct-font-sans); color: var(--ct-text-strong); }
+.ct-step__aside { margin-left: auto; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+.ct-step__aside b { color: var(--ct-text-strong); font-weight: 500; }
+.ct-step__body { padding: var(--ct-s4) 18px; }
+
+/* ---------- claim (the one highlighted statement) ---------- */
+.ct-claim { margin: 0; font: 400 var(--ct-size-claim)/1.45 var(--ct-font-sans); color: var(--ct-text-strong); quotes: "„" "”"; }
+.ct-claim q { quotes: "„" "”"; }
+.ct-claim mark { background: none; color: var(--ct-signal); font-weight: 500; }
+
+/* ---------- cells (label over value) ---------- */
+.ct-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--ct-s2); margin-top: 14px; }
+.ct-cell { border: var(--ct-border); border-radius: var(--ct-radius-tile); padding: 10px var(--ct-s3); min-width: 0; }
+.ct-cell .ct-label { display: block; margin-bottom: 6px; }
+.ct-cell__value { font: 500 var(--ct-size-body)/1.35 var(--ct-font-sans); color: var(--ct-text-strong); overflow-wrap: anywhere; }
+.ct-cell__value--missing { color: var(--ct-text-muted); font-weight: 400; }
+
+/* ---------- timeline with dotted leaders ---------- */
+.ct-timeline { list-style: none; margin: 0; padding: 0; }
+.ct-timeline li { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; font-size: var(--ct-size-small); color: var(--ct-text-body); }
+.ct-timeline li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--ct-neutral-mark); transform: translateY(-1px); }
+.ct-timeline li.is-signal::before { background: var(--ct-signal); }
+.ct-timeline .ct-dots { flex: 1; min-width: 16px; border-bottom: 1px dotted var(--ct-line); transform: translateY(-4px); }
+.ct-timeline .ct-label { white-space: nowrap; }
+
+/* ---------- empty / missing state ---------- */
+.ct-empty { border: 1px dashed var(--ct-line); border-radius: var(--ct-radius-tile); padding: 14px var(--ct-s4); }
+.ct-empty .ct-label::before { content: "● "; }
+.ct-empty p { margin: 6px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+
+/* ---------- quote block (full answer text) ---------- */
+.ct-quote { margin: 0; padding: var(--ct-s3) var(--ct-s4); border-left: 2px solid var(--ct-line); color: var(--ct-text-body); font-size: var(--ct-size-body); }
+
+/* ---------- form ---------- */
+.ct-field { display: block; }
+.ct-field > span { display: block; font-size: var(--ct-size-small); color: var(--ct-text-body); margin-bottom: 6px; }
+.ct-input, .ct-textarea { width: 100%; background: var(--ct-bg-base); color: var(--ct-text-strong); border: 0; border-radius: var(--ct-radius-field); box-shadow: var(--ct-field-ring); padding: 0 14px; height: 44px; font: 400 var(--ct-size-body)/1.5 var(--ct-font-sans); }
+.ct-textarea { height: auto; min-height: 80px; padding: var(--ct-s3) 14px; resize: vertical; }
+.ct-input::placeholder, .ct-textarea::placeholder { color: var(--ct-text-muted); }
+.ct-input:focus, .ct-textarea:focus { outline: none; box-shadow: var(--ct-field-ring-focus); }
+/* field extras + error (v1.5, human's decision 2026-11-24: errors are red, always with the "Błąd:" prefix) */
+.ct-hint { display: flex; justify-content: space-between; gap: var(--ct-s3); margin-top: 6px; font-size: 12px; color: var(--ct-text-muted); }
+.ct-field > .ct-hint { display: flex; margin: 6px 0 0; font-size: 12px; color: var(--ct-text-muted); } /* beats .ct-field > span when the hint sits inside the label */
+.ct-hint .is-num { font-family: var(--ct-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ct-field--error .ct-input, .ct-field--error .ct-textarea, .ct-field--error .ct-listbox__btn { box-shadow: inset 0 0 0 1.5px var(--ct-error), inset 3px 0 0 var(--ct-error); }
+.ct-field--error .ct-input:focus, .ct-field--error .ct-textarea:focus, .ct-field--error .ct-listbox__btn:focus { box-shadow: inset 0 0 0 2px var(--ct-error), inset 4px 0 0 var(--ct-error); }
+.ct-error { margin: 6px 0 0; font-size: var(--ct-size-small); color: var(--ct-error); }
+.ct-error::before { content: "Błąd: "; font: 500 var(--ct-size-label)/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); }
+.ct-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ct-fieldset > legend { padding: 0; margin-bottom: 10px; font-size: var(--ct-size-small); color: var(--ct-text-body); }
+.ct-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ct-s4); }
+.ct-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ct-s4); }
+
+/* ---------- buttons ---------- */
+.ct-actions { display: flex; flex-wrap: wrap; gap: var(--ct-s2); }
+/* States (v1.4): default · hover · active · focus-visible · selected (aria-pressed) · disabled.
+   Hover/active are overlays of --ct-text-strong, so they work on any surface and in both themes.
+   .is-hover / .is-active / .is-focus mirror the pseudo-classes for state specimens only. */
+.ct-btn { --btn-bg: transparent; --btn-fg: var(--ct-text-strong); --btn-bd: var(--ct-line); --btn-div: var(--ct-line);
+  display: inline-flex; align-items: stretch; height: var(--ct-control-h); padding: 0; border: 1px solid var(--btn-bd); border-radius: var(--ct-radius-button); background: var(--btn-bg); color: var(--btn-fg); font: 500 12px/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; cursor: pointer; overflow: hidden; text-decoration: none;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease; }
+.ct-btn > span { display: flex; align-items: center; padding: 0 14px; }
+.ct-btn > span + span { border-left: 1px solid var(--btn-div); }
+.ct-btn > span[aria-hidden="true"] { transition: transform .12s ease; }
+.ct-btn--primary { --btn-bg: var(--ct-action-bg); --btn-fg: var(--ct-action-text); --btn-bd: var(--ct-action-bg); --btn-div: color-mix(in srgb, var(--ct-action-text) 25%, transparent); }
+
+/* hover: 8% overlay + stronger border; primary dims toward its text color; arrow moves 2px */
+.ct-btn:where(:not(:disabled, [aria-disabled="true"], [aria-pressed="true"])):is(:hover, .is-hover) { --btn-bg: color-mix(in srgb, var(--ct-text-strong) 8%, transparent); --btn-bd: var(--ct-text-muted); }
+.ct-btn--primary:where(:not(:disabled, [aria-disabled="true"], [aria-pressed="true"])):is(:hover, .is-hover) { --btn-bg: color-mix(in srgb, var(--ct-action-bg) 86%, var(--ct-action-text)); --btn-bd: var(--btn-bg); }
+.ct-btn:where(:not(:disabled, [aria-disabled="true"])):is(:hover, .is-hover) > span[aria-hidden="true"] { transform: translateX(2px); }
+/* active (mouse down): 14% overlay, full-strength border; primary dims further */
+.ct-btn:where(:not(:disabled, [aria-disabled="true"], [aria-pressed="true"])):is(:active, .is-active) { --btn-bg: color-mix(in srgb, var(--ct-text-strong) 14%, transparent); --btn-bd: var(--ct-text-strong); }
+.ct-btn--primary:where(:not(:disabled, [aria-disabled="true"], [aria-pressed="true"])):is(:active, .is-active) { --btn-bg: color-mix(in srgb, var(--ct-action-bg) 74%, var(--ct-action-text)); --btn-bd: var(--btn-bg); }
+/* focus-visible: the global 2px outline (.ct :focus-visible); .is-focus for specimens */
+.ct-btn.is-focus { outline: 2px solid var(--ct-focus); outline-offset: 2px; }
+/* selected (toggle on, e.g. the decision taken): square marker + full-strength border. Never a decision or signal color (rule 2a). */
+.ct-btn[aria-pressed="true"] { --btn-bg: color-mix(in srgb, var(--ct-text-strong) 8%, transparent); --btn-bd: var(--ct-text-strong); cursor: default; }
+.ct-btn--primary[aria-pressed="true"] { --btn-bg: var(--ct-action-bg); --btn-bd: var(--ct-action-bg); }
+.ct-btn[aria-pressed="true"] > span:first-child::before { content: ""; width: 7px; height: 7px; margin-right: 8px; flex: none; background: currentColor; }
+/* disabled: muted text on no fill, dashed border — same for primary (a filled grey primary fell to 3.1:1). No opacity. */
+.ct-btn:disabled, .ct-btn[aria-disabled="true"] { --btn-bg: transparent; --btn-fg: var(--ct-text-muted); --btn-bd: var(--ct-line); --btn-div: var(--ct-line); border-style: dashed; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .ct-btn, .ct-btn > span { transition: none; } .ct-btn > span[aria-hidden="true"] { transform: none !important; } }
+
+/* ---------- search field (v1.20, human's decision 2026-11-24: P16 variant A — "⌕" sign enlarged to 28px (≈12px of ink, was 6.8px at 16px); v1.27: "/" shortcut removed) ---------- */
+.ct-input--sm { height: var(--ct-control-h); font-size: var(--ct-size-small); }
+.ct-search { position: relative; display: block; min-width: 0; }
+.ct-search::before { content: "⌕"; position: absolute; left: 10px; top: 50%; transform: translateY(-54%); font: 400 28px/1 var(--ct-font-mono); color: var(--ct-text-muted); pointer-events: none; }
+.ct-search .ct-input { padding-left: 40px; padding-right: 44px; }
+.ct-search__clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: none; width: 24px; height: 24px; border: 0; border-radius: var(--ct-radius-chip); background: none; color: var(--ct-text-muted); font: 400 16px/1 var(--ct-font-mono); cursor: pointer; }
+.ct-search__clear:hover { color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 8%, transparent); }
+/* with a value: show the clear button (needs a placeholder on the input). No "/" shortcut since v1.27 (WCAG 2.1.4). */
+.ct-search:has(input:not(:placeholder-shown)) .ct-search__clear { display: block; }
+
+/* ---------- pagination (v1.19, human's decision 2026-11-24: P15 pager variant A — page numbers) ---------- */
+.ct-pager { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ct-s2); margin-top: var(--ct-s4); }
+.ct-pager__info { margin-right: auto; font: 400 12px/1 var(--ct-font-mono); color: var(--ct-text-muted); font-variant-numeric: tabular-nums; }
+.ct-pager__info b { font-weight: 500; color: var(--ct-text-strong); }
+.ct-pager .ct-btn > span { padding: 0 12px; }
+.ct-pager .ct-btn[aria-current="page"] { --btn-bd: var(--ct-text-strong); --btn-bg: color-mix(in srgb, var(--ct-text-strong) 8%, transparent); cursor: default; }
+
+/* ---------- list header with bulk actions (v1.19, P15 bar variant C — actions appear in the header only when rows are selected) ---------- */
+.ct-listhead { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ct-s2) var(--ct-s3); min-height: 40px; padding: 0 0 6px; border-bottom: var(--ct-border); }
+.ct-listhead__count { margin-right: auto; font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
+.ct-listhead__actions { display: none; gap: var(--ct-s2); }
+.ct-listhead__actions .ct-btn { height: 32px; }
+.ct-listhead.has-selection .ct-listhead__count { color: var(--ct-text-strong); }
+.ct-listhead.has-selection .ct-listhead__actions { display: flex; }
+
+/* ---------- loading (v1.18, human's decision 2026-11-24: P14 variant A — pulsing skeleton) ---------- */
+.ct-skeleton { display: block; height: 12px; background: color-mix(in srgb, var(--ct-text-strong) 9%, transparent); animation: ct-pulse 1.4s ease-in-out infinite; }
+.ct-skeleton--title { height: 16px; width: 40%; }
+@keyframes ct-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .ct-skeleton { animation: none; } }
+.ct-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* status text for screen readers */
+
+/* ---------- confirmation dialog (v1.17, human's decision 2026-11-24: P13 variant A) ---------- */
+.ct-dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: var(--ct-border); border-radius: var(--ct-radius-panel); background: var(--ct-bg-raised); color: var(--ct-text-body); }
+.ct-dialog::backdrop { background: color-mix(in srgb, var(--ct-bg-base) 78%, transparent); }
+.ct-dialog__head { padding: var(--ct-s4) 18px; border-bottom: var(--ct-border); }
+.ct-dialog__head h2 { margin: 6px 0 0; font: 400 var(--ct-size-step)/1.25 var(--ct-font-sans); color: var(--ct-text-strong); }
+.ct-dialog__body { padding: var(--ct-s4) 18px; font-size: var(--ct-size-body); }
+.ct-dialog__foot { display: flex; flex-wrap: wrap; gap: var(--ct-s2); padding: var(--ct-s4) 18px; border-top: var(--ct-border); }
+.ct-dialog--inline { display: block; position: static; margin: 0; width: auto; }
+
+/* ---------- toast (v1.16, human's decision 2026-11-24: P12 variant A — inverted colours, bottom centre, 6 s) ---------- */
+.ct-toast { display: flex; align-items: center; gap: var(--ct-s4); width: min(440px, calc(100vw - 32px)); padding: 10px 10px 10px var(--ct-s4); background: var(--ct-action-bg); color: var(--ct-action-text); border-radius: var(--ct-radius-tile); font-size: var(--ct-size-small); }
+.ct-toast p { margin: 0; flex: 1; }
+.ct-toast .ct-btn { --btn-fg: var(--ct-action-text); --btn-bd: color-mix(in srgb, var(--ct-action-text) 30%, transparent); --btn-div: var(--btn-bd); height: 32px; }
+.ct-toast .ct-btn:hover { --btn-bg: color-mix(in srgb, var(--ct-action-text) 10%, transparent); --btn-bd: var(--ct-action-text); }
+.ct-toast-region { position: fixed; left: 50%; bottom: var(--ct-s5); transform: translateX(-50%); z-index: 50; }
+
+/* ---------- notice (v1.15, human's decision 2026-11-24: P11 variant A — raised card with a 3px left bar) ---------- */
+.ct-notice { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ct-s3) var(--ct-s4); padding: 14px var(--ct-s4); border: var(--ct-border); border-left: 3px solid var(--ct-text-strong); border-radius: var(--ct-radius-tile); background: var(--ct-bg-raised); }
+.ct-notice__body { flex: 1; min-width: 220px; }
+.ct-notice__body .ct-label { display: block; margin-bottom: 4px; }
+.ct-notice--error { border-left-color: var(--ct-error); }
+.ct-notice--error .ct-error { margin: 0; }
+
+/* ---------- option card (v1.14, human's decision 2026-11-24: P09 variant B — the selected card is tinted) ---------- */
+.ct-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ct-s3); }
+.ct-option { position: relative; display: flex; flex-direction: column; gap: var(--ct-s3); padding: var(--ct-s4); border: var(--ct-border); border-radius: var(--ct-radius-tile); background: var(--ct-bg-raised); cursor: pointer; }
+.ct-option:hover { border-color: var(--ct-text-muted); }
+/* selected: the whole card is tinted + 1px strong border; nothing drawn inside (same logic as the segmented control) */
+.ct-option:has(input:checked) { border-color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 8%, var(--ct-bg-raised)); }
+.ct-option:has(input:focus-visible) { outline: 2px solid var(--ct-focus); outline-offset: 2px; }
+.ct-option__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ct-s2); }
+.ct-option__title { font: 500 var(--ct-size-row-title)/1.3 var(--ct-font-sans); color: var(--ct-text-strong); }
+.ct-option__price { font: 500 var(--ct-size-metric)/1 var(--ct-font-sans); letter-spacing: -.02em; color: var(--ct-text-strong); font-variant-numeric: tabular-nums; }
+.ct-option__price small { font: 400 12px/1 var(--ct-font-mono); letter-spacing: 0; color: var(--ct-text-muted); }
+.ct-option__price--text { font-size: var(--ct-size-row-title); letter-spacing: 0; }
+.ct-option ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--ct-size-small); color: var(--ct-text-body); }
+.ct-option li::before { content: "— "; color: var(--ct-text-muted); }
+.ct-option .ct-chip { align-self: flex-start; }
+
+/* ---------- segmented control (v1.13, human's decision 2026-11-24: P08 variant B — outline + square, never filled) ---------- */
+.ct-seg { display: inline-flex; max-width: 100%; border: var(--ct-border); border-radius: var(--ct-radius-button); overflow: hidden; }
+.ct-seg button { display: inline-flex; align-items: center; gap: 6px; height: calc(var(--ct-control-h) - 2px); padding: 0 12px; border: 0; border-right: var(--ct-border); background: transparent; color: var(--ct-text-muted); font: 500 11px/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; cursor: pointer; }
+.ct-seg button:last-child { border-right: 0; }
+.ct-seg button:hover { color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 6%, transparent); }
+.ct-seg button b { font-weight: 400; opacity: .75; }
+.ct-seg button:focus-visible { outline-offset: -2px; }
+.ct-seg button[aria-pressed="true"] { color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 12%, transparent); cursor: default; }
+.ct-seg button[aria-pressed="true"] b { opacity: 1; }
+.ct-seg button[aria-pressed="true"]::before { content: ""; width: 7px; height: 7px; flex: none; background: currentColor; }
+/* the whole segment is the selected element: tinted fill edge to edge (clipped by the group's radius), strong text, square — no inner shape */
+
+/* ---------- checkbox and radio (v1.12, human's decision 2026-11-24: P07 variant A — square with a tick, round radio) ---------- */
+.ct-check { display: inline-flex; align-items: flex-start; gap: 10px; font-size: var(--ct-size-body); color: var(--ct-text-body); cursor: pointer; }
+.ct-check input { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 2px 0 0; border: 1px solid var(--ct-text-muted); border-radius: 2px; background: var(--ct-bg-base); display: grid; place-content: center; cursor: pointer; }
+.ct-check input[type="radio"] { border-radius: 50%; }
+.ct-check input:checked { background: var(--ct-text-strong); border-color: var(--ct-text-strong); }
+.ct-check input[type="checkbox"]:checked::after { content: ""; width: 8px; height: 4px; border: solid var(--ct-bg-base); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+.ct-check input[type="checkbox"]:indeterminate { background: var(--ct-text-strong); border-color: var(--ct-text-strong); }
+.ct-check input[type="checkbox"]:indeterminate::after { content: ""; width: 8px; height: 2px; background: var(--ct-bg-base); }
+.ct-check input[type="radio"]:checked { background: var(--ct-bg-base); }
+.ct-check input[type="radio"]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ct-text-strong); }
+.ct-check input:focus-visible { outline: 2px solid var(--ct-focus); outline-offset: 2px; }
+.ct-check input:disabled { border-style: dashed; cursor: not-allowed; }
+.ct-check input:disabled:checked { background: var(--ct-text-muted); border-color: var(--ct-text-muted); border-style: solid; }
+.ct-check input[type="radio"]:disabled:checked { background: var(--ct-bg-base); }
+.ct-check input[type="radio"]:disabled:checked::after { background: var(--ct-text-muted); }
+.ct-check:has(input:disabled) { color: var(--ct-text-muted); cursor: not-allowed; }
+.ct-check small { display: block; margin-top: 2px; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+.ct-checks { display: grid; gap: var(--ct-s3); }
+.ct-checks--row { display: flex; flex-wrap: wrap; gap: var(--ct-s3) var(--ct-s5); }
+
+/* ---------- listbox (v1.11, human's decision 2026-11-24: P06 variant C — own list in system style, chevron from variant A).
+   Behaviour (keyboard, focus, hidden input) lives in assets/listbox.js. ---------- */
+.ct-listbox { position: relative; }
+.ct-listbox__btn { display: flex; align-items: center; width: 100%; height: 44px; padding: 0 36px 0 14px; border: 0; border-radius: var(--ct-radius-field); box-shadow: var(--ct-field-ring); color: var(--ct-text-strong); font: 400 var(--ct-size-body)/1.5 var(--ct-font-sans); text-align: left; cursor: pointer;
+  background: var(--ct-bg-base) no-repeat; background-image: linear-gradient(45deg, transparent 50%, var(--ct-text-muted) 50%), linear-gradient(-45deg, transparent 50%, var(--ct-text-muted) 50%);
+  background-size: 5px 5px, 5px 5px; background-position: right 19px center, right 14px center; }
+.ct-listbox__btn--sm { height: var(--ct-control-h); font-size: var(--ct-size-small); }
+.ct-listbox__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-listbox__btn:focus { outline: none; box-shadow: var(--ct-field-ring-focus); }
+.ct-listbox__btn[aria-expanded="true"] { box-shadow: var(--ct-field-ring-focus); }
+.ct-listbox__btn[aria-disabled="true"] { color: var(--ct-text-muted); background-color: transparent; box-shadow: inset 0 0 0 1.5px var(--ct-line); cursor: not-allowed; }
+.ct-listbox__list { position: absolute; left: 0; top: calc(100% + 4px); min-width: 100%; width: max-content; max-width: min(400px, calc(100vw - 32px)); z-index: 20; display: none; max-height: 288px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: var(--ct-bg-raised); border: var(--ct-border); border-radius: var(--ct-radius-tile); }
+.ct-listbox__list.is-open { display: block; }
+.ct-listbox__list [role="option"] { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: var(--ct-size-body); color: var(--ct-text-body); cursor: pointer; }
+.ct-listbox__list [role="option"] + [role="option"] { border-top: 1px dashed var(--ct-line); }
+.ct-listbox__list [role="option"]::before { content: ""; width: 7px; height: 7px; flex: none; }
+.ct-listbox__list [role="option"][aria-selected="true"] { color: var(--ct-text-strong); }
+.ct-listbox__list [role="option"][aria-selected="true"]::before { background: currentColor; }
+.ct-listbox__list [role="option"].is-active { background: var(--ct-bg-selected); color: var(--ct-text-strong); box-shadow: inset 2px 0 0 var(--ct-text-muted); }
+.ct-listbox__list small { margin-left: auto; font: 400 11px/1 var(--ct-font-mono); color: var(--ct-text-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- key–value statement (v1.10, human's decision 2026-11-24: P05 variant C — label above value, 2-column grid) ---------- */
+.ct-dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ct-s4) var(--ct-s3); }
+.ct-dl > div { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.ct-dl dt { font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
+.ct-dl dd { margin: 0; font: 400 var(--ct-size-body)/1.35 var(--ct-font-mono); font-variant-numeric: tabular-nums; color: var(--ct-text-strong); overflow-wrap: anywhere; }
+.ct-dl dd.is-missing { font-family: var(--ct-font-sans); color: var(--ct-text-muted); }
+.ct-dl > .is-wide { grid-column: 1 / -1; }
+.ct-dl > .is-total { grid-column: 1 / -1; padding-top: var(--ct-s3); border-top: var(--ct-border); }
+.ct-dl > .is-total dd { font: 500 var(--ct-size-metric)/1 var(--ct-font-sans); letter-spacing: -.02em; }
+.ct-dl .ct-dots { display: none; } /* leaders belong to the timeline only */
+
+/* ---------- meter (v1.9, human's decision 2026-11-24: P04 variant A — fill in text color, never signal or decision colors) ---------- */
+.ct-meter { display: grid; gap: 6px; min-width: 120px; }
+.ct-meter__head { display: flex; justify-content: space-between; gap: var(--ct-s2); font: 400 12px/1.2 var(--ct-font-mono); color: var(--ct-text-muted); font-variant-numeric: tabular-nums; }
+.ct-meter__head b { font-weight: 500; color: var(--ct-text-strong); }
+.ct-meter__track { height: 4px; background: var(--ct-line); }
+.ct-meter__fill { display: block; height: 100%; background: var(--ct-text-strong); }
+/* unit version: counted items (e.g. 3 postings in a pack) */
+.ct-meter__units { display: flex; gap: 4px; }
+.ct-meter__units i { flex: 1; height: 8px; border: 1px solid var(--ct-text-muted); }
+.ct-meter__units i.is-used { background: var(--ct-text-strong); border-color: var(--ct-text-strong); }
+
+/* ---------- comparison (v1.21, human's decision 2026-11-24: P03b — table on desktop, one card per candidate on phones, variant B) ---------- */
+.ct-table--compare th:first-child, .ct-table--compare td:first-child { position: sticky; left: 0; z-index: 1; background: var(--ct-bg-raised); width: 150px; min-width: 130px; padding-right: var(--ct-s3); }
+.ct-table--compare td { min-width: 220px; }
+.ct-table--compare tbody tr:hover td { background: transparent; }
+.ct-compare-cards { display: none; }
+.ct-compare-card + .ct-compare-card { margin-top: var(--ct-s3); }
+.ct-compare-card .ct-panel__head { display: flex; justify-content: space-between; align-items: center; gap: var(--ct-s2); }
+.ct-compare-card .ct-panel__head .ct-name { font-size: var(--ct-size-claim); }
+.ct-compare-card dl { margin: 0; padding: var(--ct-s3) var(--ct-s4) var(--ct-s4); display: grid; gap: var(--ct-s3); }
+.ct-compare-card dt { font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
+.ct-compare-card dd { margin: 4px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-body); }
+
+/* ---------- table (v1.8, human's decision 2026-11-24: P03 desktop A + phone M3 "priority columns") ---------- */
+.ct-table-wrap { overflow-x: auto; }
+.ct-table { width: 100%; border-collapse: collapse; font-size: var(--ct-size-small); }
+.ct-table th { text-align: left; padding: 0 var(--ct-s3) var(--ct-s2); font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); border-bottom: var(--ct-border); white-space: nowrap; vertical-align: bottom; }
+.ct-table td { padding: var(--ct-s3); border-bottom: 1px dashed var(--ct-line); color: var(--ct-text-body); vertical-align: top; }
+.ct-table th:first-child, .ct-table td:first-child { padding-left: 0; }
+.ct-table th:last-child, .ct-table td:last-child { padding-right: 0; }
+.ct-table .is-num { text-align: right; font-family: var(--ct-font-mono); font-variant-numeric: tabular-nums; color: var(--ct-text-strong); white-space: nowrap; }
+.ct-table th.is-num { color: var(--ct-text-muted); }
+.ct-table tbody tr:hover td { background: var(--ct-bg-selected); }
+.ct-table__title { display: block; font: 500 var(--ct-size-row-title)/1.3 var(--ct-font-sans); color: var(--ct-text-strong); text-decoration: none; }
+a.ct-table__title:hover { text-decoration: underline; }
+.ct-table__sub { display: block; margin-top: 2px; color: var(--ct-text-muted); }
+
+/* ---------- tabs (v1.7, human's decision 2026-11-24: P02 variant B — the active tab is attached to the panel) ---------- */
+.ct-tabs { display: flex; gap: 2px; margin: 0; }
+.ct-tab { display: inline-flex; align-items: center; gap: var(--ct-s2); padding: 12px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: var(--ct-radius-tile) var(--ct-radius-tile) 0 0; background: none; font: 500 12px/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ct-text-muted); cursor: pointer; white-space: nowrap; text-decoration: none; }
+.ct-tab:hover { color: var(--ct-text-strong); }
+.ct-tab[aria-selected="true"] { position: relative; z-index: 1; color: var(--ct-text-strong); background: var(--ct-bg-raised); border-color: var(--ct-line); box-shadow: 0 1px 0 var(--ct-bg-raised); cursor: default; }
+.ct-tab:focus-visible { outline-offset: -2px; }
+.ct-tab__count { font-weight: 400; color: var(--ct-text-muted); }
+/* the panel the tabs control must follow them directly; its top-left corner squares off under the first tab */
+.ct-tabs + .ct-panel, .ct-tabs ~ .ct-panel[role="tabpanel"] { border-top-left-radius: 0; } /* v1.28: also when several panels follow the tabs */
+
+/* ---------- app bar (v1.6, human's decision 2026-11-24: P01 variant B + mobile M2) ---------- */
+.ct-topbar { display: flex; align-items: center; gap: var(--ct-s5); height: 56px; padding: 0 var(--ct-s5); border-bottom: var(--ct-border); background: var(--ct-bg-base); }
+.ct-topbar__brand { font: 500 13px/1 var(--ct-font-mono); letter-spacing: .02em; color: var(--ct-text-strong); text-decoration: none; white-space: nowrap; }
+.ct-topbar__brand span { color: var(--ct-text-muted); }
+.ct-nav { display: flex; gap: var(--ct-s1); }
+.ct-nav a { display: flex; align-items: center; height: 56px; padding: 0 10px; font: 500 var(--ct-size-label)/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); text-decoration: none; box-shadow: inset 0 -2px 0 transparent; white-space: nowrap; }
+.ct-nav a:hover { color: var(--ct-text-strong); }
+.ct-nav a[aria-current="page"] { color: var(--ct-text-strong); box-shadow: inset 0 -2px 0 var(--ct-text-strong); }
+.ct-topbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--ct-s3); font-size: var(--ct-size-small); color: var(--ct-text-body); white-space: nowrap; }
+.ct-topbar__menu { display: none; margin-left: auto; }
+/* a chip can be a link (e.g. "pakiet / 7 dni" → renewal); it stays neutral, hover only strengthens the border */
+a.ct-chip { text-decoration: none; }
+a.ct-chip:hover { border-color: var(--ct-text-muted); color: var(--ct-text-strong); }
+/* mobile menu panel (opened by .ct-topbar__menu) */
+.ct-menu { display: none; border-bottom: var(--ct-border); background: var(--ct-bg-raised); }
+.ct-menu a { display: flex; justify-content: space-between; gap: var(--ct-s3); padding: 14px var(--ct-s4); border-top: 1px dashed var(--ct-line); font: 500 12px/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ct-text-body); text-decoration: none; }
+.ct-menu a:first-child { border-top: 0; }
+.ct-menu a[aria-current="page"] { color: var(--ct-text-strong); box-shadow: inset 2px 0 0 var(--ct-text-strong); }
+.ct-menu a span + span { color: var(--ct-text-muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.ct-menu__meta { padding: 12px var(--ct-s4); border-top: var(--ct-border); font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+
+/* ---------- layout helpers ---------- */
+.ct-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 22px; align-items: start; }
+.ct-stack > * + * { margin-top: var(--ct-s4); }
+
+@media (max-width: 760px) {
+  .ct-metrics { grid-template-columns: 1fr 1fr; }
+  .ct-metrics > div:nth-child(2) { border-right: 0; }
+  .ct-metrics > div:nth-child(-n+2) { border-bottom: var(--ct-border); }
+  .ct-split { grid-template-columns: 1fr; }
+  .ct-grid-2, .ct-grid-3 { grid-template-columns: 1fr; }
+  .ct-topbar { padding: 0 var(--ct-s4); gap: var(--ct-s3); }
+  .ct-topbar .ct-nav, .ct-topbar__end { display: none; }
+  .ct-topbar__menu { display: inline-flex; }
+  .ct-tab { padding: 12px 10px; }
+  .ct-compare-table { display: none; }
+  .ct-compare-cards { display: block; }
+  .ct-dialog__foot .ct-btn { flex: 1 1 100%; justify-content: space-between; }
+  .ct-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .ct-seg button { justify-content: center; border-bottom: var(--ct-border); margin: 0 -1px -1px 0; }
+  /* table on phones (M3): first column (identifier + link) and the one .is-key column stay; .is-low cells hide;
+     the whole row opens the detail screen that shows the hidden values */
+  .ct-table:not(.ct-table--compare) thead { display: none; }
+  .ct-table:not(.ct-table--compare) tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ct-s3); padding: var(--ct-s3) 0; border-bottom: 1px dashed var(--ct-line); }
+  .ct-table:not(.ct-table--compare) td { border: 0; padding: 0; }
+  .ct-table:not(.ct-table--compare) td.is-low { display: none; }
+  .ct-table:not(.ct-table--compare) td.is-key { display: flex; align-items: center; gap: var(--ct-s2); text-align: right; }
+  .ct-table:not(.ct-table--compare) td.is-key::after { content: "›"; font: 400 18px/1 var(--ct-font-mono); color: var(--ct-text-muted); }
+  .ct-table:not(.ct-table--compare) a.ct-table__title::after { content: ""; position: absolute; inset: 0; }
+  .ct-menu.is-open { display: block; } /* only on phones: an open menu never leaks onto a wide screen */
+  .ct-row { grid-template-columns: 36px minmax(0, 1fr); }
+  .ct-row__side { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+  .ct-step__aside { margin-left: 0; width: 100%; }
+}

@@ -10,6 +10,7 @@ import {
   Bookmark,
   FileText,
   Users,
+  ListChecks,
   Building2,
   Settings,
   LayoutDashboard,
@@ -64,6 +65,7 @@ const employerNav = [
   ["/app", "Przegląd", LayoutDashboard],
   ["/app/oferty", "Moje oferty", BriefcaseBusiness],
   ["/app/kandydaci", "Kandydaci", Users],
+  ["/app/screening", "Screening", ListChecks],
   ["/app/organizacja", "Organizacja", Building2],
 ] as const;
 export function Shell() {
