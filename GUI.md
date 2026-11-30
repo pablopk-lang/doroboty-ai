@@ -1,5 +1,7 @@
 # GUI — DoRoboty.ai Poster People
 
+> **This fork (2026-11-30):** the running app uses the participant's own design system, Ciepły terminal, on every screen (`src/app/ct/`, `src/app/ct-host.css`). The Poster People guidance below is kept as course reference but is not applied. Read [docs/tasks/cieply-terminal-app-redesign.md](docs/tasks/cieply-terminal-app-redesign.md) before UI work.
+
 The required visual direction for new and changed screens is the accepted **Poster People** design system. The project instructions are [docs/design-system/README.md](docs/design-system/README.md). Read them before UI work; they define how the standalone reference is adapted to this React/TypeScript/Vite application. The previous theme reference tree and skill requirements have been removed.
 
 ## Read and preview

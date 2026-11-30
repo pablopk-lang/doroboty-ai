@@ -1,4 +1,3 @@
-import { FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import people from "./data/people.json" with { type: "json" };
 
@@ -8,6 +7,7 @@ const candidateFiles = new Map([
   ["candidate-marek", "marek-nowak-cv-v1.pdf"],
 ]);
 
+/** CV as a Ciepły terminal file attachment (`.ct-file`, v1.32); saved text falls back to a quote. */
 export function CvAttachment({
   candidateId,
   fallbackText,
@@ -25,36 +25,30 @@ export function CvAttachment({
   const source = people.find((person) => person.id === candidateId);
   // An imported custom CV must not be presented as a different prepared PDF.
   if (!filename || source?.cv !== fallbackText)
-    return preview || layout === "row" ? (
-      <div className="cv-attachment">
-        <div className="cv-file-row">
-          <FileText aria-hidden="true" size={24} />
-          <div className="cv-file-description">
-            <strong>Zapisana treść CV</strong>
-            <span>{contextLabel}</span>
+    return (
+      <div className="cv-attachment ct-stack">
+        {(preview || layout === "row") && (
+          <div className="ct-file">
+            <span className="ct-file__type">Tekst</span>
+            <div>
+              <p className="ct-file__name">Zapisana treść CV</p>
+              <p className="ct-file__meta">{contextLabel}</p>
+            </div>
           </div>
-        </div>
-        <p className="cv-text whitespace-pre-wrap text-sm leading-relaxed">{fallbackText}</p>
+        )}
+        <blockquote className="ct-quote cv-text">{fallbackText}</blockquote>
       </div>
-    ) : (
-      <p className="whitespace-pre-wrap text-sm leading-relaxed">{fallbackText}</p>
     );
   const href = `${import.meta.env.BASE_URL}cv/${filename}`;
   return (
-    <div className="cv-attachment">
-      <div className={layout === "row" ? "cv-file-row" : "space-y-4"}>
-        {layout === "row" ? (
-          <>
-            <FileText aria-hidden="true" size={24} />
-            <div className="cv-file-description">
-              <strong>{filename}</strong>
-              <span>{contextLabel} · PDF</span>
-            </div>
-          </>
-        ) : (
-          <p className="break-all text-sm text-muted-foreground">{filename} · PDF</p>
-        )}
-        <div className="flex flex-wrap gap-3">
+    <div className="cv-attachment ct-stack">
+      <div className="ct-file">
+        <span className="ct-file__type">PDF</span>
+        <div>
+          <p className="ct-file__name">{filename}</p>
+          <p className="ct-file__meta">{contextLabel}</p>
+        </div>
+        <div className="ct-file__actions">
           <a
             href={href}
             target="_blank"

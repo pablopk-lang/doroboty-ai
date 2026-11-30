@@ -1,0 +1,86 @@
+/* Screening (P1) page layout only. Colours, type and components come from src/app/ct
+   (Ciepły terminal, applied to the whole app since 2026-11-30). */
+.screening .ct-page__title {
+  margin-bottom: var(--ct-s5);
+}
+.screening .ct-page__title h1 {
+  margin: 0;
+  font: 500 var(--ct-size-name) / 1.2 var(--ct-font-sans);
+  color: var(--ct-text-strong);
+}
+.screening .ct-page__title p {
+  margin-top: 6px;
+  font-size: var(--ct-size-small);
+}
+.screening .ct-rule h2 {
+  margin: 0;
+}
+.screening-gap {
+  margin-top: var(--ct-s3);
+}
+.screening .ct-metrics + .screening-gap {
+  margin-top: var(--ct-s6);
+}
+.screening-note {
+  margin-top: var(--ct-s5);
+  font-size: var(--ct-size-small);
+}
+.screening-summary {
+  cursor: pointer;
+}
+.screening-stack {
+  display: grid;
+  gap: var(--ct-s4);
+}
+.screening-history {
+  margin: 0 0 var(--ct-s2);
+}
+.screening-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ct-s3);
+  flex-wrap: wrap;
+  margin: 0 0 var(--ct-s5);
+}
+.screening-nav__pn {
+  margin-left: auto;
+  display: flex;
+  gap: var(--ct-s2);
+}
+.screening-detail {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: var(--ct-s5);
+  align-items: start;
+}
+.screening-side {
+  position: sticky;
+  top: var(--ct-s5);
+}
+.screening-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ct-s3);
+  flex-wrap: wrap;
+}
+.screening-sub {
+  margin: 6px 0 4px;
+  font-size: var(--ct-size-small);
+}
+@media (max-width: 900px) {
+  .ct.screening {
+    padding: var(--ct-s5) var(--ct-s4);
+  }
+  .screening-detail {
+    display: flex;
+    flex-direction: column;
+  }
+  .screening-side {
+    position: static;
+    order: 2;
+  }
+  .screening-nav__pn {
+    margin-left: 0;
+  }
+}

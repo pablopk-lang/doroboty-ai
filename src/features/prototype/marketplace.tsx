@@ -1,13 +1,11 @@
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Users, MapPin, BriefcaseBusiness, Bookmark } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Search, ArrowRight, Monitor, X } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { ResponsivePanel } from "@/components/responsive-panel";
 import { SalaryFact } from "@/features/jobs/salary-fact";
 import { functionLabels } from "@/features/jobs/presentation";
-import peopleArt from "../../../docs/design-system/agent-kit/assets/people.png";
 import { CompanyLogo } from "@/features/jobs/company-logo";
 import { JobCard } from "@/features/jobs/job-card";
 import { JobFiltersForm } from "@/features/jobs/job-filters";
@@ -25,7 +23,7 @@ import type { JobWithCompany } from "@/features/jobs/types";
 import { usePrototype } from "./store";
 import { currentPerson, publishedJobs } from "./model";
 import { NotFound } from "./shell";
-import { cn } from "@/lib/utils";
+import { pl } from "@/lib/plural";
 
 function LocalMap({ jobs }: { jobs: JobWithCompany[] }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -149,97 +147,77 @@ export function JobsPage() {
     setParams(next);
   }
   const locations = [...new Set(all.flatMap((x) => x.locations))];
+  const active = Object.entries(filters).filter(([k, v]) => k !== "page" && v);
   return (
-    <>
-      <section className="pp-intro-section">
-        <div className="pp-container">
-          <div className="pp-intro-grid">
-            <div className="pp-intro-copy">
-              <h1>
-                Dobra robota.
-                <br />
-                <span>Z AI w środku.</span>
-              </h1>
-              <p>
-                Dla ludzi, którzy tworzą, wdrażają i rozwijają AI.
-                <br />
-                Znajdź rolę, w której zrobisz coś dobrego.
-              </p>
-            </div>
-            <img
-              className="pp-people-art"
-              src={peopleArt}
-              alt="Dwie osoby pracujące razem z laptopem"
-            />
-          </div>
-          <form
-            key={`${filters.query ?? ""}:${filters.location ?? ""}`}
-            className="pp-search-form"
-            onSubmit={search}
-          >
-            <label className="pp-search-field">
-              <span>
-                <Search className="pp-icon" />
-              </span>
-              <span className="sr-only">Szukaj ofert</span>
-              <input
-                name="query"
-                aria-label="Szukaj ofert"
-                maxLength={100}
-                defaultValue={filters.query ?? ""}
-                placeholder="Stanowisko, firma lub słowo kluczowe"
-              />
-            </label>
-            <label className="pp-location-field">
-              <span>
-                <MapPin className="pp-icon" />
-              </span>
-              <select
-                name="location"
-                aria-label="Lokalizacja"
-                defaultValue={filters.location ?? ""}
-              >
-                <option value="">Cała Polska</option>
-                {[...new Set([...locations, ...(filters.location ? [filters.location] : [])])].map(
-                  (x) => (
-                    <option key={x}>{x}</option>
-                  ),
-                )}
-              </select>
-            </label>
-            <Button type="submit" className="pp-search-submit">
-              Szukaj <ArrowRight className="pp-icon" />
-            </Button>
-          </form>
-          <div className="pp-category-tabs" aria-label="Kategorie ofert">
-            {(
-              [
-                ["", "Wszystkie oferty", ""],
-                ["build", "Build", "Twórz AI"],
-                ["apply", "Apply", "Wdrażaj AI"],
-                ["lead", "Lead", "Wyznaczaj kierunek"],
-              ] as const
-            ).map(([key, label, description]) => (
-              <button
-                key={key}
-                className={cn("pp-category-tab", (filters.category ?? "") === key && "pp-selected")}
-                aria-pressed={(filters.category ?? "") === key}
-                onClick={() => change("category", key)}
-              >
-                <span>
-                  <b>{label}</b>
-                  <small>{description}</small>
-                </span>
-                <span className="pp-category-count">
-                  {filterJobs(all, { ...filters, category: key || undefined }).length}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+    <div className="ct-page site-page">
+      <section className="ct-hero">
+        <span className="ct-label">Oferty pracy</span>
+        <h1>Dobra robota. Z AI w środku.</h1>
+        <p className="ct-two-tone">
+          Dla ludzi, którzy tworzą, wdrażają i rozwijają AI.{" "}
+          <span className="ct-ctx">Znajdź rolę, w której zrobisz coś dobrego.</span>
+        </p>
       </section>
-      <section className="pp-container pp-board-layout">
-        <div className="pp-filter-position">
+      <form
+        key={`${filters.query ?? ""}:${filters.location ?? ""}`}
+        className="job-search"
+        role="search"
+        onSubmit={search}
+      >
+        <label className="ct-search">
+          <span className="ct-sr-only">Szukaj ofert</span>
+          <input
+            className="ct-input"
+            name="query"
+            aria-label="Szukaj ofert"
+            maxLength={100}
+            defaultValue={filters.query ?? ""}
+            placeholder="Stanowisko, firma lub słowo kluczowe"
+          />
+        </label>
+        <label className="job-search__location">
+          <span className="ct-sr-only">Lokalizacja</span>
+          <select
+            className="ct-input app-native-select"
+            name="location"
+            aria-label="Lokalizacja"
+            defaultValue={filters.location ?? ""}
+          >
+            <option value="">Cała Polska</option>
+            {[...new Set([...locations, ...(filters.location ? [filters.location] : [])])].map(
+              (x) => (
+                <option key={x}>{x}</option>
+              ),
+            )}
+          </select>
+        </label>
+        <button type="submit" className="ct-btn ct-btn--primary">
+          <span>Szukaj</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <div className="ct-seg job-categories" role="group" aria-label="Kategorie ofert">
+        {(
+          [
+            ["", "Wszystkie oferty", "wszystkie kategorie"],
+            ["build", "Build", "twórz AI"],
+            ["apply", "Apply", "wdrażaj AI"],
+            ["lead", "Lead", "wyznaczaj kierunek"],
+          ] as const
+        ).map(([key, label, description]) => (
+          <button
+            key={key}
+            type="button"
+            title={description}
+            aria-pressed={(filters.category ?? "") === key}
+            onClick={() => change("category", key)}
+          >
+            {label} <b>{filterJobs(all, { ...filters, category: key || undefined }).length}</b>
+          </button>
+        ))}
+      </div>
+      <section className="job-board">
+        <div className="job-board__filters">
           <ResponsivePanel
             title="Filtry"
             description="Wyniki zmieniają się od razu. W każdej grupie wybierz jeden warunek."
@@ -248,40 +226,39 @@ export function JobsPage() {
             <JobFiltersForm filters={filters} onChange={change} onReset={reset} />
           </ResponsivePanel>
         </div>
-        <div className="pp-results-column">
-          <div className="pp-results-heading">
-            <div className="pp-results-title">
-              <h2 ref={resultsHeading} tabIndex={-1}>
-                Oferty pracy
-              </h2>
-              <span role="status">{jobs.length}</span>
-            </div>
-            <div className="pp-results-controls">
-              <span className="pp-sort-label">Najnowsze</span>
+        <div className="job-board__results">
+          <div className="ct-rule job-board__head">
+            <h2 className="ct-label" ref={resultsHeading} tabIndex={-1}>
+              Oferty pracy
+            </h2>
+            <span className="ct-label" role="status">
+              {jobs.length} {pl(jobs.length, "oferta", "oferty", "ofert")}
+            </span>
+          </div>
+          <div className="job-board__controls">
+            <span className="ct-label">Sortowanie: najnowsze</span>
+            <nav className="ct-seg job-views" aria-label="Widok wyników">
               <Link
-                className="pp-view-link"
                 aria-current={view === "list" ? "page" : undefined}
                 to={jobListingHref(filters)}
               >
                 Lista
               </Link>
               <Link
-                className="pp-view-link"
                 aria-current={view === "map" ? "page" : undefined}
                 to={jobListingHref(filters, 1, "map")}
               >
                 Mapa
               </Link>
-            </div>
+            </nav>
           </div>
-          {Object.entries(filters).some(([k, v]) => k !== "page" && v) && (
-            <div className="pp-active-filters">
-              {Object.entries(filters)
-                .filter(([k, v]) => k !== "page" && v)
-                .map(([key, value]) => (
+          {active.length > 0 && (
+            <div className="ct-inline job-board__tags">
+              {active.map(([key, value]) => (
+                <span className="ct-tag" key={key}>
+                  {String(value)}
                   <button
-                    className="pp-filter-chip"
-                    key={key}
+                    type="button"
                     aria-label={`Usuń filtr: ${value}`}
                     ref={(element) => {
                       if (element) chipButtons.current.set(key, element);
@@ -289,11 +266,12 @@ export function JobsPage() {
                     }}
                     onClick={() => removeFilter(key)}
                   >
-                    {String(value)} <X className="pp-icon" />
+                    ×
                   </button>
-                ))}
-              <button className="pp-text-button" onClick={reset}>
-                Wyczyść
+                </span>
+              ))}
+              <button type="button" className="ct-btn app-btn--sm" onClick={reset}>
+                <span>Wyczyść</span>
               </button>
             </div>
           )}
@@ -302,27 +280,30 @@ export function JobsPage() {
               <LocalMap jobs={jobs} />
             ) : (
               <>
-                <div className="pp-job-list">
+                <ul className="ct-list">
                   {pagination.items.map((job) => (
-                    <JobCard key={job.id} job={job} saved={savedIds?.has(job.id)} />
+                    <li key={job.id}>
+                      <JobCard job={job} saved={savedIds?.has(job.id)} />
+                    </li>
                   ))}
-                </div>
+                </ul>
                 <JobPagination pagination={pagination} filters={filters} />
               </>
             )
           ) : (
-            <div className="pp-empty-state">
-              <span className="pp-empty-mark">
-                <Search className="pp-icon" />
-              </span>
-              <h3>Brak ofert dla tych filtrów</h3>
+            <div className="ct-empty">
+              <span className="ct-label">Brak ofert dla tych filtrów</span>
               <p>Wyczyść część kryteriów i spróbuj ponownie.</p>
-              <Button onClick={reset}>Pokaż wszystkie oferty</Button>
+              <div className="ct-actions ct-gap">
+                <button type="button" className="ct-btn" onClick={reset}>
+                  <span>Pokaż wszystkie oferty</span>
+                </button>
+              </div>
             </div>
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -333,13 +314,22 @@ export function JobPage() {
     const target =
       location.hash === "#role" ? "role" : location.hash === "#employer" ? "employer" : null;
     if (!target) return;
-    // Run after the shell's route focus handling, including direct deep links.
-    const frame = requestAnimationFrame(() => {
-      const section = document.getElementById(target);
-      section?.focus({ preventScroll: true });
-      section?.scrollIntoView({ behavior: "instant", block: "start" });
+    // Run after the shell's route focus handling, including direct deep links, and after the local
+    // Geist fonts have loaded: a font swap after scrolling would move the section under the app bar.
+    let frame = 0;
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        const section = document.getElementById(target);
+        section?.focus({ preventScroll: true });
+        section?.scrollIntoView({ behavior: "instant", block: "start" });
+      });
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [location.hash, location.key, slug]);
   const { state, run } = usePrototype();
   const person = currentPerson(state);
@@ -353,57 +343,38 @@ export function JobPage() {
     .filter((x) => x.id !== job.id)
     .sort((a, b) => Number(b.category === job.category) - Number(a.category === job.category))
     .slice(0, 3);
+  const published = new Intl.DateTimeFormat("pl-PL").format(new Date(job.publishedAt));
   return (
-    <article className="pp-offer-page pp-container pp-offer-main">
-      <nav className="pp-offer-breadcrumb" aria-label="Powrót do ofert">
-        <BackLink to="/oferty">Wróć do ofert</BackLink>
-        <span>{job.company.name}</span>
-      </nav>
-      <div className="pp-offer-grid">
-        <header className="pp-offer-hero">
-          <div className="pp-offer-identity">
+    <article className="ct-page site-page offer-page">
+      <BackLink to="/oferty" current={job.company.name}>
+        Oferty
+      </BackLink>
+      <div className="offer-grid">
+        <header className="ct-hero offer-hero">
+          <div className="offer-hero__identity">
             <CompanyLogo company={job.company} />
-            <div>
-              <Link className="pp-offer-company-link" to={`/firmy/${job.company.slug}`}>
-                {job.company.name}
-                <ArrowUpRight className="pp-icon" />
-              </Link>
-              <p className="pp-offer-date">
-                Opublikowano {new Intl.DateTimeFormat("pl-PL").format(new Date(job.publishedAt))}
-              </p>
-            </div>
-            <span className="pp-offer-category">{categoryLabels[job.category]}</span>
+            <span className="ct-label">
+              <Link to={`/firmy/${job.company.slug}`}>{job.company.name}</Link> /{" "}
+              {categoryLabels[job.category]} / opublikowano {published}
+            </span>
           </div>
           <h1>{job.title}</h1>
-          <div className="pp-offer-key-facts">
-            <span>
-              <MapPin className="pp-icon" />
-              {job.locations.join(" / ")}
+          <p className="ct-two-tone">
+            {job.summary}{" "}
+            <span className="ct-ctx">
+              {job.locations.join(" / ")} · {remoteLabels[job.remoteStatus]} ·{" "}
+              <span>{seniorityLabels[job.seniority]}</span> · {functionLabels[job.function]}
             </span>
-            <span>
-              <Monitor className="pp-icon" />
-              {remoteLabels[job.remoteStatus]}
-            </span>
-            <span>
-              <BriefcaseBusiness className="pp-icon" />
-              {seniorityLabels[job.seniority]}
-            </span>
-          </div>
-          <div className="pp-offer-skill-row">
-            <span>{functionLabels[job.function]}</span>
-          </div>
-          <div className="pp-offer-hero-bottom">
-            <span>{job.summary}</span>
-          </div>
+          </p>
         </header>
-        <aside className="pp-offer-sidebar">
-          <div className="pp-offer-action-card">
-            <div className="pp-offer-pay">
-              <p className="pp-offer-eyebrow">Wynagrodzenie</p>
+        <aside className="offer-aside">
+          <div className="ct-panel">
+            <div className="ct-panel__head offer-pay">
+              <span className="ct-label">Wynagrodzenie</span>
               <SalaryFact job={job} />
             </div>
-            <h2 className="sr-only">Konkrety</h2>
-            <dl className="pp-offer-terms">
+            <h2 className="ct-sr-only">Konkrety</h2>
+            <dl className="ct-dl offer-terms">
               {[
                 ["Forma współpracy", contractLabels[job.contract]],
                 ["Tryb pracy", remoteLabels[job.remoteStatus]],
@@ -416,15 +387,15 @@ export function JobPage() {
                 </div>
               ))}
             </dl>
-            <div className="pp-offer-actions">
+            <div className="ct-pad offer-actions">
               {person?.role === "candidate" ? (
-                <>
+                <div className="ct-actions">
                   <Link
-                    className={buttonVariants()}
+                    className="ct-btn ct-btn--primary"
                     to={submitted ? `/app/aplikacje/${submitted.id}` : `/aplikuj/${job.slug}`}
                   >
-                    {submitted ? "Zobacz swoją aplikację" : "Aplikuj"}
-                    <ArrowRight />
+                    <span>{submitted ? "Zobacz swoją aplikację" : "Aplikuj"}</span>
+                    <span aria-hidden="true">→</span>
                   </Link>
                   <Button
                     variant="outline"
@@ -432,71 +403,72 @@ export function JobPage() {
                     aria-pressed={saved}
                     onClick={() => run({ type: "toggle_saved", jobId: job.id })}
                   >
-                    <Bookmark className={cn(saved && "fill-current")} />
-                    Zapisz ofertę
+                    {saved ? "Zapisana" : "Zapisz ofertę"}
                   </Button>
-                </>
+                </div>
               ) : !person ? (
                 <Link
-                  className={buttonVariants()}
+                  className="ct-btn ct-btn--primary"
                   to={`/auth/sign-in?audience=candidate&next=${encodeURIComponent(`/aplikuj/${job.slug}`)}`}
                 >
-                  Wybierz osobę i aplikuj
+                  <span>Wybierz osobę i aplikuj</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               ) : (
-                <p>Aplikacje są dostępne z profilu kandydata.</p>
+                <p className="offer-note">Aplikacje są dostępne z profilu kandydata.</p>
               )}
-              <p>Prototyp: aplikacja zostaje w tym przeglądarkowym scenariuszu.</p>
+              <p className="offer-note">
+                Prototyp: aplikacja zostaje w tym przeglądarkowym scenariuszu.
+              </p>
             </div>
           </div>
         </aside>
-        <div className="pp-offer-description">
-          <nav className="pp-offer-section-nav" aria-label="Sekcje oferty">
+        <div className="offer-body">
+          <nav className="ct-crumbs offer-sections" aria-label="Sekcje oferty">
             <Link to={{ pathname: `/oferty/${job.slug}`, hash: "#role" }}>O roli</Link>
             <Link to={{ pathname: `/oferty/${job.slug}`, hash: "#employer" }}>O firmie</Link>
           </nav>
-          <div className="pp-offer-reading">
-            <section id="role" tabIndex={-1} className="pp-offer-section">
-              <h2>O roli</h2>
-              <JobDescription description={job.description} />
-            </section>
-          </div>
+          <section id="role" tabIndex={-1} className="offer-section">
+            <div className="ct-rule">
+              <h2 className="ct-label">
+                <span className="ct-ix">01</span> O roli
+              </h2>
+            </div>
+            <JobDescription description={job.description} />
+          </section>
+          <section id="employer" tabIndex={-1} className="offer-section">
+            <div className="ct-rule">
+              <h2 className="ct-label">
+                <span className="ct-ix">02</span> O firmie
+              </h2>
+            </div>
+            <div className="offer-employer">
+              <CompanyLogo company={job.company} />
+              <div>
+                <h3 className="ct-row__title">{job.company.name}</h3>
+                <p className="offer-employer__copy">{job.company.description}</p>
+                <Link className="ct-btn" to={`/firmy/${job.company.slug}`}>
+                  <span>Oferty tej firmy</span>
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
-        <section className="pp-offer-employer" id="employer" tabIndex={-1}>
-          <div className="pp-employer-top">
-            <CompanyLogo company={job.company} />
-            <div>
-              <p className="pp-offer-eyebrow">Poznaj firmę</p>
-              <h2>{job.company.name}</h2>
-            </div>
-          </div>
-          <div className="pp-employer-copy">
-            <div>
-              <p>{job.company.description}</p>
-              <Link
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-                to={`/firmy/${job.company.slug}`}
-              >
-                Oferty tej firmy <ArrowRight />
-              </Link>
-            </div>
-            <img src={peopleArt} alt="" />
-          </div>
-        </section>
       </div>
       {related.length > 0 && (
-        <section className="pp-offer-related">
-          <div className="pp-offer-related-heading">
-            <h2>Może też Cię zainteresować</h2>
-            <Link to="/oferty">
-              Wszystkie oferty <ArrowRight className="pp-icon" />
-            </Link>
+        <section className="ct-section" aria-labelledby="offer-related">
+          <div className="ct-rule">
+            <h2 className="ct-label" id="offer-related">
+              <span className="ct-ix">03</span> Może też Cię zainteresować
+            </h2>
           </div>
-          <div className="pp-job-list">
+          <ul className="ct-list">
             {related.map((x) => (
-              <JobCard key={x.id} job={x} />
+              <li key={x.id}>
+                <JobCard job={x} />
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
     </article>
@@ -510,55 +482,54 @@ export function CompanyPage() {
   if (!company) return <NotFound />;
   const jobs = publishedJobs(state).filter((x) => x.companyId === company.id);
   return (
-    <article className="mx-auto max-w-[1360px] px-5 py-14 lg:px-8 lg:py-20">
-      <div className="grid gap-8 pb-12 shadow-[var(--gui-divider-bottom-shadow)] lg:grid-cols-[1fr_320px]">
-        <div>
+    <article className="ct-page site-page company-page">
+      <div className="ct-cols">
+        <header className="ct-hero company-hero">
           <CompanyLogo company={company} size="large" />
-          <h1 className="mt-3 text-4xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-5xl">
-            {company.name}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed">{company.summary}</p>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {company.description}
+          <h1>{company.name}</h1>
+          <p className="ct-two-tone">
+            {company.summary} <span className="ct-ctx">{company.description}</span>
           </p>
-        </div>
-        <dl className="h-fit rounded-xl bg-muted/35 p-6 text-sm">
-          <div className="flex gap-2">
-            <MapPin className="size-5" />
-            <div>
-              <dt className="font-medium">Lokalizacja</dt>
-              <dd className="mt-1 text-muted-foreground">{company.location}</dd>
+        </header>
+        <aside className="ct-panel company-facts">
+          <dl className="ct-dl">
+            <div className="is-wide">
+              <dt>Lokalizacja</dt>
+              <dd>{company.location}</dd>
             </div>
-          </div>
-          <div className="mt-5 flex gap-2">
-            <Users className="size-5" />
-            <div>
-              <dt className="font-medium">Wielkość</dt>
-              <dd className="mt-1 text-muted-foreground">{company.sizeLabel}</dd>
+            <div className="is-wide">
+              <dt>Wielkość</dt>
+              <dd>{company.sizeLabel}</dd>
             </div>
-          </div>
+          </dl>
           {/^https?:\/\//i.test(company.websiteUrl) && (
-            <a
-              className="mt-6 inline-flex items-center gap-2 font-medium text-[var(--gui-link)] hover:underline"
-              href={company.websiteUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Strona firmy <ArrowUpRight className="size-4" />
-            </a>
+            <div className="ct-pad">
+              <a className="ct-btn" href={company.websiteUrl} target="_blank" rel="noreferrer">
+                <span>Strona firmy ↗</span>
+              </a>
+            </div>
           )}
-        </dl>
+        </aside>
       </div>
-      <section className="py-12">
-        <h2 className="text-2xl font-semibold">Otwarte role</h2>
+      <section className="ct-section" aria-labelledby="company-jobs">
+        <div className="ct-rule">
+          <h2 className="ct-label" id="company-jobs">
+            Otwarte role
+          </h2>
+        </div>
         {jobs.length > 0 ? (
-          <div className="mt-7 pp-job-list">
+          <ul className="ct-list">
             {jobs.map((job) => (
-              <JobCard key={job.id} job={job} />
+              <li key={job.id}>
+                <JobCard job={job} />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
-          <p className="mt-5 text-lg">Ta firma nie ma teraz aktywnych ofert.</p>
+          <div className="ct-empty">
+            <span className="ct-label">Brak aktywnych ofert</span>
+            <p>Ta firma nie ma teraz aktywnych ofert.</p>
+          </div>
         )}
       </section>
     </article>

@@ -34,10 +34,11 @@ export function RecruitingApplication({ application }: { application: Applicatio
             <>
               <p className="record-caption">Notatka zapisze się w historii po zmianie etapu.</p>
               <div className="record-actions">
-                {availableStages.map((stage) => (
+                {availableStages.map((stage, index) => (
                   <Button
                     key={stage}
-                    variant={stage === "rejected" ? "outline" : "default"}
+                    // one filled button per screen (rule 8): the first forward step
+                    variant={index === 0 && stage !== "rejected" ? "default" : "outline"}
                     onClick={() => {
                       if (run({ type: "stage", applicationId: application.id, stage, note })) {
                         setNote("");
@@ -60,7 +61,7 @@ export function RecruitingApplication({ application }: { application: Applicatio
       >
         {availableStages.length > 0 ? (
           <>
-            <h3>
+            <h3 className="ct-label">
               <label htmlFor="recruiting-note">Notatka rekrutacyjna</label>
             </h3>
             <p className="record-caption" id="recruiting-note-hint">

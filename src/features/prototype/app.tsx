@@ -17,6 +17,7 @@ import {
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import { ScreeningList, ScreeningDetail } from "@/features/screening/screening";
 function AppRoutes() {
   return (
     <Routes>
@@ -130,6 +131,22 @@ function AppRoutes() {
           element={
             <RequireRole role="employer">
               <ApplicationDetail employer />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/screening"
+          element={
+            <RequireRole role="employer">
+              <ScreeningList />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/screening/:id"
+          element={
+            <RequireRole role="employer">
+              <ScreeningDetail />
             </RequireRole>
           }
         />

@@ -1,5 +1,6 @@
 import type { JobFilters } from "./types";
 import { contractLabels, functionLabels, remoteLabels, seniorityLabels } from "./presentation";
+/** Filter groups as Ciepły terminal fieldsets with checkboxes (`.ct-fieldset`, `.ct-check`). */
 export function JobFiltersForm({
   filters,
   onChange,
@@ -10,11 +11,11 @@ export function JobFiltersForm({
   onReset: () => void;
 }) {
   return (
-    <div className="pp-filter-panel">
-      <div className="pp-filter-heading">
-        <h2>Po Twojemu</h2>
-        <button className="pp-text-button" onClick={onReset}>
-          Wyczyść
+    <div className="job-filters">
+      <div className="ct-rule job-filters__head">
+        <h2 className="ct-label">Po Twojemu</h2>
+        <button type="button" className="ct-btn app-btn--sm" onClick={onReset}>
+          <span>Wyczyść</span>
         </button>
       </div>
       {(
@@ -25,18 +26,20 @@ export function JobFiltersForm({
           ["function", "Funkcja", functionLabels],
         ] as const
       ).map(([key, label, options]) => (
-        <fieldset className="pp-filter-group" key={key}>
+        <fieldset className="ct-fieldset job-filters__group" key={key}>
           <legend>{label}</legend>
-          {Object.entries(options).map(([value, text]) => (
-            <label key={value}>
-              <input
-                type="checkbox"
-                checked={filters[key] === value}
-                onChange={() => onChange(key, filters[key] === value ? "" : value)}
-              />
-              {text}
-            </label>
-          ))}
+          <div className="ct-checks">
+            {Object.entries(options).map(([value, text]) => (
+              <label className="ct-check" key={value}>
+                <input
+                  type="checkbox"
+                  checked={filters[key] === value}
+                  onChange={() => onChange(key, filters[key] === value ? "" : value)}
+                />
+                {text}
+              </label>
+            ))}
+          </div>
         </fieldset>
       ))}
     </div>

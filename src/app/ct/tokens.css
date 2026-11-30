@@ -1,0 +1,90 @@
+/* Ciepły terminal — design tokens.
+   Dark theme is the default; add .ct-light (or data-ct-theme="light") on a wrapper for the light theme.
+   Status of each value: see references/visual-system.md (measured / proposed).
+   Fonts: Geist + Geist Mono (OFL, Google Fonts or npm `geist`, latin-ext verified with Polish glyphs). */
+
+.ct, .ct-root {
+  /* surfaces */
+  --ct-bg-base:      #0C0C0B; /* screen + text fields (measured, Griffin) */
+  --ct-bg-raised:    #1A1918; /* cards, panels (measured, Griffin) */
+  --ct-bg-selected:  #141413; /* selected list row (proposed) */
+  --ct-line:         #363533; /* borders, separators (measured, Griffin) */
+  --ct-field-line:   #6F6C67; /* text-field boundary only (v1.22): 3.36:1 raised · 3.74:1 base (WCAG 1.4.11 needs 3:1) */
+
+  /* text — every pair checked >= 4.5:1 on base and raised */
+  --ct-text-strong:  #F9F5EF; /* 18.02:1 on base */
+  --ct-text-body:    #D4CFC6; /* 12.62:1 on base */
+  --ct-text-muted:   #959089; /* 6.18:1 base, 5.54:1 raised, 5.82:1 selected */
+
+  /* meaning — ONE signal color, reserved */
+  --ct-signal:       #85EDA5; /* ONLY "contribution described". 13.66:1 on base */
+  --ct-unclear:      #E8C36A; /* only as a 7px square, never as text color in dark theme */
+  --ct-neutral-mark: #959089; /* square for "missing / neutral" */
+
+  /* decisions — ONLY on the decision chip, after the recruiter decided (v1.2) */
+  --ct-dec-invite:   #A9DC76; /* zaproszony. Lime, not mint: kept apart from --ct-signal. 11.02:1 raised */
+  --ct-dec-hold:     #F2A65A; /* wstrzymany. 8.68:1 raised */
+  --ct-dec-reject:   #F4806E; /* odrzucony. 6.82:1 raised */
+
+  /* errors (v1.5) — same value as reject today, own name so they can diverge */
+  --ct-error:        #F4806E; /* field ring, left bar, error text. 7.60 base · 6.82 raised */
+
+  /* actions */
+  --ct-action-bg:    #F9F5EF; /* one primary action per screen (measured, Griffin submit) */
+  --ct-action-text:  #1A1918;
+  --ct-focus:        #F9F5EF;
+
+  /* type */
+  --ct-font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ct-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ct-size-label: 11px;   --ct-track-label: .07em;
+  --ct-size-small: 13px;
+  --ct-size-body: 14px;
+  --ct-size-row-title: 15px;
+  --ct-size-claim: 17px;
+  --ct-size-step: 20px;
+  --ct-size-name: 22px;
+  --ct-size-metric: 28px;
+  --ct-size-display: 40px; /* v1.32: H1 of a public page only (.ct-hero); never inside a working screen (rule 10) */
+  --ct-leading: 1.5;
+
+  /* geometry */
+  --ct-radius-panel: 12px;
+  --ct-radius-tile: 8px;
+  --ct-radius-button: 8px;
+  --ct-radius-field: 4px;
+  --ct-radius-chip: 4px;
+  --ct-radius-row: 0;
+  --ct-border: 1px solid var(--ct-line);
+  --ct-field-ring: inset 0 0 0 1.5px var(--ct-field-line);
+  --ct-field-ring-focus: inset 0 0 0 1.5px var(--ct-focus);
+  --ct-shadow: none;
+
+  /* spacing scale */
+  --ct-s1: 4px; --ct-s2: 8px; --ct-s3: 12px; --ct-s4: 16px; --ct-s5: 24px; --ct-s6: 40px;
+  --ct-control-h: 40px;
+}
+
+.ct-light, [data-ct-theme="light"] {
+  --ct-bg-base:      #F0EFEB; /* measured, Enerblock paper */
+  --ct-bg-raised:    #FFFFFF;
+  --ct-bg-selected:  #F7F6F3;
+  --ct-line:         #C9C6C0;
+  --ct-field-line:   #858184; /* 3.84:1 white · 3.34:1 base (v1.22) */
+  --ct-text-strong:  #0C0B11; /* measured, Enerblock ink */
+  --ct-text-body:    #2E2930;
+  --ct-text-muted:   #6E6A70; /* 4.61:1 on base, 5.30:1 on white — do not lighten */
+  --ct-signal:       #0F7A47; /* 4.69:1 on base, 5.39:1 on white; mint fails (1.25:1) */
+  --ct-unclear:      #8A5A00;
+  --ct-neutral-mark: #6E6A70;
+  --ct-dec-invite:   #3D6B12; /* 5.51 base, 4.82 on its tint */
+  --ct-dec-hold:     #94420A; /* 6.00 base, 5.19 on its tint */
+  --ct-dec-reject:   #B3261E; /* 5.68 base, 4.86 on its tint */
+  --ct-error:        #B3261E; /* 5.68 base · 6.54 white */
+  --ct-action-bg:    #0C0B11;
+  --ct-action-text:  #FFFFFF;
+  --ct-focus:        #0C0B11;
+  /* re-declared so the rings pick up light values even when .ct-light sits below .ct */
+  --ct-field-ring: inset 0 0 0 1.5px var(--ct-field-line);
+  --ct-field-ring-focus: inset 0 0 0 1.5px var(--ct-focus);
+}

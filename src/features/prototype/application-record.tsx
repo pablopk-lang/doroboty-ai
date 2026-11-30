@@ -5,6 +5,7 @@ import { RecordSheet } from "@/components/record-sheet";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { stageLabels, type Application, type Stage } from "./model";
+import { decisionOf } from "@/features/screening/screening";
 
 type RecordEvent = { stage: Stage; at: string; note?: string };
 const dateFormat = new Intl.DateTimeFormat("pl-PL", {
@@ -37,34 +38,37 @@ export function ApplicationRecord({
   const title = candidate ? application.jobTitle : application.candidateName;
   const context = candidate ? application.candidateName : application.jobTitle;
   const submitted = history[0];
+  const decision = decisionOf(application.stage);
   return (
     <article className="recruiting-record">
       <header className="recruiting-header">
-        <nav aria-label="Ścieżka nawigacji" className="record-breadcrumb">
-          <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"}>
-            {candidate ? "Moje aplikacje" : "Kandydaci"}
-          </BackLink>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{title}</span>
-        </nav>
-        <h1>{title}</h1>
-        <div className="record-meta">
-          <span>
-            {context} · {companyName}
-          </span>
-          <span className="record-stage" tabIndex={-1} ref={statusRef}>
+        <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"} current={title}>
+          {candidate ? "Moje aplikacje" : "Kandydaci"}
+        </BackLink>
+        <div className="ct-page__title">
+          <div>
+            <h1>{title}</h1>
+            <p className="ct-two-tone record-meta">
+              {context} · {companyName}{" "}
+              {submitted && (
+                <span className="ct-ctx">
+                  · złożona{" "}
+                  <time dateTime={submitted.at}>{dateFormat.format(new Date(submitted.at))}</time>
+                </span>
+              )}{" "}
+              <MatchScore score={application.score} />
+            </p>
+          </div>
+          <span
+            className={`ct-chip record-stage${decision && decision.tone !== "neutral" ? ` ct-chip--${decision.tone}` : ""}`}
+            tabIndex={-1}
+            ref={statusRef}
+          >
             {stageLabels[application.stage]}
           </span>
-          <MatchScore score={application.score} />
-          {submitted && (
-            <span>
-              Złożona:{" "}
-              <time dateTime={submitted.at}>{dateFormat.format(new Date(submitted.at))}</time>
-            </span>
-          )}
         </div>
       </header>
-      <div className="recruiting-layout">
+      <div className="ct-cols recruiting-layout">
         <RecordSheet
           label={candidate ? "Twoja wysłana aplikacja" : "Materiały kandydata"}
           sections={[
@@ -73,8 +77,8 @@ export function ApplicationRecord({
               label: "Odpowiedź",
               content: (
                 <>
-                  <h3>Przesłana aplikacja</h3>
-                  <p>{application.answer}</p>
+                  <h3 className="ct-label">Przesłana aplikacja</h3>
+                  <blockquote className="ct-quote">{application.answer}</blockquote>
                 </>
               ),
             },
@@ -83,7 +87,7 @@ export function ApplicationRecord({
               label: "CV",
               content: (
                 <>
-                  <h3>CV z momentu aplikowania</h3>
+                  <h3 className="ct-label">CV z momentu aplikowania</h3>
                   <CvAttachment
                     candidateId={application.candidateId}
                     fallbackText={application.cv}
@@ -98,21 +102,31 @@ export function ApplicationRecord({
         >
           {children}
         </RecordSheet>
-        <aside className="recruiting-margin" aria-label="Historia i podsumowanie">
-          <section aria-labelledby="process-heading">
-            <h2 id="process-heading">Historia procesu</h2>
-            <ProcessTimeline
-              items={history.map((event, index) => ({
-                id: `${index}-${event.at}`,
-                title: stageLabels[event.stage],
-                dateTime: event.at,
-                content: event.note || undefined,
-              }))}
-            />
+        <aside className="ct-cols__aside recruiting-margin" aria-label="Historia i podsumowanie">
+          <section className="ct-panel" aria-labelledby="process-heading">
+            <div className="ct-panel__head">
+              <h2 className="ct-label" id="process-heading">
+                Historia procesu
+              </h2>
+            </div>
+            <div className="ct-pad">
+              <ProcessTimeline
+                items={history.map((event, index) => ({
+                  id: `${index}-${event.at}`,
+                  title: stageLabels[event.stage],
+                  dateTime: event.at,
+                  content: event.note || undefined,
+                }))}
+              />
+            </div>
           </section>
-          <section className="record-summary" aria-labelledby="summary-heading">
-            <h2 id="summary-heading">Podsumowanie</h2>
-            <p>{application.summary}</p>
+          <section className="ct-panel record-summary" aria-labelledby="summary-heading">
+            <div className="ct-panel__head">
+              <h2 className="ct-label" id="summary-heading">
+                Podsumowanie
+              </h2>
+            </div>
+            <p className="ct-pad">{application.summary}</p>
           </section>
         </aside>
       </div>

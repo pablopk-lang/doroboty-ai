@@ -1,9 +1,8 @@
 import { Link } from "react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { jobListingHref, paginationNumbers, type paginateJobs } from "@/features/jobs/pagination";
 import type { JobFilters } from "@/features/jobs/types";
 
+/** Pager (`.ct-pager`): range + total on the left, previous / pages / next; unavailable stays disabled. */
 export function JobPagination({
   pagination,
   filters,
@@ -14,68 +13,50 @@ export function JobPagination({
   const { page, totalPages, total, start, end } = pagination;
   if (!total) return null;
   return (
-    <div className="pp-pagination">
-      <p className="pp-page-summary" data-job-page-summary>
-        Oferty {start}–{end} z {total}
+    <div className="ct-pager">
+      <p className="ct-pager__info" data-job-page-summary>
+        Oferty{" "}
+        <b>
+          {start}–{end}
+        </b>{" "}
+        z {total}
       </p>
       {totalPages > 1 && (
-        <nav aria-label="Strony ofert" className="flex items-center gap-[var(--gui-space-xs)]">
+        <nav aria-label="Strony ofert" className="ct-inline">
           {page > 1 ? (
-            <Link
-              rel="prev"
-              to={jobListingHref(filters, page - 1)}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              <ChevronLeft aria-hidden="true" /> Poprzednia
+            <Link rel="prev" to={jobListingHref(filters, page - 1)} className="ct-btn">
+              <span>← Poprzednia</span>
             </Link>
           ) : (
-            <Button variant="outline" size="sm" disabled>
-              <ChevronLeft aria-hidden="true" /> Poprzednia
-            </Button>
+            <span className="ct-btn" aria-disabled="true">
+              <span>← Poprzednia</span>
+            </span>
           )}
-          <span className="text-sm sm:hidden">
-            <span className="sr-only">Strona </span>
-            {page} / {totalPages}
-          </span>
-          <div className="hidden items-center gap-[var(--gui-space-xxs)] sm:flex">
-            {paginationNumbers(page, totalPages).map((number, index) =>
-              number === "ellipsis" ? (
-                <span
-                  key={`ellipsis-${index}`}
-                  className="px-[var(--gui-space-xs)] text-muted-foreground"
-                  aria-hidden="true"
-                >
-                  …
-                </span>
-              ) : (
-                <Link
-                  key={number}
-                  to={jobListingHref(filters, number)}
-                  aria-label={`Strona ${number}`}
-                  aria-current={page === number ? "page" : undefined}
-                  className={buttonVariants({
-                    variant: page === number ? "default" : "ghost",
-                    className: "pp-page-button",
-                    size: "icon-sm",
-                  })}
-                >
-                  {number}
-                </Link>
-              ),
-            )}
-          </div>
+          {paginationNumbers(page, totalPages).map((number, index) =>
+            number === "ellipsis" ? (
+              <span key={`ellipsis-${index}`} className="ct-label" aria-hidden="true">
+                …
+              </span>
+            ) : (
+              <Link
+                key={number}
+                to={jobListingHref(filters, number)}
+                aria-label={`Strona ${number}`}
+                aria-current={page === number ? "page" : undefined}
+                className="ct-btn"
+              >
+                <span>{number}</span>
+              </Link>
+            ),
+          )}
           {page < totalPages ? (
-            <Link
-              rel="next"
-              to={jobListingHref(filters, page + 1)}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              Następna <ChevronRight aria-hidden="true" />
+            <Link rel="next" to={jobListingHref(filters, page + 1)} className="ct-btn">
+              <span>Następna →</span>
             </Link>
           ) : (
-            <Button variant="outline" size="sm" disabled>
-              Następna <ChevronRight aria-hidden="true" />
-            </Button>
+            <span className="ct-btn" aria-disabled="true">
+              <span>Następna →</span>
+            </span>
           )}
         </nav>
       )}

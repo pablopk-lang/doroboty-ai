@@ -1,0 +1,267 @@
+{
+  "people": [
+    {
+      "id": "employer-plainsight",
+      "role": "employer",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "name": "Joanna Lis",
+      "headline": "Rekruterka · Plain Sight",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "",
+      "exampleScore": 0,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-kuba",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Kuba Mazur",
+      "headline": "ML Engineer · Wyszukiwanie w dokumentach",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Kuba Mazur — Machine Learning Engineer (mid). Obszar ostatniego projektu: wyszukiwanie w dokumentach. CV przykładowe, syntetyczne.",
+      "exampleScore": 82,
+      "exampleSummary": "Zbudowałem komponent indeksowania i ewaluacji wyszukiwarki dokumentów, integrując go z istniejącym API zespołu."
+    },
+    {
+      "id": "candidate-natalia",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Natalia Wróbel",
+      "headline": "ML Engineer · Wyszukiwarka",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Natalia Wróbel — Machine Learning Engineer (mid). Obszar ostatniego projektu: wyszukiwarka. CV przykładowe, syntetyczne.",
+      "exampleScore": 83,
+      "exampleSummary": "Mam doświadczenie we wdrażaniu wyszukiwania semantycznego i doskonaleniu rozwiązań AI na podstawie wyników ewaluacji."
+    },
+    {
+      "id": "candidate-aleksandra",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Aleksandra Kaczmarek",
+      "headline": "ML Engineer · Katalog produktów",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Aleksandra Kaczmarek — Machine Learning Engineer (mid). Obszar ostatniego projektu: katalog produktów. CV przykładowe, syntetyczne.",
+      "exampleScore": 74,
+      "exampleSummary": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: katalog produktów."
+    },
+    {
+      "id": "candidate-piotr",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Piotr Szymański",
+      "headline": "ML Engineer · Dokumenty operacyjne",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Piotr Szymański — Machine Learning Engineer (senior). Obszar ostatniego projektu: dokumenty operacyjne. CV przykładowe, syntetyczne.",
+      "exampleScore": 73,
+      "exampleSummary": "Chodzi o projekt z obszaru: dokumenty operacyjne."
+    },
+    {
+      "id": "candidate-ewa",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Ewa Dąbrowska",
+      "headline": "ML Engineer · Katalog produktów",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Ewa Dąbrowska — Machine Learning Engineer (mid). Obszar ostatniego projektu: katalog produktów. CV przykładowe, syntetyczne.",
+      "exampleScore": 80,
+      "exampleSummary": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: katalog produktów."
+    },
+    {
+      "id": "candidate-michal",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Michał Lewandowski",
+      "headline": "ML Engineer · Planowanie dostaw",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Michał Lewandowski — Machine Learning Engineer (senior). Obszar ostatniego projektu: planowanie dostaw. CV przykładowe, syntetyczne.",
+      "exampleScore": 80,
+      "exampleSummary": "Chodzi o projekt z obszaru: planowanie dostaw."
+    }
+  ],
+  "applications": [
+    {
+      "id": "screening-app-000001",
+      "candidateId": "candidate-kuba",
+      "jobId": "20000000-0000-4000-8000-000000000006",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "jobTitle": "Machine Learning Engineer",
+      "candidateName": "Kuba Mazur",
+      "cv": "Kuba Mazur — Machine Learning Engineer (mid). Obszar ostatniego projektu: wyszukiwanie w dokumentach. CV przykładowe, syntetyczne.",
+      "answer": "Zrobiliśmy wyszukiwanie w dokumentach. Ja uruchomiłem ewaluację i pipeline indeksowania.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 82,
+      "summary": "Zbudowałem komponent indeksowania i ewaluacji wyszukiwarki dokumentów, integrując go z istniejącym API zespołu.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-06T09:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Wyszukiwanie w dokumentach",
+        "own": ["Ja uruchomiłem ewaluację i pipeline indeksowania."],
+        "team": ["Zrobiliśmy wyszukiwanie w dokumentach."],
+        "result": []
+      }
+    },
+    {
+      "id": "screening-app-000004",
+      "candidateId": "candidate-natalia",
+      "jobId": "20000000-0000-4000-8000-000000000006",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "jobTitle": "Machine Learning Engineer",
+      "candidateName": "Natalia Wróbel",
+      "cv": "Natalia Wróbel — Machine Learning Engineer (mid). Obszar ostatniego projektu: wyszukiwarka. CV przykładowe, syntetyczne.",
+      "answer": "Uczestniczyłem w projekcie wyszukiwarki. Prezentowałem demo i robiłem część promptów.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 83,
+      "summary": "Mam doświadczenie we wdrażaniu wyszukiwania semantycznego i doskonaleniu rozwiązań AI na podstawie wyników ewaluacji.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-07T09:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "unclear",
+        "area": "Wyszukiwarka",
+        "own": ["Prezentowałem demo i robiłem część promptów."],
+        "team": ["Uczestniczyłem w projekcie wyszukiwarki."],
+        "result": []
+      }
+    },
+    {
+      "id": "screening-app-027914",
+      "candidateId": "candidate-aleksandra",
+      "jobId": "20000000-0000-4000-8000-000000000006",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "jobTitle": "Machine Learning Engineer",
+      "candidateName": "Aleksandra Kaczmarek",
+      "cv": "Aleksandra Kaczmarek — Machine Learning Engineer (mid). Obszar ostatniego projektu: katalog produktów. CV przykładowe, syntetyczne.",
+      "answer": "Chodzi o projekt z obszaru: katalog produktów. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 74,
+      "summary": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: katalog produktów.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-08T09:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Katalog produktów",
+        "own": ["Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych"],
+        "team": ["warstwę interfejsu robił zespół."],
+        "result": []
+      }
+    },
+    {
+      "id": "screening-app-027524",
+      "candidateId": "candidate-piotr",
+      "jobId": "20000000-0000-4000-8000-000000000006",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "jobTitle": "Machine Learning Engineer",
+      "candidateName": "Piotr Szymański",
+      "cv": "Piotr Szymański — Machine Learning Engineer (senior). Obszar ostatniego projektu: dokumenty operacyjne. CV przykładowe, syntetyczne.",
+      "answer": "Chodzi o projekt z obszaru: dokumenty operacyjne. Odpowiadałem za integrację modelu i analizę błędów. Nie prowadziłem całego projektu. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 73,
+      "summary": "Chodzi o projekt z obszaru: dokumenty operacyjne.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-26T09:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Dokumenty operacyjne",
+        "own": ["Odpowiadałem za integrację modelu i analizę błędów."],
+        "team": [
+          "Nie prowadziłem całego projektu.",
+          "Zakres wdrożenia był szerszy niż moja praca."
+        ],
+        "result": []
+      }
+    },
+    {
+      "id": "screening-app-031887",
+      "candidateId": "candidate-ewa",
+      "jobId": "20000000-0000-4000-8000-000000000006",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "jobTitle": "Machine Learning Engineer",
+      "candidateName": "Ewa Dąbrowska",
+      "cv": "Ewa Dąbrowska — Machine Learning Engineer (mid). Obszar ostatniego projektu: katalog produktów. CV przykładowe, syntetyczne.",
+      "answer": "Chodzi o projekt z obszaru: katalog produktów. Prowadziłem demo dla użytkowników. Kod komponentu i testy powstały po stronie inżynierów. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 80,
+      "summary": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: katalog produktów.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-26T09:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Katalog produktów",
+        "own": ["Prowadziłem demo dla użytkowników."],
+        "team": ["Kod komponentu i testy powstały po stronie inżynierów."],
+        "result": []
+      }
+    },
+    {
+      "id": "screening-app-031665",
+      "candidateId": "candidate-michal",
+      "jobId": "20000000-0000-4000-8000-000000000006",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "jobTitle": "Machine Learning Engineer",
+      "candidateName": "Michał Lewandowski",
+      "cv": "Michał Lewandowski — Machine Learning Engineer (senior). Obszar ostatniego projektu: planowanie dostaw. CV przykładowe, syntetyczne.",
+      "answer": "Chodzi o projekt z obszaru: planowanie dostaw. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 80,
+      "summary": "Chodzi o projekt z obszaru: planowanie dostaw.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-29T09:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Planowanie dostaw",
+        "own": ["Zbierałem uwagi do prototypu i porządkowałem przykłady."],
+        "team": ["Nie miałem odpowiedzialności za utrzymanie."],
+        "result": []
+      }
+    }
+  ]
+}

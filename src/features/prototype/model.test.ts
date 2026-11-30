@@ -20,6 +20,32 @@ function submitted() {
     "application-anna",
   );
 }
+describe("screening scenario (contribution card)", () => {
+  it("seeds six prepared applications whose quotes come verbatim from the answer", () => {
+    const s = initialState();
+    const scenario = s.applications.filter((a) => a.id.startsWith("screening-"));
+    expect(scenario).toHaveLength(6);
+    for (const a of scenario) {
+      expect(a.contribution).toBeDefined();
+      for (const quote of [...a.contribution!.own, ...a.contribution!.team])
+        expect(a.answer).toContain(quote);
+    }
+    expect(s.people.filter((p) => p.scenarioOnly)).toHaveLength(6);
+  });
+  it("rejects a contribution quote that is not part of the answer", () => {
+    const s = initialState();
+    const app = s.applications.find((a) => a.contribution)!;
+    app.contribution!.own = ["Zdanie, którego nie ma w odpowiedzi."];
+    expect(stateSchema.safeParse(s).success).toBe(false);
+  });
+  it("lets the scenario employer invite through review", () => {
+    let s = as(initialState(), "employer-plainsight");
+    const applicationId = "screening-app-000001";
+    s = transition(s, { type: "stage", applicationId, stage: "reviewed", note: "" }, time);
+    s = transition(s, { type: "stage", applicationId, stage: "interview_invited", note: "" }, time);
+    expect(s.applications.find((a) => a.id === applicationId)?.stage).toBe("interview_invited");
+  });
+});
 describe("coherent browser scenario", () => {
   it("requires approval and prevents duplicate applications", () => {
     const s = as(initialState(), "candidate-anna");
@@ -33,7 +59,7 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications.filter((a) => a.jobId === s.jobs[0].id)).toHaveLength(1);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();

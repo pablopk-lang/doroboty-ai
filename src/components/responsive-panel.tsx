@@ -1,6 +1,6 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { pl } from "@/lib/plural";
 import {
   Dialog,
   DialogContent,
@@ -35,12 +35,11 @@ export function ResponsivePanel({
   if (!mobile) return children;
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline" className="pp-filter-button" />}>
-        <SlidersHorizontal className="pp-icon" />
+      <DialogTrigger render={<Button variant="outline" className="filter-panel__open" />}>
         {title}
       </DialogTrigger>
-      <DialogContent className="pp-filter-dialog pp-dialog" showCloseButton={false}>
-        <div className="pp-dialog-heading">
+      <DialogContent className="filter-panel" showCloseButton={false}>
+        <div className="filter-panel__head">
           <DialogTitle>{title}</DialogTitle>
           <DialogClose
             render={<Button variant="outline" size="icon-sm" aria-label="Zamknij filtry" />}
@@ -48,10 +47,12 @@ export function ResponsivePanel({
             ×
           </DialogClose>
         </div>
-        <DialogDescription className="pp-filter-help">{description}</DialogDescription>
-        <div className="pp-filter-scroll">{children}</div>
-        <div className="pp-filter-dialog-footer">
-          <DialogClose render={<Button />}>Pokaż {resultCount} ofert</DialogClose>
+        <DialogDescription className="filter-panel__help">{description}</DialogDescription>
+        <div className="filter-panel__scroll">{children}</div>
+        <div className="filter-panel__foot">
+          <DialogClose render={<Button />}>
+            Pokaż {resultCount} {pl(resultCount, "ofertę", "oferty", "ofert")}
+          </DialogClose>
         </div>
       </DialogContent>
     </Dialog>
