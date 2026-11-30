@@ -16,6 +16,7 @@ import { currentPerson, jobSchema } from "./model";
 import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
+import { pl } from "@/lib/plural";
 
 export function EmployerJobs() {
   const { state } = usePrototype();
@@ -32,36 +33,38 @@ export function EmployerJobs() {
       >
         Moje oferty
       </PageTitle>
-      <div className="space-y-4">
-        {jobs.length ? (
-          jobs.map((job) => (
-            <article key={job.id} className="prototype-panel">
-              <div className="flex flex-wrap justify-between gap-4">
-                <div>
-                  <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`/app/oferty/${job.id}`}
-                  >
-                    {job.title}
-                  </Link>
-                  <p className="mt-3 text-muted-foreground">
-                    {state.applications.filter((x) => x.jobId === job.id).length} aplikacji ·{" "}
-                    {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
-                  </p>
+      {jobs.length ? (
+        <ul className="ct-list">
+          {jobs.map((job, index) => {
+            const count = state.applications.filter((x) => x.jobId === job.id).length;
+            return (
+              <li key={job.id}>
+                <div className="ct-row">
+                  <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
+                  <div>
+                    <h2 className="ct-row__title">
+                      <Link to={`/app/oferty/${job.id}`}>{job.title}</Link>
+                    </h2>
+                    <p className="ct-row__meta ct-two-tone">
+                      {count} {pl(count, "aplikacja", "aplikacje", "aplikacji")}{" "}
+                      <span className="ct-ctx">
+                        · {job.publicationStatus === "published" ? "opublikowana" : "szkic"}
+                      </span>
+                    </p>
+                  </div>
+                  <div className="ct-row__side">
+                    <Link to={`/oferty/${job.slug}`} className="ct-btn app-btn--sm">
+                      <span>Zobacz ofertę</span>
+                    </Link>
+                  </div>
                 </div>
-                <Link
-                  to={`/oferty/${job.slug}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                >
-                  Zobacz ofertę
-                </Link>
-              </div>
-            </article>
-          ))
-        ) : (
-          <Empty>Nie masz jeszcze ofert. Dodaj pierwszą ofertę.</Empty>
-        )}
-      </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <Empty label="Brak ofert">Nie masz jeszcze ofert. Dodaj pierwszą ofertę.</Empty>
+      )}
     </>
   );
 }
@@ -138,7 +141,12 @@ export function EmployerJobEditor() {
   return (
     <>
       <PageTitle>{existing ? "Edytuj ofertę" : "Nowa oferta"}</PageTitle>
-      <form className="prototype-form" onSubmit={publish}>
+      <form className="ct-panel prototype-form app-form" onSubmit={publish}>
+        <div className="ct-rule">
+          <h2 className="ct-label">
+            <span className="ct-ix">01</span> Opis
+          </h2>
+        </div>
         <Field label="Nazwa stanowiska">
           <Input
             required
@@ -177,13 +185,14 @@ export function EmployerJobEditor() {
           </Button>
         </div>
         {generated && (
-          <section className="prototype-panel">
-            <h2 className="mb-4">Propozycja opisu</h2>
-            <p className="whitespace-pre-wrap">{generated}</p>
+          <section className="ct-stack job-proposal" aria-labelledby="job-proposal-title">
+            <h3 className="ct-label" id="job-proposal-title">
+              Propozycja opisu
+            </h3>
+            <blockquote className="ct-quote">{generated}</blockquote>
             <Button
               type="button"
               variant="outline"
-              className="mt-5"
               onClick={() => {
                 setDescription(generated);
                 if (!summary) setSummary(source.slice(0, 180));
@@ -218,7 +227,12 @@ export function EmployerJobEditor() {
             }}
           />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="ct-rule">
+          <h2 className="ct-label">
+            <span className="ct-ix">02</span> Warunki
+          </h2>
+        </div>
+        <div className="ct-grid-2">
           {(
             [
               ["category", "Kategoria", categoryLabels, existing?.category ?? "build"],
@@ -245,14 +259,19 @@ export function EmployerJobEditor() {
               defaultValue={existing?.locations.join(" / ") ?? "Warszawa"}
             />
           </Field>
-          <Field label="Wynagrodzenie od (PLN brutto / mies.)">
+          <Field label="Wynagrodzenie od (zł brutto / mies., opcjonalnie)">
             <Input name="salaryMin" type="number" min="0" defaultValue={existing?.salaryMin} />
           </Field>
-          <Field label="Wynagrodzenie do (PLN brutto / mies.)">
+          <Field label="Wynagrodzenie do (zł brutto / mies., opcjonalnie)">
             <Input name="salaryMax" type="number" min="0" defaultValue={existing?.salaryMax} />
           </Field>
         </div>
-        <label className="flex items-start gap-3">
+        <div className="ct-rule">
+          <h2 className="ct-label">
+            <span className="ct-ix">03</span> Publikacja
+          </h2>
+        </div>
+        <label className="ct-check app-check">
           <Checkbox
             checked={approved}
             onCheckedChange={setApproved}
@@ -261,13 +280,15 @@ export function EmployerJobEditor() {
           <span>Zatwierdzam treść oferty do publikacji.</span>
         </label>
         {error && (
-          <p role="alert" className="error-message">
+          <p role="alert" className="ct-error">
             {error}
           </p>
         )}
-        <Button type="submit" disabled={!approved}>
-          Opublikuj ofertę
-        </Button>
+        <div className="ct-actions">
+          <Button type="submit" disabled={!approved}>
+            Opublikuj ofertę
+          </Button>
+        </div>
       </form>
     </>
   );
@@ -292,18 +313,24 @@ export function CompanyEditor() {
   return (
     <>
       <PageTitle>Twoja organizacja</PageTitle>
-      <form className="prototype-panel prototype-form" onSubmit={save}>
+      <form className="ct-panel prototype-form app-form" onSubmit={save}>
         <Field label="Nazwa firmy">
           <Input name="name" required maxLength={200} defaultValue={company.name} />
         </Field>
         <Field label="Opis firmy">
           <Textarea name="description" maxLength={12000} defaultValue={company.description} />
         </Field>
-        <Button type="submit">Zapisz dane firmy</Button>
-        {message && <p role="status">{message}</p>}
-        <Link className="text-[var(--gui-link)]" to={`/firmy/${company.slug}`}>
-          Zobacz profil firmy
-        </Link>
+        <div className="ct-actions">
+          <Button type="submit">Zapisz dane firmy</Button>
+          <Link className="ct-btn" to={`/firmy/${company.slug}`}>
+            <span>Zobacz profil firmy</span>
+          </Link>
+        </div>
+        {message && (
+          <p role="status" className="form-status">
+            {message}
+          </p>
+        )}
       </form>
     </>
   );

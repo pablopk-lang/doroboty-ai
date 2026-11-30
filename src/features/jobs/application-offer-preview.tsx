@@ -1,27 +1,29 @@
-import { ChevronDown, MapPin } from "lucide-react";
 import { CompanyLogo } from "./company-logo";
 import { JobDescription } from "./job-description";
 import { SalaryFact } from "./salary-fact";
 import { categoryLabels, remoteLabels, seniorityLabels } from "./presentation";
 import type { JobWithCompany } from "./types";
 
+/** The offer beside the application form: panel with pay, statement and a collapsible description. */
 export function ApplicationOfferPreview({ job }: { job: JobWithCompany }) {
   return (
-    <aside className="record-sheet application-offer" aria-labelledby="application-offer-title">
-      <p className="application-eyebrow">Oferta, na którą aplikujesz</p>
-      <div className="application-company">
-        <CompanyLogo company={job.company} />
-        <span>{job.company.name}</span>
-      </div>
-      <h2 id="application-offer-title">{job.title}</h2>
-      <p className="application-location">
-        <MapPin size={16} aria-hidden="true" />
-        {job.locations.join(" / ")}
-      </p>
-      <div className="application-pay">
+    <aside className="ct-panel application-offer" aria-labelledby="application-offer-title">
+      <div className="ct-panel__head application-offer__head">
+        <span className="ct-label">Oferta, na którą aplikujesz</span>
+        <div className="application-offer__identity">
+          <CompanyLogo company={job.company} />
+          <div>
+            <h2 className="ct-row__title" id="application-offer-title">
+              {job.title}
+            </h2>
+            <p className="ct-row__meta">
+              {job.company.name} · {job.locations.join(" / ")}
+            </p>
+          </div>
+        </div>
         <SalaryFact job={job} />
       </div>
-      <dl className="application-offer-facts">
+      <dl className="ct-dl">
         <div>
           <dt>Tryb pracy</dt>
           <dd>{remoteLabels[job.remoteStatus]}</dd>
@@ -35,14 +37,13 @@ export function ApplicationOfferPreview({ job }: { job: JobWithCompany }) {
           <dd>{categoryLabels[job.category]}</dd>
         </div>
       </dl>
-      <p className="application-offer-summary">{job.summary}</p>
-      <details className="application-description">
-        <summary>
-          Pełny opis oferty
-          <ChevronDown size={16} aria-hidden="true" />
-        </summary>
-        <JobDescription description={job.description} compact />
-      </details>
+      <div className="ct-pad ct-stack">
+        <p className="application-offer__summary">{job.summary}</p>
+        <details className="application-description">
+          <summary className="ct-label">Pełny opis oferty</summary>
+          <JobDescription description={job.description} compact />
+        </details>
+      </div>
     </aside>
   );
 }

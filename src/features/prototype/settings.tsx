@@ -49,13 +49,20 @@ export function SettingsPage() {
   return (
     <>
       <PageTitle>Ustawienia prototypu</PageTitle>
-      <section className="prototype-panel prototype-form">
-        <h2>Dane scenariusza</h2>
-        <p>
-          Zmiany są zapisane tylko w tej przeglądarce. Wysłanie linku innej osobie nie przenosi
-          Twoich danych. Eksport pozwala przekazać scenariusz lub zachować kopię przed resetem.
+      <section className="ct-panel prototype-form app-form" aria-labelledby="settings-data">
+        <div className="ct-rule">
+          <h2 className="ct-label" id="settings-data">
+            <span className="ct-ix">01</span> Dane scenariusza
+          </h2>
+        </div>
+        <p className="ct-two-tone">
+          Zmiany są zapisane tylko w tej przeglądarce.{" "}
+          <span className="ct-ctx">
+            Wysłanie linku innej osobie nie przenosi Twoich danych. Eksport pozwala przekazać
+            scenariusz lub zachować kopię przed resetem.
+          </span>
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="ct-actions">
           <Button
             variant="outline"
             onClick={() => downloadText("doroboty-scenariusz.json", serializeState(state))}
@@ -82,22 +89,33 @@ export function SettingsPage() {
               Pobierz poprzedni zapis
             </Button>
           )}
+          <Button variant="outline" onClick={() => setPending("reset")}>
+            Resetuj scenariusz
+          </Button>
         </div>
-        <Button variant="destructive" onClick={() => setPending("reset")}>
-          Resetuj scenariusz
-        </Button>
         {error && (
-          <p className="error-message" role="alert">
+          <p className="ct-error" role="alert">
             {error}
           </p>
         )}
-        {message && <p role="status">{message}</p>}
+        {message && (
+          <p role="status" className="form-status">
+            {message}
+          </p>
+        )}
       </section>
-      <section className="prototype-panel prototype-form mt-6">
-        <h2>O prototypie</h2>
-        <p>
-          Wybór osoby zastępuje logowanie. Propozycje AI, Match Score i podsumowania odtwarzają
-          przygotowany scenariusz; nie oceniają kompetencji. Używaj przykładowych danych i CV.
+      <section className="ct-panel prototype-form app-form ct-gap" aria-labelledby="settings-about">
+        <div className="ct-rule">
+          <h2 className="ct-label" id="settings-about">
+            <span className="ct-ix">02</span> O prototypie
+          </h2>
+        </div>
+        <p className="ct-two-tone">
+          Wybór osoby zastępuje logowanie.{" "}
+          <span className="ct-ctx">
+            Propozycje AI, Match Score i podsumowania odtwarzają przygotowany scenariusz; nie
+            oceniają kompetencji. Używaj przykładowych danych i CV.
+          </span>
         </p>
       </section>
       <ConfirmDialog
@@ -116,9 +134,12 @@ export function SettingsPage() {
 }
 export function PrivacyPage() {
   return (
-    <section className="prototype-section max-w-4xl">
-      <h1>Prywatność prototypu</h1>
-      <div className="mt-6 space-y-5">
+    <section className="ct-page site-page">
+      <section className="ct-hero">
+        <span className="ct-label">Prywatność</span>
+        <h1>Prywatność prototypu</h1>
+      </section>
+      <div className="ct-prose ct-section">
         <p>
           Ta wersja służy do ćwiczeń i testów interfejsu. Nie wpisuj prawdziwych danych osobowych
           ani poufnych informacji.

@@ -83,7 +83,7 @@ a.ct-row:hover { background: var(--ct-bg-selected); }
 .ct-empty p { margin: 6px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
 
 /* ---------- quote block (full answer text) ---------- */
-.ct-quote { margin: 0; padding: var(--ct-s3) var(--ct-s4); border-left: 2px solid var(--ct-line); color: var(--ct-text-body); font-size: var(--ct-size-body); }
+.ct-quote { margin: 0; padding: var(--ct-s3) var(--ct-s4); border-left: 2px solid var(--ct-line); color: var(--ct-text-body); font-size: var(--ct-size-body); overflow-wrap: anywhere; }
 
 /* ---------- form ---------- */
 .ct-field { display: block; }
@@ -150,6 +150,7 @@ a.ct-row:hover { background: var(--ct-bg-selected); }
 .ct-pager__info { margin-right: auto; font: 400 12px/1 var(--ct-font-mono); color: var(--ct-text-muted); font-variant-numeric: tabular-nums; }
 .ct-pager__info b { font-weight: 500; color: var(--ct-text-strong); }
 .ct-pager .ct-btn > span { padding: 0 12px; }
+.ct-pager__gap { display: inline-flex; align-items: center; gap: var(--ct-s2); } /* v1.31 (issue 17): "…" wraps together with the last page */
 .ct-pager .ct-btn[aria-current="page"] { --btn-bd: var(--ct-text-strong); --btn-bg: color-mix(in srgb, var(--ct-text-strong) 8%, transparent); cursor: default; }
 
 /* ---------- list header with bulk actions (v1.19, P15 bar variant C — actions appear in the header only when rows are selected) ---------- */
@@ -235,6 +236,9 @@ a.ct-row:hover { background: var(--ct-bg-selected); }
 .ct-check input[type="radio"]:disabled:checked::after { background: var(--ct-text-muted); }
 .ct-check:has(input:disabled) { color: var(--ct-text-muted); cursor: not-allowed; }
 .ct-check small { display: block; margin-top: 2px; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+/* v1.31 (issue 15): the text-less checkbox of the list header and of a selectable row gets a 28×28 hit area;
+   padding + negative margin, so the 16px square and the layout do not move (WCAG 2.5.8) */
+.ct-listhead > .ct-check, .ct-row--select > .ct-check { padding: 6px; margin: -6px; }
 .ct-checks { display: grid; gap: var(--ct-s3); }
 .ct-checks--row { display: flex; flex-wrap: wrap; gap: var(--ct-s3) var(--ct-s5); }
 
@@ -292,6 +296,7 @@ a.ct-row:hover { background: var(--ct-bg-selected); }
 .ct-compare-card dl { margin: 0; padding: var(--ct-s3) var(--ct-s4) var(--ct-s4); display: grid; gap: var(--ct-s3); }
 .ct-compare-card dt { font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
 .ct-compare-card dd { margin: 4px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-body); }
+.ct-compare-card dd.ct-cell__value--missing { color: var(--ct-text-muted); } /* v1.30: "nie podano" stays muted in the phone card, as in the table (rule 9) */
 
 /* ---------- table (v1.8, human's decision 2026-11-24: P03 desktop A + phone M3 "priority columns") ---------- */
 .ct-table-wrap { overflow-x: auto; }
@@ -371,3 +376,101 @@ a.ct-chip:hover { border-color: var(--ct-text-muted); color: var(--ct-text-stron
   .ct-row__side { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
   .ct-step__aside { margin-left: 0; width: 100%; }
 }
+
+/* =====================================================================
+   v1.32 — public pages and app-wide pieces, added for the whole-app redesign of the DoRoboty.ai prototype
+   (decision 2026-11-30-q3.3-cala-aplikacja-cieply-terminal.md). Not yet reviewed as P-variants by the human.
+   ===================================================================== */
+
+/* ---------- public page header (hero): the only place for --ct-size-display ---------- */
+.ct-hero { padding: var(--ct-s6) 0 var(--ct-s5); border-bottom: var(--ct-border); }
+.ct-hero > .ct-label { display: block; margin-bottom: var(--ct-s4); }
+.ct-hero h1 { margin: 0; max-width: 22ch; font: 500 var(--ct-size-display)/1.1 var(--ct-font-sans); letter-spacing: -.02em; color: var(--ct-text-strong); text-wrap: balance; overflow-wrap: anywhere; }
+.ct-hero p { margin: var(--ct-s4) 0 0; max-width: 60ch; font-size: var(--ct-size-claim); line-height: 1.45; }
+.ct-hero .ct-actions { margin-top: var(--ct-s5); }
+
+/* ---------- avatar: initials of a person or a company; never a color, never a photo ---------- */
+.ct-avatar { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border: var(--ct-border); border-radius: var(--ct-radius-tile); background: var(--ct-bg-base); font: 500 13px/1 var(--ct-font-mono); text-transform: uppercase; color: var(--ct-text-strong); }
+.ct-avatar--sm { width: 28px; height: 28px; font-size: var(--ct-size-label); border-radius: var(--ct-radius-chip); }
+
+/* ---------- offer row (job board): avatar · what + where · pay; the title is the link ---------- */
+.ct-offer { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(150px, auto); gap: var(--ct-s3) var(--ct-s4); align-items: start; padding: var(--ct-s4) 0; border-top: 1px dashed var(--ct-line); }
+.ct-list > li:last-child .ct-offer { border-bottom: 1px dashed var(--ct-line); }
+.ct-offer__title { margin: 4px 0 0; font: 500 var(--ct-size-claim)/1.3 var(--ct-font-sans); color: var(--ct-text-strong); overflow-wrap: anywhere; }
+.ct-offer__title a { color: inherit; text-decoration: none; }
+.ct-offer__title a:hover { text-decoration: underline; }
+.ct-offer__meta { margin: 6px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+.ct-offer__side { display: grid; justify-items: end; gap: 4px; text-align: right; }
+.ct-pay { font: 500 15px/1.2 var(--ct-font-mono); color: var(--ct-text-strong); white-space: nowrap; }
+.ct-pay__basis { font-size: 12px; color: var(--ct-text-muted); }
+.ct-pay--missing { font: 400 var(--ct-size-small)/1.3 var(--ct-font-sans); color: var(--ct-text-muted); } /* "nie podano wynagrodzenia" (rule 9) */
+
+/* ---------- back link + trail ---------- */
+.ct-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ct-s2); margin: 0 0 var(--ct-s4); font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
+.ct-crumbs a { color: var(--ct-text-body); text-decoration: none; }
+.ct-crumbs a:hover { color: var(--ct-text-strong); text-decoration: underline; }
+/* separators are decoration: the "/ ''" alt text keeps them out of link names (screen readers, tests by name) */
+.ct-crumbs > * + *::before { content: "/" / ""; margin-right: var(--ct-s2); color: var(--ct-text-muted); }
+.ct-crumbs > a:first-child::before { content: "← " / ""; }
+
+/* ---------- long text (offer description, policy): sans, never mono ---------- */
+.ct-prose { max-width: 68ch; color: var(--ct-text-body); line-height: 1.65; }
+.ct-prose > :first-child { margin-top: 0; }
+.ct-prose h2 { margin: var(--ct-s6) 0 var(--ct-s3); font: 400 var(--ct-size-step)/1.25 var(--ct-font-sans); color: var(--ct-text-strong); }
+.ct-prose h3 { margin: var(--ct-s5) 0 var(--ct-s2); font: 500 var(--ct-size-row-title)/1.3 var(--ct-font-sans); color: var(--ct-text-strong); }
+.ct-prose p, .ct-prose ul, .ct-prose ol { margin: 0 0 var(--ct-s3); }
+.ct-prose ul { list-style: none; padding: 0; }
+.ct-prose ul > li { position: relative; padding-left: 20px; }
+.ct-prose ul > li::before { content: "—"; position: absolute; left: 0; color: var(--ct-text-muted); }
+.ct-prose ol { padding-left: 22px; }
+.ct-prose strong { color: var(--ct-text-strong); font-weight: 500; }
+
+/* ---------- file attachment (CV): type · name + size · actions ---------- */
+.ct-file { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--ct-s3); align-items: center; padding: var(--ct-s3); border: var(--ct-border); border-radius: var(--ct-radius-tile); background: var(--ct-bg-base); }
+.ct-file__type { padding: 5px 7px; border: var(--ct-border); border-radius: var(--ct-radius-chip); font: 500 var(--ct-size-label)/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-muted); }
+.ct-file__name { margin: 0; font-weight: 500; color: var(--ct-text-strong); overflow-wrap: anywhere; }
+.ct-file__meta { margin: 2px 0 0; font-size: 12px; color: var(--ct-text-muted); }
+.ct-file__actions { display: flex; gap: var(--ct-s2); }
+
+/* ---------- filter tag: an applied filter the user can remove; no square (it is not a state) ---------- */
+.ct-tag { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 2px 0 8px; border: var(--ct-border); border-radius: var(--ct-radius-chip); font: 500 var(--ct-size-label)/1 var(--ct-font-mono); letter-spacing: .03em; color: var(--ct-text-body); }
+.ct-tag button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: var(--ct-radius-chip); background: none; color: var(--ct-text-muted); font: 400 16px/1 var(--ct-font-mono); cursor: pointer; }
+.ct-tag button:hover { color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 8%, transparent); }
+
+/* ---------- icon button: square outlined button with one icon and an aria-label (save, menu, close) ---------- */
+.ct-btn--icon { width: var(--ct-control-h); justify-content: center; }
+.ct-btn--icon > span { padding: 0; }
+.ct-btn--icon svg { width: 16px; height: 16px; }
+.ct-btn--icon[aria-pressed="true"] > span:first-child::before { content: none; } /* the icon shows the state (e.g. filled bookmark); no square */
+.ct-btn--icon[aria-pressed="true"] svg { fill: currentColor; }
+
+/* ---------- site footer (public pages) ---------- */
+.ct-footer { margin-top: var(--ct-s6); border-top: var(--ct-border); }
+.ct-footer__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ct-s5); max-width: 1240px; margin: 0 auto; padding: var(--ct-s6) var(--ct-s5); }
+.ct-footer p { margin: var(--ct-s2) 0 0; max-width: 52ch; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
+.ct-footer nav { display: flex; flex-wrap: wrap; align-content: start; gap: var(--ct-s2) var(--ct-s5); }
+.ct-footer nav a { font: 500 var(--ct-size-label)/1.3 var(--ct-font-mono); text-transform: uppercase; letter-spacing: var(--ct-track-label); color: var(--ct-text-body); text-decoration: none; }
+.ct-footer nav a:hover { color: var(--ct-text-strong); text-decoration: underline; }
+.ct-footer__base { border-top: 1px dashed var(--ct-line); }
+.ct-footer__base > div { max-width: 1240px; margin: 0 auto; padding: var(--ct-s3) var(--ct-s5); }
+
+@media (max-width: 760px) {
+  .ct-hero { padding: var(--ct-s5) 0 var(--ct-s4); }
+  .ct-hero h1 { font-size: 30px; }
+  .ct-hero p { font-size: 15px; }
+  .ct-offer { grid-template-columns: 40px minmax(0, 1fr); }
+  .ct-offer__side { grid-column: 2; justify-items: start; text-align: left; }
+  .ct-file { grid-template-columns: auto minmax(0, 1fr); }
+  .ct-file__actions { grid-column: 1 / -1; flex-wrap: wrap; }
+  .ct-footer__inner { grid-template-columns: 1fr; padding: var(--ct-s5) var(--ct-s4); }
+  .ct-footer__base > div { padding: var(--ct-s3) var(--ct-s4); }
+}
+
+/* ---------- segmented links (v1.32): a .ct-seg whose options change the URL (view switch: list / map).
+   Same look as the buttons; the current one is aria-current="page" instead of aria-pressed. ---------- */
+.ct-seg > a { display: inline-flex; align-items: center; gap: 6px; height: calc(var(--ct-control-h) - 2px); padding: 0 12px; border-right: var(--ct-border); color: var(--ct-text-muted); font: 500 11px/1 var(--ct-font-mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; text-decoration: none; }
+.ct-seg > a:last-child { border-right: 0; }
+.ct-seg > a:hover { color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 6%, transparent); }
+.ct-seg > a:focus-visible { outline-offset: -2px; }
+.ct-seg > a[aria-current="page"] { color: var(--ct-text-strong); background: color-mix(in srgb, var(--ct-text-strong) 12%, transparent); cursor: default; }
+.ct-seg > a[aria-current="page"]::before { content: ""; width: 7px; height: 7px; flex: none; background: currentColor; }

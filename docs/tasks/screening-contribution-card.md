@@ -13,7 +13,7 @@ Acceptance:
 
 ## Design system exception
 
-The participant chose the Ciepły terminal direction (own design system, accepted v1.6) for these two screens instead of Poster People. The styles are copied byte-for-byte from the `cieply-terminal-ui` skill into `src/features/screening/ct/` (excluded from Prettier) and every rule is scoped to the `.ct` wrapper, so other screens are unaffected. Fonts fall back to the system stack because the app loads no remote fonts. This is a conscious deviation from AGENTS.md for this prototype and must be stated when the prototype is shown.
+The participant chose the Ciepły terminal direction (own design system) for these two screens instead of Poster People. Since 2026-11-30 the whole app uses it; see [cieply-terminal-app-redesign.md](cieply-terminal-app-redesign.md). The design-system files moved from `src/features/screening/ct/` to `src/app/ct/`, and the `.ct` wrapper scope was replaced by `<html class="ct">`.
 
 ## Simulation boundaries
 

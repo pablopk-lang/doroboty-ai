@@ -1,12 +1,20 @@
 import type { ReactNode } from "react";
 import { Link, type LinkProps } from "react-router";
-import { ArrowLeft } from "lucide-react";
 
-export function BackLink({ to, children }: { to: LinkProps["to"]; children: ReactNode }) {
+/** Back link as a Ciepły terminal trail (`.ct-crumbs`, v1.32): the first link gets "←" from CSS. */
+export function BackLink({
+  to,
+  children,
+  current,
+}: {
+  to: LinkProps["to"];
+  children: ReactNode;
+  current?: ReactNode;
+}) {
   return (
-    <Link to={to} className="back-link">
-      <ArrowLeft size={17} aria-hidden="true" />
-      {children}
-    </Link>
+    <nav className="ct-crumbs back-link" aria-label="Ścieżka">
+      <Link to={to}>{children}</Link>
+      {current && <span aria-current="page">{current}</span>}
+    </nav>
   );
 }

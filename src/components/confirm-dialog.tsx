@@ -41,13 +41,14 @@ export function ConfirmDialog({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         {error && (
-          <p role="alert" className="error-message">
+          <p role="alert" className="ct-error">
             {error}
           </p>
         )}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>Anuluj</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" disabled={pending} onClick={onConfirm}>
+          {/* the confirmed action is the primary button, never red (Ciepły terminal dialog, P13) */}
+          <AlertDialogAction disabled={pending} onClick={onConfirm}>
             {pending ? "Zapisywanie…" : label}
           </AlertDialogAction>
         </AlertDialogFooter>

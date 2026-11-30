@@ -9,4 +9,4 @@ artifacts
 docs/design-system/agent-kit/
 
 # Copied byte-for-byte from the cieply-terminal-ui skill (tokens, components, layout).
-src/features/screening/ct/
+src/app/ct/

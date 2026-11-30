@@ -27,11 +27,11 @@
 
 /* selectable list row: checkbox column + .ct-row columns (used under .ct-listhead) */
 .ct-row--select { grid-template-columns: 28px 44px minmax(0, 1fr) auto; }
-.ct-row--select .ct-check { padding-top: 1px; }
+.ct-row--select .ct-check { padding-top: 7px; } /* 6px hit-area padding from components.css (v1.31) + the 1px alignment nudge */
 .ct-row--select:has(input:checked) { background: var(--ct-bg-selected); }
 
 @media (max-width: 1000px) {
-  .ct-cols, .ct-cols--form { grid-template-columns: 1fr; }
+  .ct-cols, .ct-cols--form { grid-template-columns: minmax(0, 1fr); } /* v1.32: minmax(0, …) so a long unbroken word cannot widen the page */
   .ct-cols__aside { position: static; }
 }
 @media (max-width: 760px) {

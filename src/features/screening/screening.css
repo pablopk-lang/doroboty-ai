@@ -1,9 +1,5 @@
-/* Screening (P1) page layout only. Colours, type and components come from ./ct (Ciepły terminal,
-   scoped to .ct). Fonts fall back to the system stack: no remote font loading in this app. */
-.ct.screening {
-  border-radius: var(--ct-radius-panel);
-  padding: var(--ct-s6) var(--ct-s5);
-}
+/* Screening (P1) page layout only. Colours, type and components come from src/app/ct
+   (Ciepły terminal, applied to the whole app since 2026-11-30). */
 .screening .ct-page__title {
   margin-bottom: var(--ct-s5);
 }

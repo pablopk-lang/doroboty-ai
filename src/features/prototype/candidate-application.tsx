@@ -42,7 +42,6 @@ export function CandidateApplication({ application }: { application: Application
               <div className="record-actions">
                 <Button
                   ref={confirmRef}
-                  variant="destructive"
                   onClick={() => {
                     if (run({ type: "withdraw", applicationId: application.id })) {
                       focusAfter.current = "status";

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { pl } from "@/lib/plural";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
-import { CheckCircle2, FileText } from "lucide-react";
-import { ConfettiBurst, type ConfettiOrigin } from "@/components/confetti-burst";
 import { BackLink } from "@/components/back-link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,12 +13,14 @@ import { currentPerson, publishedJobs, stageLabels, MIN_APPLICATION_ANSWER_LENGT
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
+import { StageChip } from "@/features/applications/stage-chip";
+import { decisionOf } from "@/features/screening/screening";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="field">
+    <label className="ct-field field">
       <span>{label}</span>
       {children}
     </label>
@@ -36,35 +37,59 @@ export function PersonPicker() {
       ? state.people.filter((person) => person.role === audience && !person.scenarioOnly)
       : state.people.filter((person) => !person.scenarioOnly);
   const safeNext = next && /^\/(?!\/)/.test(next) && !next.startsWith("/auth") ? next : null;
+  const roleLabel = {
+    candidate: "kandydat",
+    employer: "pracodawca",
+    operator: "prowadzący",
+  } as const;
   return (
-    <section className="prototype-section max-w-4xl">
-      <h1>Wybierz osobę</h1>
-      <p className="mt-4 mb-8 text-muted-foreground">
-        Wybierz profil, z którego chcesz korzystać w prototypie. Hasło nie jest potrzebne.
-      </p>
-      <div className="grid gap-5 sm:grid-cols-2">
-        {people.map((person) => (
-          <article key={person.id} className="prototype-panel">
-            <h2 className="text-xl">{person.name}</h2>
-            <p className="my-4 text-muted-foreground">{person.headline}</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                run({ type: "select_person", id: person.id });
-                navigate(
-                  person.role === "candidate"
-                    ? (safeNext ?? "/app")
-                    : person.role === "employer"
-                      ? "/app/oferty"
-                      : "/app/case",
-                );
-              }}
-            >
-              Wejdź jako {person.name}
-            </Button>
-          </article>
-        ))}
+    <section className="ct-page person-picker">
+      <div className="ct-page__title">
+        <div>
+          <h1>Wybierz osobę</h1>
+          <p className="ct-two-tone">
+            Wybierz profil, z którego chcesz korzystać w prototypie.{" "}
+            <span className="ct-ctx">Hasło nie jest potrzebne.</span>
+          </p>
+        </div>
       </div>
+      <div className="ct-rule">
+        <h2 className="ct-label">
+          {people.length} {pl(people.length, "osoba", "osoby", "osób")}
+        </h2>
+      </div>
+      <ul className="ct-list">
+        {people.map((person, index) => (
+          <li key={person.id}>
+            <div className="ct-row person-picker__row">
+              <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
+              <div>
+                <h3 className="ct-row__title">{person.name}</h3>
+                <p className="ct-row__meta">
+                  {person.headline} · {roleLabel[person.role]}
+                </p>
+              </div>
+              <div className="ct-row__side">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    run({ type: "select_person", id: person.id });
+                    navigate(
+                      person.role === "candidate"
+                        ? (safeNext ?? "/app")
+                        : person.role === "employer"
+                          ? "/app/oferty"
+                          : "/app/case",
+                    );
+                  }}
+                >
+                  Wejdź jako {person.name}
+                </Button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -80,8 +105,8 @@ export function RequireRole({
   if (!person) return <PersonPicker />;
   if (role && person.role !== role)
     return (
-      <Empty>
-        <p className="mb-4">
+      <Empty label="Brak dostępu">
+        <p>
           Ten widok jest dostępny dla{" "}
           {role === "candidate" ? "kandydata" : role === "employer" ? "pracodawcy" : "prowadzącego"}
           .
@@ -103,29 +128,45 @@ export function WorkspaceHome() {
   );
   return (
     <>
-      <PageTitle>Witaj, {person.name.split(" ")[0]}</PageTitle>
-      <div className="grid gap-5 sm:grid-cols-3">
-        {[
-          ["Aplikacje", applications.length],
+      <PageTitle
+        lead={
+          <>
+            {person.headline}.{" "}
+            <span className="ct-ctx">{candidate ? "Strefa kandydata" : "Strefa pracodawcy"}</span>
+          </>
+        }
+      >
+        Witaj, {person.name.split(" ")[0]}
+      </PageTitle>
+      {(() => {
+        const second = candidate
+          ? state.saved.filter((x) => x.candidateId === person.id).length
+          : state.jobs.filter((x) => x.companyId === person.companyId).length;
+        const active = applications.filter(
+          (x) => !["rejected", "withdrawn", "hired"].includes(x.stage),
+        ).length;
+        const metrics: [number, string][] = [
+          [applications.length, pl(applications.length, "aplikacja", "aplikacje", "aplikacji")],
           [
-            candidate ? "Zapisane oferty" : "Twoje oferty",
+            second,
             candidate
-              ? state.saved.filter((x) => x.candidateId === person.id).length
-              : state.jobs.filter((x) => x.companyId === person.companyId).length,
+              ? pl(second, "zapisana oferta", "zapisane oferty", "zapisanych ofert")
+              : pl(second, "twoja oferta", "twoje oferty", "twoich ofert"),
           ],
-          [
-            "W trakcie procesu",
-            applications.filter((x) => !["rejected", "withdrawn", "hired"].includes(x.stage))
-              .length,
-          ],
-        ].map(([label, value]) => (
-          <div className="prototype-panel" key={label}>
-            <p className="text-muted-foreground">{label}</p>
-            <strong className="mt-3 block text-3xl">{value}</strong>
+          [active, "w trakcie procesu"],
+        ];
+        return (
+          <div className="ct-metrics app-metrics--3">
+            {metrics.map(([value, label]) => (
+              <div key={label}>
+                <b>{value}</b>
+                <span className="ct-label">{label}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3">
+        );
+      })()}
+      <div className="ct-actions">
         <Link className={buttonVariants()} to={candidate ? "/oferty" : "/app/kandydaci"}>
           {candidate ? "Przeglądaj oferty" : "Przejrzyj kandydatów"}
         </Link>
@@ -174,13 +215,27 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
         {preview ? person.name : "Twój profil"}
       </PageTitle>
       {preview ? (
-        <div className="prototype-panel space-y-4">
-          <h2>{person.headline}</h2>
-          <p>{person.location}</p>
-          <p>{person.bio}</p>
+        <div className="ct-panel">
+          <dl className="ct-dl">
+            <div className="is-wide">
+              <dt>Nagłówek zawodowy</dt>
+              <dd>{person.headline}</dd>
+            </div>
+            <div>
+              <dt>Lokalizacja</dt>
+              <dd>{person.location}</dd>
+            </div>
+          </dl>
+          {/* a paragraph never goes in mono (rule 4), so the bio sits outside the statement */}
+          <div className="ct-pad profile-bio">
+            <span className="ct-label">O mnie</span>
+            <p className={person.bio ? undefined : "ct-cell__value--missing"}>
+              {person.bio || "nie podano"}
+            </p>
+          </div>
         </div>
       ) : (
-        <form onSubmit={save} className="prototype-panel prototype-form">
+        <form onSubmit={save} className="ct-panel prototype-form app-form">
           <Field label="Imię i nazwisko">
             <Input name="name" required maxLength={200} defaultValue={person.name} />
           </Field>
@@ -193,15 +248,22 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
           <Field label="O mnie">
             <Textarea name="bio" maxLength={12000} defaultValue={person.bio} />
           </Field>
-          <Button type="submit">Zapisz profil</Button>
-          {message && <p role="status">{message}</p>}
+          <div className="ct-actions">
+            <Button type="submit">Zapisz profil</Button>
+          </div>
+          {message && (
+            <p role="status" className="form-status">
+              {message}
+            </p>
+          )}
         </form>
       )}
-      <section className="prototype-panel mt-6">
-        <h2 className="mb-4 flex items-center gap-2">
-          <FileText className="size-5" />
-          CV
-        </h2>
+      <section className="ct-section" aria-labelledby="profile-cv">
+        <div className="ct-rule">
+          <h2 className="ct-label" id="profile-cv">
+            CV
+          </h2>
+        </div>
         <CvAttachment candidateId={person.id} fallbackText={person.cv} />
       </section>
     </>
@@ -217,10 +279,16 @@ export function SavedPage() {
     <>
       <PageTitle>Zapisane oferty</PageTitle>
       {jobs.length ? (
-        jobs.map((job) => <JobCard key={job.id} job={job} saved />)
+        <ul className="ct-list">
+          {jobs.map((job) => (
+            <li key={job.id}>
+              <JobCard job={job} saved />
+            </li>
+          ))}
+        </ul>
       ) : (
-        <Empty>
-          <p className="mb-4">Nie masz jeszcze zapisanych ofert.</p>
+        <Empty label="Brak zapisanych ofert">
+          <p>Nie masz jeszcze zapisanych ofert.</p>
           <Link className={buttonVariants({ variant: "outline" })} to="/oferty">
             Przeglądaj oferty
           </Link>
@@ -246,11 +314,10 @@ export function ApplyPage() {
   const sendButton = useRef<HTMLButtonElement>(null);
   const submittedOnce = useRef(false);
   const [submitted, setSubmitted] = useState(false);
-  const [confettiOrigin, setConfettiOrigin] = useState<ConfettiOrigin | null>(null);
   useEffect(() => {
     if (!submitted) return;
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
-    const timeout = window.setTimeout(() => navigate("/app/aplikacje?wyslano=1"), delay);
+    // No celebration animation (Ciepły terminal rule 10): the list confirms the sent application.
+    const timeout = window.setTimeout(() => navigate("/app/aplikacje?wyslano=1"), 0);
     return () => window.clearTimeout(timeout);
   }, [submitted, navigate]);
   const answerLength = answer.trim().length;
@@ -262,11 +329,13 @@ export function ApplyPage() {
   );
   if (existing && !submitted)
     return (
-      <section className="prototype-section">
-        <Notice>Aplikacja na tę ofertę została już wysłana.</Notice>
-        <Link to={`/app/aplikacje/${existing.id}`} className={buttonVariants()}>
-          Zobacz aplikację
-        </Link>
+      <section className="ct-page">
+        <Notice label="Aplikacja wysłana">Aplikacja na tę ofertę została już wysłana.</Notice>
+        <div className="ct-actions">
+          <Link to={`/app/aplikacje/${existing.id}`} className={buttonVariants()}>
+            Zobacz aplikację
+          </Link>
+        </div>
       </section>
     );
   function submit(e: FormEvent) {
@@ -284,129 +353,152 @@ export function ApplyPage() {
     if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
       submittedOnce.current = true;
       setSubmitted(true);
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const rect = sendButton.current?.getBoundingClientRect();
-        if (rect)
-          setConfettiOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-      }
     }
   }
   return (
-    <section className="pp-container application-page">
-      <BackLink to={`/oferty/${job.slug}`}>Wróć do oferty</BackLink>
-      <header className="application-header">
-        <h1>Aplikuj na ofertę</h1>
-        <p>Sprawdź ofertę i opowiedz, dlaczego pasujesz do tej roli.</p>
-      </header>
-      <div className="application-layout">
+    <section className="ct-page application-page">
+      <BackLink to={`/oferty/${job.slug}`} current="Aplikuj">
+        {job.title}
+      </BackLink>
+      <div className="ct-page__title">
+        <div>
+          <h1>Aplikuj na ofertę</h1>
+          <p className="ct-two-tone">
+            Sprawdź ofertę. <span className="ct-ctx">Opowiedz, dlaczego pasujesz do tej roli.</span>
+          </p>
+        </div>
+      </div>
+      <div className="ct-cols application-layout">
         <ApplicationOfferPreview job={job} />
         <form
           noValidate
           onSubmit={submit}
-          className="record-sheet application-form"
+          className="ct-panel application-form"
           aria-labelledby="application-form-title"
         >
-          <header className="application-form-intro">
-            <h2 id="application-form-title">Twoja aplikacja</h2>
-            <p>
+          <header className="ct-panel__head">
+            <h2 className="ct-row__title" id="application-form-title">
+              Twoja aplikacja
+            </h2>
+            <p className="ct-row__meta">
               Aplikujesz jako <strong>{person.name}</strong>.
             </p>
           </header>
-          <section className="application-form-section" aria-labelledby="application-cv-title">
-            <h3 id="application-cv-title">Twoje CV</h3>
-            <p className="application-help">Do aplikacji dołączymy CV z Twojego profilu.</p>
-            <CvAttachment
-              candidateId={person.id}
-              fallbackText={person.cv}
-              layout="row"
-              contextLabel="CV z Twojego profilu"
-            />
-          </section>
-          <section
-            className="application-form-section application-answer"
-            aria-label="Odpowiedź do aplikacji"
-          >
-            <Field label="Dlaczego pasujesz do tej roli?">
-              <Textarea
-                disabled={submitted}
-                ref={answerInput}
-                required
-                minLength={MIN_APPLICATION_ANSWER_LENGTH}
-                maxLength={12000}
-                aria-invalid={answerInvalid || undefined}
-                aria-describedby="application-answer-help"
-                value={answer}
-                onChange={(e) => {
-                  setAnswer(e.target.value);
-                  setConsent(false);
-                }}
-              />
-            </Field>
-            <p
-              id="application-answer-help"
-              role={answerInvalid ? "alert" : undefined}
-              className={answerInvalid ? "error-message" : "text-sm text-muted-foreground"}
-            >
-              {answerInvalid
-                ? `Odpowiedź jest za krótka. Wpisz co najmniej ${MIN_APPLICATION_ANSWER_LENGTH} znaków (obecnie: ${answerLength}).`
-                : `Minimum ${MIN_APPLICATION_ANSWER_LENGTH} znaków. Obecnie: ${answerLength}.`}
-            </p>
-          </section>
-          <div className="application-form-section application-submit">
-            <label className="application-consent">
-              <Checkbox
-                id="application-consent"
-                disabled={submitted}
-                checked={consent}
-                onCheckedChange={(v) => setConsent(v)}
-                aria-invalid={consentInvalid || undefined}
-                aria-describedby={consentInvalid ? "application-consent-error" : undefined}
-                aria-label="Zatwierdzam treść i przesłanie aplikacji"
-              />
-              <span>
-                Zatwierdzam treść aplikacji i przesłanie profilu oraz przykładowego CV pracodawcy.
-              </span>
-            </label>
-            {consentInvalid && (
-              <p id="application-consent-error" className="error-message" role="alert">
-                Zatwierdź treść aplikacji i jej przesłanie pracodawcy.
-              </p>
-            )}
-            <div className="application-actions">
-              <Button
-                ref={sendButton}
-                type="submit"
-                disabled={submitted}
-                className="application-send"
-              >
-                {submitted && <CheckCircle2 aria-hidden="true" />}
-                {submitted ? "Wysłano!" : "Wyślij aplikację"}
-              </Button>
-              <Button
-                type="button"
-                disabled={submitted}
-                variant="outline"
-                onClick={() => {
-                  if (run({ type: "draft", jobId: job.id, notes, generated, answer }))
-                    setMessage("Szkic został zapisany.");
-                }}
-              >
-                Zapisz szkic
-              </Button>
+          <section className="ct-step" aria-labelledby="application-cv-title">
+            <div className="ct-step__head">
+              <span className="ct-step__n">01</span>
+              <h3 className="ct-step__title" id="application-cv-title">
+                Twoje CV
+              </h3>
+              <span className="ct-step__aside">z Twojego profilu</span>
             </div>
-            <p
-              role="status"
-              className={submitted || !message ? "sr-only" : "application-save-status"}
-            >
-              {submitted ? "Wysłano aplikację. Otwieramy listę Twoich aplikacji." : message}
-            </p>
-            <p className="application-help">
-              Prototyp: aplikacja zostaje w tym przeglądarkowym scenariuszu.
-            </p>
+            <div className="ct-step__body">
+              <p className="application-help">Do aplikacji dołączymy CV z Twojego profilu.</p>
+              <CvAttachment
+                candidateId={person.id}
+                fallbackText={person.cv}
+                layout="row"
+                contextLabel="CV z Twojego profilu"
+              />
+            </div>
+          </section>
+          <section className="ct-step" aria-label="Odpowiedź do aplikacji">
+            <div className="ct-step__head">
+              <span className="ct-step__n">02</span>
+              <h3 className="ct-step__title">Twoja odpowiedź</h3>
+            </div>
+            <div className="ct-step__body">
+              <Field label="Dlaczego pasujesz do tej roli?">
+                <Textarea
+                  disabled={submitted}
+                  ref={answerInput}
+                  required
+                  minLength={MIN_APPLICATION_ANSWER_LENGTH}
+                  maxLength={12000}
+                  aria-invalid={answerInvalid || undefined}
+                  aria-describedby="application-answer-help"
+                  value={answer}
+                  onChange={(e) => {
+                    setAnswer(e.target.value);
+                    setConsent(false);
+                  }}
+                />
+              </Field>
+              <p
+                id="application-answer-help"
+                role={answerInvalid ? "alert" : undefined}
+                className={answerInvalid ? "ct-error" : "ct-hint"}
+              >
+                {answerInvalid ? (
+                  `Odpowiedź jest za krótka. Wpisz co najmniej ${MIN_APPLICATION_ANSWER_LENGTH} znaków (obecnie: ${answerLength}).`
+                ) : (
+                  <>
+                    <span>Minimum {MIN_APPLICATION_ANSWER_LENGTH} znaków.</span>
+                    <span className="is-num">Obecnie: {answerLength}</span>
+                  </>
+                )}
+              </p>
+            </div>
+          </section>
+          <div className="ct-step application-submit">
+            <div className="ct-step__head">
+              <span className="ct-step__n">03</span>
+              <h3 className="ct-step__title">Wyślij</h3>
+            </div>
+            <div className="ct-step__body ct-stack">
+              <label className="ct-check app-check application-consent">
+                <Checkbox
+                  id="application-consent"
+                  disabled={submitted}
+                  checked={consent}
+                  onCheckedChange={(v) => setConsent(v)}
+                  aria-invalid={consentInvalid || undefined}
+                  aria-describedby={consentInvalid ? "application-consent-error" : undefined}
+                  aria-label="Zatwierdzam treść i przesłanie aplikacji"
+                />
+                <span>
+                  Zatwierdzam treść aplikacji i przesłanie profilu oraz przykładowego CV pracodawcy.
+                </span>
+              </label>
+              {consentInvalid && (
+                <p id="application-consent-error" className="ct-error" role="alert">
+                  Zatwierdź treść aplikacji i jej przesłanie pracodawcy.
+                </p>
+              )}
+              <div className="ct-actions">
+                <Button
+                  ref={sendButton}
+                  type="submit"
+                  disabled={submitted}
+                  className="application-send"
+                >
+                  {submitted ? "Wysłano" : "Wyślij aplikację"}
+                </Button>
+                <Button
+                  type="button"
+                  disabled={submitted}
+                  variant="outline"
+                  onClick={() => {
+                    if (run({ type: "draft", jobId: job.id, notes, generated, answer }))
+                      setMessage("Szkic został zapisany.");
+                  }}
+                >
+                  Zapisz szkic
+                </Button>
+              </div>
+              <p
+                role="status"
+                className={submitted || !message ? "sr-only" : "application-save-status"}
+              >
+                {submitted ? "Wysłano aplikację. Otwieramy listę Twoich aplikacji." : message}
+              </p>
+              <p className="application-help">
+                Prototyp: aplikacja zostaje w tym przeglądarkowym scenariuszu.
+              </p>
+            </div>
           </div>
         </form>
       </div>
-      <ConfettiBurst origin={confettiOrigin} />
     </section>
   );
 }
@@ -424,39 +516,71 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   );
   return (
     <>
-      <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>
+      <PageTitle
+        lead={
+          <>
+            {applications.length} {pl(applications.length, "aplikacja", "aplikacje", "aplikacji")}.{" "}
+            <span className="ct-ctx">
+              {employer ? "Zgłoszenia do ofert Twojej firmy." : "Twoje zgłoszenia i ich etap."}
+            </span>
+          </>
+        }
+      >
+        {employer ? "Kandydaci" : "Moje aplikacje"}
+      </PageTitle>
       {params.has("wyslano") && (
-        <Notice>
-          <CheckCircle2 className="inline size-5" /> Aplikacja została wysłana.
-        </Notice>
+        <Notice label="Aplikacja wysłana">Aplikacja została wysłana.</Notice>
       )}
-      <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} />
-      </Field>
-      <div className="mt-6 space-y-4">
+      <label className="ct-search applications-search">
+        <span className="ct-sr-only">
+          {employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
+        </span>
+        <input
+          className="ct-input"
+          aria-label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
+          placeholder={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      <div className="ct-section">
+        <div className="ct-rule">
+          <h2 className="ct-label">
+            <span className="ct-ix">01</span> {employer ? "Zgłoszenia" : "Aplikacje"}
+          </h2>
+        </div>
         {applications.length ? (
-          applications.map((a) => (
-            <article className="prototype-panel" key={a.id}>
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
-                  >
-                    {employer ? a.candidateName : a.jobTitle}
-                  </Link>
-                  <p className="my-3 text-muted-foreground">
-                    {employer
-                      ? a.jobTitle
-                      : state.companies.find((x) => x.id === a.companyId)?.name}
-                  </p>
-                  <p>{stageLabels[a.stage]}</p>
+          <ul className="ct-list">
+            {applications.map((a, index) => (
+              <li key={a.id}>
+                <div className="ct-row">
+                  <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
+                  <div>
+                    <h3 className="ct-row__title">
+                      <Link to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}>
+                        {employer ? a.candidateName : a.jobTitle}
+                      </Link>
+                    </h3>
+                    <p className="ct-row__meta ct-two-tone">
+                      {employer
+                        ? a.jobTitle
+                        : state.companies.find((x) => x.id === a.companyId)?.name}{" "}
+                      <span className="ct-ctx">· {stageLabels[a.stage]}</span>
+                    </p>
+                    {employer && <p className="ct-row__meta application-summary">{a.summary}</p>}
+                  </div>
+                  <div className="ct-row__side">
+                    {/* rule 11: before a decision the score, after it the decision chip */}
+                    {decisionOf(a.stage) ? (
+                      <StageChip stage={a.stage} />
+                    ) : (
+                      <MatchScore score={a.score} />
+                    )}
+                  </div>
                 </div>
-                <MatchScore score={a.score} />
-              </div>
-              {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
-            </article>
-          ))
+              </li>
+            ))}
+          </ul>
         ) : (
           <Empty>Brak aplikacji spełniających kryteria.</Empty>
         )}

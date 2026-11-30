@@ -1,6 +1,6 @@
 # Runtime typography
 
-The application loads local Geist Serif Regular 400 from `docs/design-system/agent-kit/assets/fonts/GeistSerif-Regular.woff2` through Vite. Its SIL OFL license remains beside the font. All headings use this weight without synthetic bold. Body and controls use Arial/Helvetica/system sans; they make no remote font requests.
+Since 2026-11-30 the application uses the Ciepły terminal typography: `geist-variable.woff2` (Geist) and `geist-mono-variable.woff2` (Geist Mono), variable weight 100–900, copied from the npm package `geist` 1.9.2 (`dist/fonts/geist-sans/Geist-Variable.woff2`, `dist/fonts/geist-mono/GeistMono-Variable.woff2`). License: SIL OFL 1.1, `GEIST-LICENSE.txt` beside the fonts. Loaded through Vite from `src/app/globals.css`; no remote font requests. Geist Serif is no longer loaded.
 
 ## Retained historical assets
 

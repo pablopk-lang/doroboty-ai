@@ -1,0 +1,775 @@
+/* Ciepły terminal host layer (2026-11-30): adapts the existing Poster People-shaped classes to the
+   Ciepły terminal anatomy. Values come only from --ct-* tokens; new patterns belong in the skill first. */
+
+/* ---------- shell: one app bar for public pages and panels ---------- */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ct-bg-base);
+}
+.app-shell > main {
+  flex: 1;
+}
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.app-topbar .ct-nav a {
+  text-decoration: none;
+}
+.app-topbar .ct-topbar__end a:not(.ct-btn) {
+  color: var(--ct-text-body);
+  text-decoration: none;
+}
+.app-topbar .ct-topbar__end a:not(.ct-btn):hover {
+  color: var(--ct-text-strong);
+  text-decoration: underline;
+}
+.app-topbar__zone {
+  color: var(--ct-text-muted);
+}
+.app-topbar__person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ct-s2);
+}
+.ct-menu {
+  position: sticky;
+  top: 56px;
+  z-index: 39;
+}
+.ct-menu__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ct-s3);
+  margin: 0;
+  padding: 14px var(--ct-s4);
+  font-size: var(--ct-size-small);
+  color: var(--ct-text-strong);
+}
+.ct-menu__meta span + span {
+  color: var(--ct-text-muted);
+  text-align: right;
+}
+.ct-menu .ct-menu__meta + a {
+  border-top: 1px dashed var(--ct-line);
+}
+/* the panel nav has 6 items + account: collapse to "Menu" earlier than the component's 760px */
+@media (max-width: 1100px) {
+  .app-topbar .ct-nav,
+  .app-topbar .ct-topbar__end {
+    display: none;
+  }
+  .app-topbar .ct-topbar__menu {
+    display: inline-flex;
+  }
+  .ct-menu.is-open {
+    display: block;
+  }
+}
+.app-main.ct-page {
+  width: 100%;
+  padding-bottom: var(--ct-s6);
+}
+.site-main {
+  width: 100%;
+}
+.skip-link:focus {
+  background: var(--ct-action-bg);
+  color: var(--ct-action-text);
+}
+
+/* ---------- page title, notices, empty ---------- */
+.page-heading.ct-page__title {
+  margin: 0 0 var(--ct-s5);
+  padding: 0;
+  border: 0;
+}
+.page-heading.ct-page__title h1 {
+  font: 500 var(--ct-size-name) / 1.2 var(--ct-font-sans);
+  letter-spacing: -0.01em;
+  color: var(--ct-text-strong);
+}
+.prototype-notice,
+.prototype-error {
+  margin: 0 0 var(--ct-s4);
+}
+.prototype-empty__body {
+  margin-top: 6px;
+  font-size: var(--ct-size-small);
+  color: var(--ct-text-muted);
+}
+.prototype-empty__body > p {
+  margin: 0 0 var(--ct-s3);
+}
+.not-found {
+  display: grid;
+  gap: var(--ct-s3);
+  justify-items: start;
+  padding-block: var(--ct-s6);
+}
+
+/* ---------- React primitives on .ct-btn ---------- */
+.ct-btn:not(:has(> span:not(.sr-only, .ct-sr-only))) {
+  align-items: center;
+  gap: var(--ct-s2);
+  padding: 0 14px;
+}
+.ct-btn.ct-btn--icon:not(:has(> span:not(.sr-only, .ct-sr-only))) {
+  padding: 0;
+  justify-content: center;
+}
+.ct-btn.app-btn--sm {
+  height: 32px;
+}
+.ct-btn.app-btn--sm.ct-btn--icon {
+  width: 32px;
+}
+.ct-btn.app-btn--ghost {
+  --btn-bd: transparent;
+}
+.ct-btn.app-btn--link {
+  --btn-bd: transparent;
+  height: auto;
+  padding: 0;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ct-btn.app-btn--link:hover {
+  --btn-bg: transparent;
+}
+
+/* ---------- fields ---------- */
+.ct-input.app-field,
+.ct-textarea.app-field {
+  border: 0;
+}
+.app-select {
+  min-height: 44px;
+  width: 100%;
+  border-radius: var(--ct-radius-field);
+  background: var(--ct-bg-base);
+  box-shadow: var(--ct-field-ring);
+  font: 400 var(--ct-size-body) / 1.3 var(--ct-font-sans);
+  color: var(--ct-text-strong);
+}
+.app-select:focus-visible,
+.app-select[data-popup-open] {
+  box-shadow: var(--ct-field-ring-focus);
+  outline: none;
+}
+.app-select[aria-invalid="true"] {
+  box-shadow:
+    inset 0 0 0 1.5px var(--ct-error),
+    inset 3px 0 0 var(--ct-error);
+}
+.app-select-popup {
+  border: var(--ct-border);
+  border-radius: var(--ct-radius-tile);
+  background: var(--ct-bg-raised);
+  box-shadow: none;
+}
+[data-slot="select-item"][data-highlighted] {
+  background: var(--ct-bg-selected);
+  color: var(--ct-text-strong);
+}
+.app-checkbox {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--ct-bg-base);
+  box-shadow: inset 0 0 0 1.5px var(--ct-field-line);
+  color: var(--ct-bg-base);
+}
+.app-checkbox[data-checked] {
+  background: var(--ct-text-strong);
+  box-shadow: none;
+}
+.app-checkbox:focus-visible {
+  outline: 2px solid var(--ct-focus);
+  outline-offset: 2px;
+}
+.app-checkbox__indicator {
+  display: grid;
+  place-items: center;
+}
+label {
+  color: var(--ct-text-body);
+}
+
+/* ---------- dialogs (Base UI) ---------- */
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  border: var(--ct-border);
+  border-radius: var(--ct-radius-panel);
+  background: var(--ct-bg-raised);
+  box-shadow: none;
+  color: var(--ct-text-body);
+}
+[data-slot="dialog-title"],
+[data-slot="alert-dialog-title"] {
+  font: 500 var(--ct-size-step) / 1.25 var(--ct-font-sans);
+  color: var(--ct-text-strong);
+}
+[data-slot="dialog-description"],
+[data-slot="alert-dialog-description"] {
+  color: var(--ct-text-muted);
+}
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"] {
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* ---------- section labels rendered as headings ---------- */
+.ct-rule > h2,
+.ct-rule > h3,
+h2.ct-label,
+h3.ct-label {
+  margin: 0;
+  font: 500 var(--ct-size-label) / 1.3 var(--ct-font-mono);
+  letter-spacing: var(--ct-track-label);
+  text-transform: uppercase;
+  color: var(--ct-text-muted);
+}
+.ct-metrics.app-metrics--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .ct-metrics.app-metrics--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-metrics.app-metrics--3 > div {
+    border-right: 0;
+    border-bottom: var(--ct-border);
+  }
+  .ct-metrics.app-metrics--3 > div:last-child {
+    border-bottom: 0;
+  }
+}
+.app-avatar--lg {
+  width: 56px;
+  height: 56px;
+  font-size: 16px;
+}
+.site-page {
+  padding-bottom: var(--ct-s6);
+}
+.job-offer .ct-label a {
+  color: var(--ct-text-body);
+  text-decoration: none;
+}
+.job-offer .ct-label a:hover {
+  color: var(--ct-text-strong);
+  text-decoration: underline;
+}
+.salary-fact {
+  display: grid;
+  justify-items: inherit;
+  gap: 2px;
+}
+.ct-row__side.ct-label {
+  align-self: center;
+}
+
+/* ---------- generic: cursor feedback (was interactions.css), skip link ---------- */
+:where(a[href], button, [role="button"], summary):not(
+  :disabled,
+  [aria-disabled="true"],
+  [data-disabled]
+) {
+  cursor: pointer;
+}
+:where(a[href], button, [role="button"]):is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  cursor: not-allowed;
+}
+.skip-link {
+  position: absolute;
+  left: var(--ct-s4);
+  top: -100px;
+  z-index: 60;
+  padding: 10px 14px;
+  border-radius: var(--ct-radius-button);
+  font: 500 12px/1 var(--ct-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: var(--ct-s2);
+}
+h1,
+h2,
+h3 {
+  color: var(--ct-text-strong);
+}
+
+/* ---------- forms in a panel (recipe 4): 40px padding desktop, 16px phone ---------- */
+.app-form {
+  display: grid;
+  gap: var(--ct-s4);
+  padding: var(--ct-s6);
+}
+.app-form > .ct-rule {
+  margin: var(--ct-s3) 0 0;
+}
+.app-form > .ct-rule:first-child {
+  margin-top: 0;
+}
+.app-form p {
+  margin: 0;
+}
+.ct-field.field {
+  display: grid;
+  gap: 6px;
+  font-size: var(--ct-size-small);
+  color: var(--ct-text-body);
+}
+.form-status {
+  margin: 0;
+  font-size: var(--ct-size-small);
+  color: var(--ct-text-strong);
+}
+.ct-check.app-check {
+  align-items: flex-start;
+}
+.ct-check.app-check > .app-checkbox {
+  margin-top: 2px;
+}
+.ct-hint {
+  margin: 6px 0 0;
+}
+.ct-error {
+  margin: 6px 0 0;
+}
+.native-select,
+.app-native-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ct-text-muted) 50%),
+    linear-gradient(135deg, var(--ct-text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.prototype-panel {
+  padding: var(--ct-s5);
+  border: var(--ct-border);
+  border-radius: var(--ct-radius-panel);
+  background: var(--ct-bg-raised);
+}
+@media (max-width: 760px) {
+  .app-form {
+    padding: var(--ct-s4);
+  }
+}
+
+/* ---------- person picker ---------- */
+.person-picker__row {
+  align-items: center;
+}
+
+/* ---------- applications list ---------- */
+.applications-search {
+  display: block;
+  max-width: 480px;
+}
+.application-summary {
+  margin-top: 6px;
+  color: var(--ct-text-body);
+}
+
+/* ---------- application record (candidate + recruiter) ---------- */
+.recruiting-header .ct-page__title {
+  align-items: flex-start;
+}
+.record-meta {
+  margin-top: 6px;
+  font-size: var(--ct-size-small);
+}
+.record-meta .ct-score {
+  margin-left: var(--ct-s2);
+}
+.record-stage {
+  text-transform: lowercase;
+}
+.record-stage:focus-visible {
+  outline: 2px solid var(--ct-focus);
+  outline-offset: 2px;
+}
+.record-reading > h3,
+.record-section > h3 {
+  margin: 0 0 var(--ct-s3);
+}
+.record-section,
+.record-footer {
+  border-top: var(--ct-border);
+}
+.record-section > .ct-textarea {
+  margin-top: var(--ct-s3);
+}
+.record-caption {
+  margin: 0;
+  font-size: var(--ct-size-small);
+  color: var(--ct-text-muted);
+}
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ct-s2);
+  margin-top: var(--ct-s3);
+}
+.record-withdrawal > p:first-child {
+  margin: 0;
+}
+.record-summary p {
+  margin: 0;
+}
+.process-timeline li {
+  align-items: flex-start;
+}
+.process-timeline li > span:first-child {
+  display: grid;
+  gap: 2px;
+}
+.process-timeline strong {
+  font-weight: 500;
+  color: var(--ct-text-strong);
+}
+.process-timeline-content {
+  color: var(--ct-text-muted);
+}
+.process-timeline li[aria-current="step"]::before {
+  background: var(--ct-text-strong);
+}
+.cv-preview {
+  width: 100%;
+  height: 560px;
+  border: var(--ct-border);
+  border-radius: var(--ct-radius-tile);
+  background: var(--ct-bg-base);
+}
+.cv-text {
+  white-space: pre-wrap;
+}
+
+/* ---------- apply page ---------- */
+.application-layout {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+.application-layout > .application-offer {
+  position: sticky;
+  top: 80px;
+}
+.application-offer__head {
+  display: grid;
+  gap: var(--ct-s3);
+}
+.application-offer__identity {
+  display: flex;
+  gap: var(--ct-s3);
+  align-items: flex-start;
+}
+.application-offer__identity .ct-row__title,
+.application-form .ct-panel__head .ct-row__title {
+  margin: 0;
+}
+.application-offer__summary {
+  margin: 0;
+  color: var(--ct-text-strong);
+}
+.application-offer .salary-fact {
+  justify-items: start;
+}
+.application-description > summary {
+  list-style: none;
+}
+.application-description > summary::before {
+  content: "+ ";
+}
+.application-description[open] > summary::before {
+  content: "− ";
+}
+.application-description[open] > summary {
+  margin-bottom: var(--ct-s3);
+}
+.app-prose--compact {
+  font-size: var(--ct-size-small);
+}
+.application-help {
+  margin: 0 0 var(--ct-s3);
+  font-size: var(--ct-size-small);
+  color: var(--ct-text-muted);
+}
+.application-submit .application-help {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .application-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .application-layout > .application-offer {
+    position: static;
+  }
+}
+
+/* ---------- employer ---------- */
+.job-proposal {
+  padding: var(--ct-s4);
+  border: 1px dashed var(--ct-line);
+  border-radius: var(--ct-radius-tile);
+}
+.ct-row__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.ct-row__title a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- public: job board ---------- */
+.job-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px auto;
+  gap: var(--ct-s2);
+  margin: var(--ct-s5) 0 var(--ct-s3);
+}
+.job-search .ct-input {
+  width: 100%;
+}
+.job-categories {
+  margin-bottom: var(--ct-s6);
+}
+.job-board {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--ct-s6);
+  align-items: start;
+}
+.job-board__filters {
+  position: sticky;
+  top: 80px;
+}
+.job-board__head {
+  margin-bottom: var(--ct-s3);
+}
+.job-board__head h2:focus-visible {
+  outline: 2px solid var(--ct-focus);
+  outline-offset: 2px;
+}
+.job-board__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ct-s3);
+  margin-bottom: var(--ct-s3);
+}
+.job-views a {
+  text-decoration: none;
+}
+.job-board__tags {
+  margin-bottom: var(--ct-s3);
+}
+.job-filters {
+  display: grid;
+  gap: var(--ct-s5);
+}
+.job-filters__head {
+  margin: 0;
+}
+.job-filters__head .ct-btn {
+  order: 3;
+}
+.filter-panel {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: var(--ct-s4);
+  max-height: 90dvh;
+  overflow: hidden;
+}
+.filter-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.filter-panel__scroll {
+  min-height: 0;
+  overflow-y: auto;
+}
+.filter-panel__help {
+  font-size: var(--ct-size-small);
+}
+.prototype-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--ct-s4);
+}
+.prototype-map {
+  position: relative;
+  border: var(--ct-border);
+  border-radius: var(--ct-radius-panel);
+  background: var(--ct-bg-raised);
+}
+.prototype-map svg {
+  display: block;
+  width: 100%;
+}
+.prototype-map svg path {
+  fill: var(--ct-bg-base);
+  stroke: var(--ct-line);
+}
+.prototype-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--ct-bg-raised);
+}
+.prototype-map-pin.ct-btn--primary {
+  background: var(--ct-action-bg);
+}
+@media (max-width: 1000px) {
+  .job-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ct-s4);
+  }
+  .job-board__filters {
+    position: static;
+  }
+  .prototype-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .job-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .job-search .ct-btn {
+    justify-content: space-between;
+  }
+  .job-board__controls {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- public: offer page ---------- */
+.offer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas:
+    "head aside"
+    "body aside";
+  gap: 0 var(--ct-s6);
+  align-items: start;
+}
+.offer-hero {
+  grid-area: head;
+  padding-top: 0;
+}
+.offer-aside {
+  grid-area: aside;
+  position: sticky;
+  top: 80px;
+}
+.offer-body {
+  grid-area: body;
+  min-width: 0;
+}
+.offer-hero__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--ct-s3);
+  margin-bottom: var(--ct-s4);
+}
+.offer-hero__identity a {
+  color: var(--ct-text-body);
+}
+.offer-pay {
+  display: grid;
+  gap: var(--ct-s2);
+}
+.offer-pay .salary-fact {
+  justify-items: start;
+}
+.offer-pay .ct-pay {
+  font-size: 20px;
+}
+.offer-terms {
+  border-bottom: var(--ct-border);
+}
+.offer-actions {
+  display: grid;
+  gap: var(--ct-s3);
+}
+.offer-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ct-text-muted);
+}
+.offer-sections {
+  margin-top: var(--ct-s5);
+}
+.offer-sections > a:first-child::before {
+  content: none;
+}
+.offer-section {
+  margin-top: var(--ct-s5);
+  scroll-margin-top: 72px;
+}
+.offer-section:focus-visible {
+  outline: 2px solid var(--ct-focus);
+  outline-offset: 4px;
+}
+.offer-employer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--ct-s4);
+}
+.offer-employer__copy {
+  margin: 6px 0 var(--ct-s4);
+  max-width: 68ch;
+}
+@media (max-width: 1000px) {
+  .offer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "aside" "body";
+  }
+  .offer-aside {
+    position: static;
+    margin-top: var(--ct-s4);
+  }
+}
+
+/* ---------- public: company ---------- */
+.company-hero {
+  padding-top: 0;
+  border-bottom: 0;
+}
+.company-hero .ct-avatar {
+  margin-bottom: var(--ct-s4);
+}
+.company-page > .ct-cols {
+  padding-bottom: var(--ct-s5);
+  border-bottom: var(--ct-border);
+}
+
+/* a statement directly inside a panel gets the panel's inner padding */
+.ct-panel > .ct-dl {
+  padding: var(--ct-s4) 18px;
+}
+.profile-bio {
+  border-top: var(--ct-border);
+}
+.profile-bio p {
+  margin: 6px 0 0;
+  max-width: 68ch;
+}

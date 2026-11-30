@@ -1,13 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Ciepły terminal (skill cieply-terminal-ui v1.32), synced copy; edit the skill, then copy again. */
+@import "./ct/tokens.css" layer(components);
+@import "./ct/components.css" layer(components);
+@import "./ct/layout.css" layer(components);
 @import "../../tokens.css";
-@import "./workspace.css";
-@import "./poster-people.css";
-@import "./marketplace.css";
-@import "./records.css";
-@import "./application.css";
-@import "./interactions.css";
+@import "./ct-host.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -107,8 +106,8 @@
   }
 
   ::selection {
-    background: var(--gui-color-1-transparent);
-    color: var(--gui-text);
+    background: color-mix(in srgb, var(--ct-text-strong) 24%, transparent);
+    color: var(--ct-text-strong);
   }
 
   svg {
@@ -124,11 +123,17 @@
   }
 }
 
+/* Geist and Geist Mono (OFL 1.1, npm package `geist` 1.9.2), served locally: no runtime font requests. */
 @font-face {
-  font-family: "Geist Serif";
-  src: url("../../docs/design-system/agent-kit/assets/fonts/GeistSerif-Regular.woff2")
-    format("woff2");
-  font-weight: 400;
+  font-family: "Geist";
+  src: url("./fonts/geist-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono-variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {

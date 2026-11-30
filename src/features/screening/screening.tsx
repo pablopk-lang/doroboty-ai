@@ -10,14 +10,12 @@ import {
 } from "@/features/prototype/model";
 import { usePrototype } from "@/features/prototype/store";
 import { NotFound } from "@/features/prototype/shell";
-import "./ct/tokens.css";
-import "./ct/components.css";
-import "./ct/layout.css";
+import { pl } from "@/lib/plural";
 import "./screening.css";
 
 /*
- * Screening view with the contribution card (P1, AIPH3 Q3.3). Scoped "Ciepły terminal" styling:
- * every rule lives under the .ct wrapper, so the rest of the app keeps Poster People.
+ * Screening view with the contribution card (P1, AIPH3 Q3.3), in the app-wide "Ciepły terminal"
+ * design system (src/app/ct, applied on <html class="ct">).
  * Decisions reuse the domain stage machine (EMP-09); the card itself is prepared scenario data.
  */
 
@@ -26,13 +24,7 @@ const date = (iso: string) => {
   const d = new Date(iso);
   return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
 };
-/** Polish plural: 1 → one, 2–4 (not 12–14) → few, else many. */
-export function pl(n: number, one: string, few: string, many: string) {
-  if (n === 1) return one;
-  const t = n % 10;
-  const h = n % 100;
-  return t >= 2 && t <= 4 && (h < 12 || h > 14) ? few : many;
-}
+export { pl };
 const fragment = (t: string) => (/^[a-ząćęłńóśźż]/.test(t.trim()) ? `…${t.trim()}` : t.trim());
 
 type Decision = { tone: "invite" | "hold" | "reject" | "neutral"; label: string } | null;
@@ -110,7 +102,7 @@ function useCompanyApplications() {
 }
 
 function Scope({ children }: { children: ReactNode }) {
-  return <div className="ct screening">{children}</div>;
+  return <div className="screening">{children}</div>;
 }
 
 function Rows({

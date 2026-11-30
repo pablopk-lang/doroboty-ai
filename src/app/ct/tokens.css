@@ -1,7 +1,7 @@
 /* Ciepły terminal — design tokens.
    Dark theme is the default; add .ct-light (or data-ct-theme="light") on a wrapper for the light theme.
    Status of each value: see references/visual-system.md (measured / proposed).
-   Fonts: Geist + Geist Mono (OFL, Google Fonts, latin-ext verified with Polish glyphs). */
+   Fonts: Geist + Geist Mono (OFL, Google Fonts or npm `geist`, latin-ext verified with Polish glyphs). */
 
 .ct, .ct-root {
   /* surfaces */
@@ -45,6 +45,7 @@
   --ct-size-step: 20px;
   --ct-size-name: 22px;
   --ct-size-metric: 28px;
+  --ct-size-display: 40px; /* v1.32: H1 of a public page only (.ct-hero); never inside a working screen (rule 10) */
   --ct-leading: 1.5;
 
   /* geometry */
