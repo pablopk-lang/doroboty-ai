@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { JobCard } from "@/features/jobs/job-card";
+import { GlyphPortrait } from "./glyph-portrait";
 import { usePrototype } from "./store";
 import { publishedJobs } from "./model";
 
@@ -27,7 +28,8 @@ export default function HomePage() {
 
   return (
     <div className="ct-page site-page">
-      <section className="ct-hero">
+      <section className="ct-hero ct-hero--portrait">
+        <GlyphPortrait />
         <span className="ct-label">Dobra robota. Z AI w środku.</span>
         <h1>Praca dla ludzi, którzy dowożą z AI.</h1>
         <p className="ct-two-tone">
@@ -51,16 +53,14 @@ export default function HomePage() {
             <span className="ct-ix">01</span> Trzy sposoby pracy z AI
           </h2>
         </div>
-        <ul className="ct-list">
+        <ul className="ct-tiles">
           {categories.map((category, index) => (
             <li key={category.slug}>
-              <Link className="ct-row" to={`/oferty?category=${category.slug}`}>
-                <span className="ct-label">0{index + 1} /</span>
-                <div>
-                  <p className="ct-row__title">{category.label}</p>
-                  <p className="ct-row__meta">{category.description}</p>
-                </div>
-                <span className="ct-row__side ct-label">Przeglądaj role →</span>
+              <Link className="ct-tile" to={`/oferty?category=${category.slug}`}>
+                <span className="ct-tile__n">0{index + 1}</span>
+                <h3 className="ct-tile__title">{category.label}</h3>
+                <p className="ct-tile__text">{category.description}</p>
+                <span className="ct-tile__foot">Przeglądaj role →</span>
               </Link>
             </li>
           ))}

@@ -653,8 +653,14 @@ for (const width of [1280, 390])
 
 test("homepage and marketplace actions follow the Ciepły terminal anatomy", async ({ page }) => {
   await page.goto("/#/");
-  // Three ways of working are list rows (dashed separators), not cards.
-  await expect(page.locator("main .ct-list").first().locator(".ct-row")).toHaveCount(3);
+  // Three ways of working are link tiles side by side (DS v1.33, owner's request 2026-12-01).
+  await expect(page.locator("main .ct-tiles a.ct-tile")).toHaveCount(3);
+  // The glyph portrait is decoration only and disappears on phones (DS v1.34, rule-10 exception).
+  const portrait = page.locator(".ct-hero--portrait canvas.ct-hero__art");
+  await expect(portrait).toHaveAttribute("aria-hidden", "true");
+  await expect(portrait).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(portrait).toBeHidden();
   // One filled button per screen (rule 8).
   await expect(page.locator("main .ct-btn--primary")).toHaveCount(1);
   for (const width of [1280, 850, 390]) {
