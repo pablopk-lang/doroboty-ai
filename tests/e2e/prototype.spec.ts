@@ -167,6 +167,30 @@ test("another company cannot see or change a candidate application", async ({ pa
   await page.goto("/#/app/kandydaci/application-example");
   await expect(page.getByRole("heading", { name: "Nie znaleziono strony" })).toBeVisible();
 });
+test("employer candidate list filters by stage and offer, sorts, and keeps the view after the detail", async ({
+  page,
+}) => {
+  await choose(page, "Tomasz Zieliński");
+  await page.goto("/#/app/kandydaci");
+  const rows = page.locator(".ct-row");
+  await expect(rows).toHaveCount(12);
+  const stage = page.getByRole("group", { name: "Etap procesu", exact: true });
+  await stage.getByRole("button", { name: /Zakończone/ }).click();
+  await expect(rows).toHaveCount(2);
+  await page
+    .getByRole("combobox", { name: "Oferta", exact: true })
+    .selectOption("staff-ai-engineer");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText("Grzegorz Michalski");
+  await page.getByRole("button", { name: "Wyczyść filtry", exact: true }).first().click();
+  await expect(rows).toHaveCount(12);
+  await page.getByRole("combobox", { name: "Sortowanie", exact: true }).selectOption("nazwisko");
+  await expect(rows.first()).toContainText("Weronika Adamczyk");
+  await rows.first().getByRole("link").click();
+  await page.getByRole("link", { name: "Kandydaci", exact: true }).last().click();
+  await expect(page).toHaveURL(/sort=nazwisko/);
+  await expect(rows.first()).toContainText("Weronika Adamczyk");
+});
 test("candidate withdrawal is confirmed and terminal", async ({ page }) => {
   await application(page);
   await page.getByRole("link", { name: "AI Product Manager", exact: true }).click();
@@ -539,7 +563,7 @@ test("restored company and public navigation keep their structure across screen 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Dobra robota.");
   await expect(page.getByRole("textbox", { name: "Szukaj ofert", exact: true })).toBeVisible();
-  await expect(page.locator("[data-job-page-summary]")).toHaveText("Oferty 1–6 z 6");
+  await expect(page.locator("[data-job-page-summary]")).toHaveText("Oferty 1–18 z 18");
   await page.screenshot({ path: "artifacts/original-list-layout-desktop.png", fullPage: true });
 });
 
@@ -980,6 +1004,29 @@ test("candidate snapshot supports custom CV and long content at desktop and mobi
   await expect(page.getByRole("tabpanel", { name: "Odpowiedź", exact: true })).toContainText(
     record.answer,
   );
+});
+
+test("screening metric tiles filter the list and the filter carries into the detail view", async ({
+  page,
+}) => {
+  await choose(page, "Joanna Lis");
+  await page.goto("/#/app/screening");
+  const filters = page.getByRole("group", { name: "Filtruj zgłoszenia", exact: true });
+  const all = filters.getByRole("button", { name: /zgłoszeń/ });
+  const unclear = filters.getByRole("button", { name: /wkład niejasny lub brak/ });
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  await unclear.click();
+  await expect(unclear).toHaveAttribute("aria-pressed", "true");
+  await expect(all).toHaveAttribute("aria-pressed", "false");
+  await expect(page).toHaveURL(/filtr=niejasny/);
+  await expect(page.locator(".ct-row")).toHaveCount(1);
+  await page.locator(".ct-row").first().click();
+  await expect(page.locator(".screening-nav .ct-label")).toHaveText("01 / 01");
+  await page.getByRole("link", { name: "← Lista" }).click();
+  await expect(unclear).toHaveAttribute("aria-pressed", "true");
+  await unclear.click();
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".ct-row")).toHaveCount(6);
 });
 
 test("screening shows the contribution card and shares decisions with the existing process view", async ({

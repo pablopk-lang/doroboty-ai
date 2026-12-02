@@ -30,7 +30,19 @@ describe("screening scenario (contribution card)", () => {
       for (const quote of [...a.contribution!.own, ...a.contribution!.team])
         expect(a.answer).toContain(quote);
     }
-    expect(s.people.filter((p) => p.scenarioOnly)).toHaveLength(6);
+    const ids = new Set(scenario.map((a) => a.candidateId));
+    expect(s.people.filter((p) => p.scenarioOnly && ids.has(p.id))).toHaveLength(6);
+  });
+  it("seeds Northstar Health candidates across roles and stages for the employer account", () => {
+    const s = initialState();
+    const northstar = s.applications.filter((a) => a.id.startsWith("northstar-app-"));
+    expect(northstar).toHaveLength(12);
+    expect(new Set(northstar.map((a) => a.jobId)).size).toBe(5);
+    expect(new Set(northstar.map((a) => a.stage)).size).toBeGreaterThanOrEqual(5);
+    for (const a of northstar) {
+      expect(a.companyId).toBe("10000000-0000-4000-8000-000000000002");
+      expect(s.people.find((p) => p.id === a.candidateId)?.scenarioOnly).toBe(true);
+    }
   });
   it("rejects a contribution quote that is not part of the answer", () => {
     const s = initialState();

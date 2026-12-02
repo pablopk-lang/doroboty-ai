@@ -385,6 +385,30 @@ h3 {
   display: block;
   max-width: 480px;
 }
+/* employer candidate list: search · offer · sort, then stage segments */
+.applications-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px) minmax(0, 240px);
+  gap: var(--ct-s3);
+}
+.applications-toolbar .applications-search {
+  max-width: none;
+}
+.applications-toolbar select {
+  width: 100%;
+}
+.applications-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ct-s3);
+  margin-top: var(--ct-s4);
+}
+@media (max-width: 760px) {
+  .applications-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
 .application-summary {
   margin-top: 6px;
   color: var(--ct-text-body);

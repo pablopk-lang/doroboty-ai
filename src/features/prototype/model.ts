@@ -1,6 +1,7 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import northstarCandidates from "./data/northstar-candidates.json" with { type: "json" };
 import screeningScenario from "@/features/screening/data/scenario.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
@@ -243,7 +244,7 @@ export function initialState(): State {
     version: 1,
     activePersonId: null,
     ...marketplace,
-    people: [...people, ...screeningScenario.people],
+    people: [...people, ...screeningScenario.people, ...northstarCandidates.people],
     applications: [],
     saved: [],
     drafts: [],
@@ -268,6 +269,8 @@ export function initialState(): State {
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
   state.applications.push(...z.array(applicationSchema).parse(screeningScenario.applications));
+  // Prepared applications to Northstar Health roles (Tomasz Zieliński's employer account).
+  state.applications.push(...z.array(applicationSchema).parse(northstarCandidates.applications));
   return stateSchema.parse(state);
 }
 export function publishedJobs(state: State): JobWithCompany[] {
