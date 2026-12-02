@@ -69,7 +69,7 @@ export function PersonPicker() {
       <ul className="ct-list">
         {people.map((person, index) => (
           <li key={person.id}>
-            <div className="ct-row person-picker__row">
+            <div className="ct-row ct-row--action person-picker__row">
               <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
               <div>
                 <h3 className="ct-row__title">{person.name}</h3>
@@ -80,6 +80,7 @@ export function PersonPicker() {
               <div className="ct-row__side">
                 <Button
                   variant="outline"
+                  className="ct-row__action"
                   onClick={() => {
                     run({ type: "select_person", id: person.id });
                     navigate(
@@ -702,11 +703,12 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
           <ul className="ct-list">
             {applications.map((a, index) => (
               <li key={a.id}>
-                <div className="ct-row">
+                <div className="ct-row ct-row--action">
                   <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
                   <div>
                     <h3 className="ct-row__title">
                       <Link
+                        className="ct-row__action"
                         to={
                           employer
                             ? `/app/kandydaci/${a.id}${params.size ? `?${params}` : ""}`

@@ -40,6 +40,14 @@
 .ct-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: var(--ct-s3); align-items: start; padding: var(--ct-s3) 0; border-top: 1px dashed var(--ct-line); color: inherit; text-decoration: none; }
 .ct-list > li:last-child .ct-row, .ct-row:last-child { border-bottom: 1px dashed var(--ct-line); }
 a.ct-row:hover { background: var(--ct-bg-selected); }
+/* row with one action (v1.38): the action (a title link or the one button) stretches over the whole row,
+   so the row is clickable like a.ct-row while the control keeps its own short accessible name */
+.ct-row--action { position: relative; }
+.ct-row--action:hover { background: var(--ct-bg-selected); }
+.ct-row--action .ct-row__action::after { content: ""; position: absolute; inset: 0; }
+.ct-row--action a.ct-row__action, .ct-row--action a.ct-row__action:hover { color: inherit; text-decoration: none; }
+.ct-row--action .ct-row__action:focus-visible { outline: none; }
+.ct-row--action:has(.ct-row__action:focus-visible) { outline: 2px solid var(--ct-focus); outline-offset: -2px; }
 .ct-row[aria-current="true"], .ct-row[aria-current="page"] { background: var(--ct-bg-selected); box-shadow: inset 2px 0 0 var(--ct-text-strong); padding-left: var(--ct-s2); margin-left: calc(var(--ct-s2) * -1); }
 .ct-row__title { margin: 0; font: 500 var(--ct-size-row-title)/1.3 var(--ct-font-sans); color: var(--ct-text-strong); overflow-wrap: anywhere; }
 .ct-row__meta { margin: 3px 0 0; font-size: var(--ct-size-small); color: var(--ct-text-muted); }
@@ -83,11 +91,14 @@ a.ct-row:hover { background: var(--ct-bg-selected); }
 
 /* ---------- timeline with dotted leaders ---------- */
 .ct-timeline { list-style: none; margin: 0; padding: 0; }
-.ct-timeline li { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; font-size: var(--ct-size-small); color: var(--ct-text-body); }
-.ct-timeline li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--ct-neutral-mark); transform: translateY(-1px); }
+/* grid, not flex: marker, title, leader and date share one baseline row; the title shrinks before the leader drops under 16px */
+.ct-timeline li { display: grid; grid-template-columns: 7px minmax(0, max-content) minmax(16px, 1fr) max-content; column-gap: 10px; align-items: baseline; padding: 5px 0; font-size: var(--ct-size-small); color: var(--ct-text-body); }
+.ct-timeline li::before { content: ""; width: 7px; height: 7px; background: var(--ct-neutral-mark); transform: translateY(-1px); }
 .ct-timeline li.is-signal::before { background: var(--ct-signal); }
-.ct-timeline .ct-dots { flex: 1; min-width: 16px; border-bottom: 1px dotted var(--ct-line); transform: translateY(-4px); }
+.ct-timeline .ct-dots { border-bottom: 1px dotted var(--ct-line); transform: translateY(-4px); }
 .ct-timeline .ct-label { white-space: nowrap; }
+/* optional note under the step: second row, full width from the title column */
+.ct-timeline__note { grid-column: 2 / -1; margin-top: 2px; color: var(--ct-text-muted); }
 
 /* ---------- empty / missing state ---------- */
 .ct-empty { border: 1px dashed var(--ct-line); border-radius: var(--ct-radius-tile); padding: 14px var(--ct-s4); }
