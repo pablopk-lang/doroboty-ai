@@ -1,0 +1,610 @@
+{
+  "people": [
+    {
+      "id": "candidate-agnieszka",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Agnieszka Pawlak",
+      "headline": "Senior Software Engineer · systemy LLM",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Agnieszka Pawlak — Senior Software Engineer\n2023–2026: platforma obsługi roszczeń ubezpieczeniowych. Integracja modeli językowych z systemem likwidacji szkód, zestaw ewaluacyjny 1 200 przypadków przygotowany z likwidatorami, monitoring jakości po zmianach promptów.\n2019–2023: backend w fintechu (Python, PostgreSQL, Kafka). Tech lead czteroosobowego zespołu.\nUmiejętności: Python, ewaluacja LLM, projektowanie API, obserwowalność, mentoring.",
+      "exampleScore": 86,
+      "exampleSummary": "Prowadziła integrację LLM w procesie regulowanym, z własnym zestawem ewaluacyjnym i monitoringiem. Na rozmowie warto zapytać o skalę i koszty utrzymania."
+    },
+    {
+      "id": "candidate-bartosz",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Bartosz Wójcik",
+      "headline": "ML Engineer · fintech",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Bartosz Wójcik — Machine Learning Engineer\n2022–2026: scoring transakcji i wykrywanie nadużyć w banku cyfrowym. Modele gradient boosting, pipeline cech w Sparku, wdrożenia w Kubernetes.\n2020–2022: Data Scientist w e-commerce, rekomendacje produktów.\nUmiejętności: Python, Spark, MLflow, Kubernetes, podstawy LLM.",
+      "exampleScore": 77,
+      "exampleSummary": "Solidne doświadczenie w ML produkcyjnym, mniej w systemach z modelami językowymi. Odpowiedź opisuje projekt zespołu, a nie własne decyzje."
+    },
+    {
+      "id": "candidate-grzegorz",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Grzegorz Michalski",
+      "headline": "Platform Engineer · MLOps",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Grzegorz Michalski — Platform Engineer\n2021–2026: platforma ML w firmie telekomunikacyjnej. Infrastruktura do trenowania i serwowania modeli, koszty GPU, dyżury on-call.\n2017–2021: DevOps Engineer, migracja usług do chmury.\nUmiejętności: Kubernetes, Terraform, Python, Go, obserwowalność, FinOps.",
+      "exampleScore": 79,
+      "exampleSummary": "Silne zaplecze infrastrukturalne i doświadczenie z dyżurami. Wycofał aplikację po zaproszeniu na rozmowę."
+    },
+    {
+      "id": "candidate-magdalena",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Magdalena Krawczyk",
+      "headline": "Lekarka · informatyka medyczna",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "lek. Magdalena Krawczyk — lekarka, specjalizacja z chorób wewnętrznych (w trakcie)\n2021–2026: oddział chorób wewnętrznych szpitala wojewódzkiego. Koordynacja wdrożenia elektronicznej dokumentacji na oddziale, szkolenia dla rezydentów.\n2024–2025: studia podyplomowe z informatyki medycznej.\nUmiejętności: dokumentacja kliniczna, ICD-10, praca z zespołami IT, analiza przypadków.",
+      "exampleScore": 89,
+      "exampleSummary": "Praktyka kliniczna połączona z doświadczeniem we wdrożeniu dokumentacji elektronicznej. Dobrze opisuje własny wkład i jego granice."
+    },
+    {
+      "id": "candidate-joanna-s",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Joanna Sikora",
+      "headline": "Pielęgniarka koordynująca · OIOM",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Joanna Sikora — pielęgniarka koordynująca\n2016–2026: oddział intensywnej terapii, od 2022 pielęgniarka koordynująca. Standardy przekazania dyżuru, szkolenia nowych pracowników, audyty dokumentacji.\nKursy: zarządzanie jakością w ochronie zdrowia, podstawy analizy danych w arkuszu.",
+      "exampleScore": 72,
+      "exampleSummary": "Duże doświadczenie kliniczne i praktyka w audytach dokumentacji. Brak kontaktu z narzędziami AI, do omówienia gotowość do nauki."
+    },
+    {
+      "id": "candidate-rafal",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Rafał Zając",
+      "headline": "Growth Marketing Manager · SaaS B2B",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Rafał Zając — Growth Marketing Manager\n2022–2026: SaaS dla gabinetów stomatologicznych. Odpowiedzialność za pozyskanie i aktywację, budżet 1,2 mln zł rocznie, zespół 3 osób.\n2018–2022: performance marketing w agencji, klienci B2B.\nUmiejętności: eksperymenty, lejki B2B, content, analityka (GA4, HubSpot), współpraca ze sprzedażą.",
+      "exampleScore": 74,
+      "exampleSummary": "Doświadczenie w growth dla klientów z sektora medycznego i mierzalny wynik. Warto dopytać o długie cykle sprzedaży szpitalnej."
+    },
+    {
+      "id": "candidate-dominika",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Dominika Szewczyk",
+      "headline": "Marketing Lead · healthtech",
+      "bio": "",
+      "location": "Lizbona (zdalnie)",
+      "cv": "Dominika Szewczyk — Marketing Lead\n2023–2026: startup healthtech (telekonsultacje), marketing na rynkach Portugalii i Hiszpanii.\n2019–2023: content marketing w software house.\nUmiejętności: content, SEO, marketing produktowy, języki: polski, angielski, portugalski.",
+      "exampleScore": 63,
+      "exampleSummary": "Doświadczenie w healthtech na rynkach europejskich. Odpowiedź ogólna, bez opisu konkretnych działań i wyników."
+    },
+    {
+      "id": "candidate-karol",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Karol Mazurek",
+      "headline": "Data Engineer · dane medyczne",
+      "bio": "",
+      "location": "Gdańsk",
+      "cv": "Karol Mazurek — Data Engineer\n2022–2026: sieć laboratoriów diagnostycznych. Przepływy danych z 60 punktów pobrań, standaryzacja wyników badań, pseudonimizacja danych do analiz.\n2020–2022: BI Developer w firmie ubezpieczeniowej.\nUmiejętności: Python, SQL, Airflow, dbt, BigQuery, HL7.",
+      "exampleScore": 82,
+      "exampleSummary": "Bezpośrednie doświadczenie z danymi medycznymi i pseudonimizacją. Przeszedł pierwszą rozmowę, rekomendowany do kolejnego etapu."
+    },
+    {
+      "id": "candidate-hanna",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Hanna Górska",
+      "headline": "Analityczka danych · szpital",
+      "bio": "",
+      "location": "Lublin",
+      "cv": "Hanna Górska — analityczka danych\n2021–2026: dział kontrolingu szpitala klinicznego. Raporty dla dyrekcji, rozliczenia z NFZ, hurtownia danych.\nUmiejętności: SQL, Power BI, Excel, podstawy Pythona.",
+      "exampleScore": 66,
+      "exampleSummary": "Zna dane szpitalne od strony rozliczeń. Odpowiedź nie opisuje żadnego projektu, a CV wskazuje raczej na rolę analityczną niż inżynierską."
+    },
+    {
+      "id": "candidate-igor",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Igor Baran",
+      "headline": "Junior Data Engineer",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Igor Baran — Junior Data Engineer\n2025–2026: staż i pierwsza praca w software house, przepływy danych dla klienta z branży retail.\n2021–2025: informatyka, AGH. Praca dyplomowa: klasyfikacja zdjęć RTG (projekt zespołowy).\nUmiejętności: Python, SQL, Airflow (podstawy), Docker.",
+      "exampleScore": 61,
+      "exampleSummary": "Wczesny etap kariery. Projekt opisany głównie jako zespołowy, poziom zbyt niski na rolę mid."
+    },
+    {
+      "id": "candidate-pawel",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Paweł Kubiak",
+      "headline": "Product Manager · healthtech",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Paweł Kubiak — Product Manager\n2022–2026: aplikacja do rejestracji i telekonsultacji dla sieci przychodni. Wprowadzenie triażu objawów z modelem językowym, współpraca z radą medyczną.\n2018–2022: Business Analyst w firmie tworzącej systemy szpitalne.\nUmiejętności: discovery, priorytetyzacja, wymagania regulacyjne (MDR), praca z ekspertami medycznymi.",
+      "exampleScore": 85,
+      "exampleSummary": "PM z doświadczeniem w produkcie medycznym z modelem językowym i współpracy z radą medyczną. Dobrze opisuje rezygnację z ryzykownego zakresu."
+    },
+    {
+      "id": "candidate-weronika",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Weronika Adamczyk",
+      "headline": "Product Owner · e-commerce",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Weronika Adamczyk — Product Owner\n2021–2026: platforma e-commerce z artykułami sportowymi. Wyszukiwarka i rekomendacje produktów, backlog dwóch zespołów.\n2019–2021: specjalistka ds. obsługi klienta.\nUmiejętności: Scrum, backlog, analiza danych sprzedażowych, testy A/B.",
+      "exampleScore": 58,
+      "exampleSummary": "Doświadczenie produktowe poza sektorem regulowanym. Odpowiedź nie pokazuje własnych decyzji."
+    }
+  ],
+  "applications": [
+    {
+      "id": "northstar-app-001",
+      "candidateId": "candidate-agnieszka",
+      "jobId": "20000000-0000-4000-8000-000000000002",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Staff AI Engineer",
+      "candidateName": "Agnieszka Pawlak",
+      "cv": "Agnieszka Pawlak — Senior Software Engineer\n2023–2026: platforma obsługi roszczeń ubezpieczeniowych. Integracja modeli językowych z systemem likwidacji szkód, zestaw ewaluacyjny 1 200 przypadków przygotowany z likwidatorami, monitoring jakości po zmianach promptów.\n2019–2023: backend w fintechu (Python, PostgreSQL, Kafka). Tech lead czteroosobowego zespołu.\nUmiejętności: Python, ewaluacja LLM, projektowanie API, obserwowalność, mentoring.",
+      "answer": "W ubezpieczalni zespół wdrażał asystenta do opisu szkód. Ja zaprojektowałam warstwę walidacji odpowiedzi i zestaw ewaluacyjny razem z likwidatorami. Odsetek odpowiedzi wymagających poprawki spadł z 22% do 9% w ciągu kwartału. Wdrożenie w pozostałych oddziałach prowadził już inny zespół.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 86,
+      "summary": "Prowadziła integrację LLM w procesie regulowanym, z własnym zestawem ewaluacyjnym i monitoringiem. Na rozmowie warto zapytać o skalę i koszty utrzymania.",
+      "stage": "first_conversation_held",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-10-03T08:40:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-10-07T10:15:00.000Z",
+          "note": "Mocne CV, doświadczenie w środowisku regulowanym."
+        },
+        {
+          "stage": "interview_invited",
+          "at": "2026-10-08T09:30:00.000Z",
+          "note": "Rozmowa techniczna z Ewą z zespołu platformy."
+        },
+        {
+          "stage": "first_conversation_held",
+          "at": "2026-10-16T15:00:00.000Z",
+          "note": "Konkretne omówienie ewaluacji. Do sprawdzenia: doświadczenie z on-call."
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Asystent opisu szkód",
+        "own": [
+          "Ja zaprojektowałam warstwę walidacji odpowiedzi i zestaw ewaluacyjny razem z likwidatorami."
+        ],
+        "team": [
+          "W ubezpieczalni zespół wdrażał asystenta do opisu szkód.",
+          "Wdrożenie w pozostałych oddziałach prowadził już inny zespół."
+        ],
+        "result": ["Odsetek odpowiedzi wymagających poprawki spadł z 22% do 9% w ciągu kwartału."]
+      }
+    },
+    {
+      "id": "northstar-app-002",
+      "candidateId": "candidate-bartosz",
+      "jobId": "20000000-0000-4000-8000-000000000002",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Staff AI Engineer",
+      "candidateName": "Bartosz Wójcik",
+      "cv": "Bartosz Wójcik — Machine Learning Engineer\n2022–2026: scoring transakcji i wykrywanie nadużyć w banku cyfrowym. Modele gradient boosting, pipeline cech w Sparku, wdrożenia w Kubernetes.\n2020–2022: Data Scientist w e-commerce, rekomendacje produktów.\nUmiejętności: Python, Spark, MLflow, Kubernetes, podstawy LLM.",
+      "answer": "W banku zbudowaliśmy system wykrywania nadużyć, który działał w czasie rzeczywistym. Pracowaliśmy też nad prototypem asystenta dla analityków. Projekt był duży i wymagał współpracy wielu zespołów.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 77,
+      "summary": "Solidne doświadczenie w ML produkcyjnym, mniej w systemach z modelami językowymi. Odpowiedź opisuje projekt zespołu, a nie własne decyzje.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-11-18T21:05:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "unclear",
+        "area": "Wykrywanie nadużyć",
+        "own": [],
+        "team": [
+          "W banku zbudowaliśmy system wykrywania nadużyć, który działał w czasie rzeczywistym.",
+          "Pracowaliśmy też nad prototypem asystenta dla analityków."
+        ],
+        "result": []
+      }
+    },
+    {
+      "id": "northstar-app-003",
+      "candidateId": "candidate-grzegorz",
+      "jobId": "20000000-0000-4000-8000-000000000002",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Staff AI Engineer",
+      "candidateName": "Grzegorz Michalski",
+      "cv": "Grzegorz Michalski — Platform Engineer\n2021–2026: platforma ML w firmie telekomunikacyjnej. Infrastruktura do trenowania i serwowania modeli, koszty GPU, dyżury on-call.\n2017–2021: DevOps Engineer, migracja usług do chmury.\nUmiejętności: Kubernetes, Terraform, Python, Go, obserwowalność, FinOps.",
+      "answer": "Odpowiadałem za przeniesienie serwowania modeli na wspólną platformę i wprowadziłem limity kosztów GPU dla zespołów. Miesięczne koszty infrastruktury ML spadły o 31%. Modele i ich ewaluację przygotowywały zespoły produktowe.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 79,
+      "summary": "Silne zaplecze infrastrukturalne i doświadczenie z dyżurami. Wycofał aplikację po zaproszeniu na rozmowę.",
+      "stage": "withdrawn",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-10-10T07:55:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-10-14T11:00:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "interview_invited",
+          "at": "2026-10-15T09:10:00.000Z",
+          "note": "Zaproszenie na rozmowę techniczną."
+        },
+        {
+          "stage": "withdrawn",
+          "at": "2026-10-21T18:30:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Platforma serwowania modeli",
+        "own": [
+          "Odpowiadałem za przeniesienie serwowania modeli na wspólną platformę i wprowadziłem limity kosztów GPU dla zespołów."
+        ],
+        "team": ["Modele i ich ewaluację przygotowywały zespoły produktowe."],
+        "result": ["Miesięczne koszty infrastruktury ML spadły o 31%."]
+      }
+    },
+    {
+      "id": "northstar-app-004",
+      "candidateId": "candidate-magdalena",
+      "jobId": "20000000-0000-4000-8000-000000000011",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "AI Evaluation Specialist — dokumentacja medyczna",
+      "candidateName": "Magdalena Krawczyk",
+      "cv": "lek. Magdalena Krawczyk — lekarka, specjalizacja z chorób wewnętrznych (w trakcie)\n2021–2026: oddział chorób wewnętrznych szpitala wojewódzkiego. Koordynacja wdrożenia elektronicznej dokumentacji na oddziale, szkolenia dla rezydentów.\n2024–2025: studia podyplomowe z informatyki medycznej.\nUmiejętności: dokumentacja kliniczna, ICD-10, praca z zespołami IT, analiza przypadków.",
+      "answer": "Na oddziale koordynowałam wdrożenie elektronicznej dokumentacji. Sama przygotowałam listę kontrolną typowych pominięć w epikryzach i przeszkoliłam 14 rezydentów. Po trzech miesiącach liczba epikryz zwracanych do poprawy spadła o połowę. Konfigurację systemu wykonywał dział IT szpitala.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 89,
+      "summary": "Praktyka kliniczna połączona z doświadczeniem we wdrożeniu dokumentacji elektronicznej. Dobrze opisuje własny wkład i jego granice.",
+      "stage": "interview_invited",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-10-15T22:10:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-10-18T09:00:00.000Z",
+          "note": "Bardzo dobre dopasowanie do roli."
+        },
+        {
+          "stage": "interview_invited",
+          "at": "2026-10-20T10:30:00.000Z",
+          "note": "Termin uzgodniony z uwzględnieniem dyżurów."
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Dokumentacja elektroniczna na oddziale",
+        "own": [
+          "Sama przygotowałam listę kontrolną typowych pominięć w epikryzach i przeszkoliłam 14 rezydentów."
+        ],
+        "team": ["Konfigurację systemu wykonywał dział IT szpitala."],
+        "result": ["Po trzech miesiącach liczba epikryz zwracanych do poprawy spadła o połowę."]
+      }
+    },
+    {
+      "id": "northstar-app-005",
+      "candidateId": "candidate-joanna-s",
+      "jobId": "20000000-0000-4000-8000-000000000011",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "AI Evaluation Specialist — dokumentacja medyczna",
+      "candidateName": "Joanna Sikora",
+      "cv": "Joanna Sikora — pielęgniarka koordynująca\n2016–2026: oddział intensywnej terapii, od 2022 pielęgniarka koordynująca. Standardy przekazania dyżuru, szkolenia nowych pracowników, audyty dokumentacji.\nKursy: zarządzanie jakością w ochronie zdrowia, podstawy analizy danych w arkuszu.",
+      "answer": "Od dwóch lat prowadzę audyty dokumentacji pielęgniarskiej na oddziale. Opracowałam nowy formularz przekazania dyżuru, który teraz stosuje cały oddział. Z narzędziami AI pracowałam tylko prywatnie, ale chcę się tego nauczyć.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 72,
+      "summary": "Duże doświadczenie kliniczne i praktyka w audytach dokumentacji. Brak kontaktu z narzędziami AI, do omówienia gotowość do nauki.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-11-24T19:45:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Przekazanie dyżuru na OIOM",
+        "own": [
+          "Od dwóch lat prowadzę audyty dokumentacji pielęgniarskiej na oddziale.",
+          "Opracowałam nowy formularz przekazania dyżuru, który teraz stosuje cały oddział."
+        ],
+        "team": [],
+        "result": []
+      }
+    },
+    {
+      "id": "northstar-app-006",
+      "candidateId": "candidate-rafal",
+      "jobId": "20000000-0000-4000-8000-000000000005",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Growth Lead — AI Products",
+      "candidateName": "Rafał Zając",
+      "cv": "Rafał Zając — Growth Marketing Manager\n2022–2026: SaaS dla gabinetów stomatologicznych. Odpowiedzialność za pozyskanie i aktywację, budżet 1,2 mln zł rocznie, zespół 3 osób.\n2018–2022: performance marketing w agencji, klienci B2B.\nUmiejętności: eksperymenty, lejki B2B, content, analityka (GA4, HubSpot), współpraca ze sprzedażą.",
+      "answer": "W firmie z oprogramowaniem dla gabinetów prowadziłem program poleceń i zmieniłem definicję kwalifikowanego kontaktu razem ze sprzedażą. Liczba demo zakończonych płatnym pilotażem wzrosła z 11% do 19%. Kampanie płatne realizowała agencja zewnętrzna.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 74,
+      "summary": "Doświadczenie w growth dla klientów z sektora medycznego i mierzalny wynik. Warto dopytać o długie cykle sprzedaży szpitalnej.",
+      "stage": "reviewed",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-09-22T08:20:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-09-29T14:00:00.000Z",
+          "note": "Do porównania z pozostałymi kandydaturami na rolę Growth Lead."
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Program poleceń dla gabinetów",
+        "own": [
+          "W firmie z oprogramowaniem dla gabinetów prowadziłem program poleceń i zmieniłem definicję kwalifikowanego kontaktu razem ze sprzedażą."
+        ],
+        "team": ["Kampanie płatne realizowała agencja zewnętrzna."],
+        "result": ["Liczba demo zakończonych płatnym pilotażem wzrosła z 11% do 19%."]
+      }
+    },
+    {
+      "id": "northstar-app-007",
+      "candidateId": "candidate-dominika",
+      "jobId": "20000000-0000-4000-8000-000000000005",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Growth Lead — AI Products",
+      "candidateName": "Dominika Szewczyk",
+      "cv": "Dominika Szewczyk — Marketing Lead\n2023–2026: startup healthtech (telekonsultacje), marketing na rynkach Portugalii i Hiszpanii.\n2019–2023: content marketing w software house.\nUmiejętności: content, SEO, marketing produktowy, języki: polski, angielski, portugalski.",
+      "answer": "Jestem osobą bardzo zorientowaną na wynik i lubię pracę z danymi. Marketing w ochronie zdrowia to moja pasja i chętnie opowiem więcej podczas rozmowy.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 63,
+      "summary": "Doświadczenie w healthtech na rynkach europejskich. Odpowiedź ogólna, bez opisu konkretnych działań i wyników.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-11-27T12:00:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "missing",
+        "area": "Marketing w healthtech",
+        "own": [],
+        "team": [],
+        "result": []
+      }
+    },
+    {
+      "id": "northstar-app-008",
+      "candidateId": "candidate-karol",
+      "jobId": "20000000-0000-4000-8000-000000000007",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Data Engineer — dane kliniczne",
+      "candidateName": "Karol Mazurek",
+      "cv": "Karol Mazurek — Data Engineer\n2022–2026: sieć laboratoriów diagnostycznych. Przepływy danych z 60 punktów pobrań, standaryzacja wyników badań, pseudonimizacja danych do analiz.\n2020–2022: BI Developer w firmie ubezpieczeniowej.\nUmiejętności: Python, SQL, Airflow, dbt, BigQuery, HL7.",
+      "answer": "W sieci laboratoriów zbudowałem przepływ, który ujednolicał wyniki badań z 60 punktów pobrań do wspólnego słownika. Zaprojektowałem też proces pseudonimizacji uzgodniony z inspektorem ochrony danych. Czas przygotowania danych do raportów skrócił się z tygodnia do jednego dnia. Raporty dla lekarzy przygotowywał zespół analityków.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 82,
+      "summary": "Bezpośrednie doświadczenie z danymi medycznymi i pseudonimizacją. Przeszedł pierwszą rozmowę, rekomendowany do kolejnego etapu.",
+      "stage": "continued",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-10-23T09:15:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-10-26T10:00:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "interview_invited",
+          "at": "2026-10-27T08:45:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "first_conversation_held",
+          "at": "2026-11-04T13:00:00.000Z",
+          "note": "Dobra znajomość HL7 i wersjonowania danych."
+        },
+        {
+          "stage": "continued",
+          "at": "2026-11-12T16:20:00.000Z",
+          "note": "Spotkanie z zespołem danych 3.12."
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Standaryzacja wyników badań",
+        "own": [
+          "W sieci laboratoriów zbudowałem przepływ, który ujednolicał wyniki badań z 60 punktów pobrań do wspólnego słownika.",
+          "Zaprojektowałem też proces pseudonimizacji uzgodniony z inspektorem ochrony danych."
+        ],
+        "team": ["Raporty dla lekarzy przygotowywał zespół analityków."],
+        "result": ["Czas przygotowania danych do raportów skrócił się z tygodnia do jednego dnia."]
+      }
+    },
+    {
+      "id": "northstar-app-009",
+      "candidateId": "candidate-hanna",
+      "jobId": "20000000-0000-4000-8000-000000000007",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Data Engineer — dane kliniczne",
+      "candidateName": "Hanna Górska",
+      "cv": "Hanna Górska — analityczka danych\n2021–2026: dział kontrolingu szpitala klinicznego. Raporty dla dyrekcji, rozliczenia z NFZ, hurtownia danych.\nUmiejętności: SQL, Power BI, Excel, podstawy Pythona.",
+      "answer": "Bardzo interesuje mnie praca z danymi medycznymi i rozwój w kierunku inżynierii danych. Uważam, że moje doświadczenie ze szpitala będzie dużą wartością dla zespołu.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 66,
+      "summary": "Zna dane szpitalne od strony rozliczeń. Odpowiedź nie opisuje żadnego projektu, a CV wskazuje raczej na rolę analityczną niż inżynierską.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-11-20T20:30:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "missing",
+        "area": "Dane szpitalne",
+        "own": [],
+        "team": [],
+        "result": []
+      }
+    },
+    {
+      "id": "northstar-app-010",
+      "candidateId": "candidate-igor",
+      "jobId": "20000000-0000-4000-8000-000000000007",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Data Engineer — dane kliniczne",
+      "candidateName": "Igor Baran",
+      "cv": "Igor Baran — Junior Data Engineer\n2025–2026: staż i pierwsza praca w software house, przepływy danych dla klienta z branży retail.\n2021–2025: informatyka, AGH. Praca dyplomowa: klasyfikacja zdjęć RTG (projekt zespołowy).\nUmiejętności: Python, SQL, Airflow (podstawy), Docker.",
+      "answer": "Na studiach robiliśmy projekt klasyfikacji zdjęć RTG we współpracy ze szpitalem. W pracy uczestniczę w budowie przepływów danych dla klienta z handlu.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 61,
+      "summary": "Wczesny etap kariery. Projekt opisany głównie jako zespołowy, poziom zbyt niski na rolę mid.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-11-29T10:40:00.000Z",
+          "note": ""
+        }
+      ],
+      "contribution": {
+        "status": "unclear",
+        "area": "Klasyfikacja zdjęć RTG",
+        "own": ["W pracy uczestniczę w budowie przepływów danych dla klienta z handlu."],
+        "team": [
+          "Na studiach robiliśmy projekt klasyfikacji zdjęć RTG we współpracy ze szpitalem."
+        ],
+        "result": []
+      }
+    },
+    {
+      "id": "northstar-app-011",
+      "candidateId": "candidate-pawel",
+      "jobId": "20000000-0000-4000-8000-000000000015",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Clinical AI Product Manager",
+      "candidateName": "Paweł Kubiak",
+      "cv": "Paweł Kubiak — Product Manager\n2022–2026: aplikacja do rejestracji i telekonsultacji dla sieci przychodni. Wprowadzenie triażu objawów z modelem językowym, współpraca z radą medyczną.\n2018–2022: Business Analyst w firmie tworzącej systemy szpitalne.\nUmiejętności: discovery, priorytetyzacja, wymagania regulacyjne (MDR), praca z ekspertami medycznymi.",
+      "answer": "W aplikacji dla przychodni prowadziłem wprowadzenie triażu objawów. Zdecydowałem z radą medyczną, że model nie będzie sugerował rozpoznań, tylko pilność wizyty. Odsetek pacjentów kierowanych do niewłaściwego lekarza spadł o 27%. Model i ewaluację przygotował zespół data science.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 85,
+      "summary": "PM z doświadczeniem w produkcie medycznym z modelem językowym i współpracy z radą medyczną. Dobrze opisuje rezygnację z ryzykownego zakresu.",
+      "stage": "interview_invited",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-10-09T07:30:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-10-13T12:00:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "interview_invited",
+          "at": "2026-10-14T09:00:00.000Z",
+          "note": "Rozmowa z Tomaszem i ekspertem klinicznym."
+        }
+      ],
+      "contribution": {
+        "status": "described",
+        "area": "Triaż objawów w przychodniach",
+        "own": [
+          "W aplikacji dla przychodni prowadziłem wprowadzenie triażu objawów.",
+          "Zdecydowałem z radą medyczną, że model nie będzie sugerował rozpoznań, tylko pilność wizyty."
+        ],
+        "team": ["Model i ewaluację przygotował zespół data science."],
+        "result": ["Odsetek pacjentów kierowanych do niewłaściwego lekarza spadł o 27%."]
+      }
+    },
+    {
+      "id": "northstar-app-012",
+      "candidateId": "candidate-weronika",
+      "jobId": "20000000-0000-4000-8000-000000000015",
+      "companyId": "10000000-0000-4000-8000-000000000002",
+      "jobTitle": "Clinical AI Product Manager",
+      "candidateName": "Weronika Adamczyk",
+      "cv": "Weronika Adamczyk — Product Owner\n2021–2026: platforma e-commerce z artykułami sportowymi. Wyszukiwarka i rekomendacje produktów, backlog dwóch zespołów.\n2019–2021: specjalistka ds. obsługi klienta.\nUmiejętności: Scrum, backlog, analiza danych sprzedażowych, testy A/B.",
+      "answer": "Nasz zespół wdrożył rekomendacje produktów oparte na AI, które znacząco poprawiły sprzedaż. Brałam udział we wszystkich etapach projektu.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "score": 58,
+      "summary": "Doświadczenie produktowe poza sektorem regulowanym. Odpowiedź nie pokazuje własnych decyzji.",
+      "stage": "rejected",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-10-11T16:50:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "reviewed",
+          "at": "2026-10-15T09:40:00.000Z",
+          "note": ""
+        },
+        {
+          "stage": "rejected",
+          "at": "2026-10-16T11:00:00.000Z",
+          "note": "Brak doświadczenia w środowisku regulowanym na poziomie wymaganym w roli senior."
+        }
+      ],
+      "contribution": {
+        "status": "unclear",
+        "area": "Rekomendacje produktów",
+        "own": ["Brałam udział we wszystkich etapach projektu."],
+        "team": [
+          "Nasz zespół wdrożył rekomendacje produktów oparte na AI, które znacząco poprawiły sprzedaż."
+        ],
+        "result": []
+      }
+    }
+  ]
+}

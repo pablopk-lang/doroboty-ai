@@ -18,14 +18,12 @@ export function ProcessTimeline({ items }: { items: TimelineItem[] }) {
     <ol className="ct-timeline process-timeline">
       {items.map((item, index) => (
         <li key={item.id} aria-current={index === items.length - 1 ? "step" : undefined}>
-          <span>
-            <strong>{item.title}</strong>
-            {item.content && <span className="process-timeline-content">{item.content}</span>}
-          </span>
+          <strong>{item.title}</strong>
           <span className="ct-dots" aria-hidden="true"></span>
           <time className="ct-label" dateTime={item.dateTime}>
             {dateFormat.format(new Date(item.dateTime))}
           </time>
+          {item.content && <span className="ct-timeline__note">{item.content}</span>}
         </li>
       ))}
     </ol>

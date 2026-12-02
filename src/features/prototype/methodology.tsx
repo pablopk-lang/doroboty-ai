@@ -1,17 +1,30 @@
+/** Each criterion is an editorial question with one passing and one failing fragment of an offer. */
 const criteria = [
-  ["AI zmienia pracę", "Technologia wpływa na odpowiedzialność, decyzje lub rezultat stanowiska."],
-  [
-    "Wynik da się zobaczyć",
-    "Opis roli wskazuje problem, odbiorcę i efekt, a nie samą listę narzędzi.",
-  ],
-  [
-    "Człowiek zachowuje odpowiedzialność",
-    "Automatyzacja wspiera decyzję; nie ukrywa jej autora ani konsekwencji.",
-  ],
-  [
-    "Oferta daje konkret",
-    "Pokazuje tryb pracy, poziom, formę współpracy i — kiedy to możliwe — wynagrodzenie.",
-  ],
+  {
+    title: "AI zmienia pracę",
+    question: "Czy AI zmienia odpowiedzialność, decyzje lub wynik tej roli?",
+    pass: "Przeglądasz wyniki modelu na przypadkach klinicznych i opisujesz jego błędy.",
+    fail: "Mile widziana znajomość ChatGPT.",
+  },
+  {
+    title: "Wynik da się zobaczyć",
+    question: "Czy z opisu wiadomo, jaki problem rozwiązujesz, dla kogo i po czym poznasz efekt?",
+    pass: "Pierwszy kwartał kończy się używanym rozwiązaniem i zmierzonym czasem obsługi.",
+    fail: "Praca z nowoczesnymi narzędziami AI w dynamicznym zespole.",
+  },
+  {
+    title: "Człowiek zachowuje odpowiedzialność",
+    question: "Czy wiadomo, kto zatwierdza wynik pracy AI i kto odpowiada za skutki?",
+    pass: "Każdą propozycję dekretacji sprawdza księgowa, zanim trafi do systemu.",
+    fail: "AI samodzielnie ocenia kandydatów i odrzuca niepasujące zgłoszenia.",
+  },
+  {
+    title: "Oferta daje konkret",
+    question:
+      "Czy oferta podaje tryb pracy, poziom, formę współpracy i — gdy to możliwe — wynagrodzenie?",
+    pass: "Gdańsk, hybrydowo, mid, umowa o pracę, 10 000–14 000 zł brutto.",
+    fail: "Atrakcyjne wynagrodzenie i elastyczne warunki.",
+  },
 ] as const;
 
 export default function MethodologyPage() {
@@ -31,17 +44,31 @@ export default function MethodologyPage() {
             <span className="ct-ix">01</span> Cztery kryteria
           </h2>
         </div>
-        <div className="ct-panel">
-          {criteria.map(([title, body], index) => (
-            <section key={title} className="ct-step">
-              <div className="ct-step__head">
-                <span className="ct-step__n">0{index + 1}</span>
-                <h3 className="ct-step__title">{title}</h3>
-              </div>
-              <p className="ct-step__body">{body}</p>
-            </section>
+        <ul className="ct-tiles ct-tiles--grid">
+          {criteria.map((criterion, index) => (
+            <li key={criterion.title}>
+              <article className="ct-tile ct-tile--static">
+                <span className="ct-tile__n">0{index + 1}</span>
+                <h3 className="ct-tile__title">{criterion.title}</h3>
+                <p className="ct-tile__text">{criterion.question}</p>
+                <dl className="ct-tile__cases">
+                  <div>
+                    <dt>
+                      <span className="ct-chip ct-chip--invite">przechodzi</span>
+                    </dt>
+                    <dd>„{criterion.pass}”</dd>
+                  </div>
+                  <div>
+                    <dt>
+                      <span className="ct-chip ct-chip--reject">nie przechodzi</span>
+                    </dt>
+                    <dd>„{criterion.fail}”</dd>
+                  </div>
+                </dl>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <section className="ct-section" aria-labelledby="method-note">
         <div className="ct-notice">

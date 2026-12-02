@@ -385,6 +385,30 @@ h3 {
   display: block;
   max-width: 480px;
 }
+/* employer candidate list: search · offer · sort, then stage segments */
+.applications-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px) minmax(0, 240px);
+  gap: var(--ct-s3);
+}
+.applications-toolbar .applications-search {
+  max-width: none;
+}
+.applications-toolbar select {
+  width: 100%;
+}
+.applications-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ct-s3);
+  margin-top: var(--ct-s4);
+}
+@media (max-width: 760px) {
+  .applications-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
 .application-summary {
   margin-top: 6px;
   color: var(--ct-text-body);
@@ -436,19 +460,9 @@ h3 {
 .record-summary p {
   margin: 0;
 }
-.process-timeline li {
-  align-items: flex-start;
-}
-.process-timeline li > span:first-child {
-  display: grid;
-  gap: 2px;
-}
 .process-timeline strong {
   font-weight: 500;
   color: var(--ct-text-strong);
-}
-.process-timeline-content {
-  color: var(--ct-text-muted);
 }
 .process-timeline li[aria-current="step"]::before {
   background: var(--ct-text-strong);
@@ -534,7 +548,8 @@ h3 {
   color: inherit;
   text-decoration: none;
 }
-.ct-row__title a:hover {
+/* rows with one action (.ct-row--action) lift as a whole instead, like the screening rows */
+.ct-row:not(.ct-row--action) .ct-row__title a:hover {
   text-decoration: underline;
 }
 

@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from "react";
+import { useLocation } from "react-router";
 import { BackLink } from "@/components/back-link";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RecordSheet } from "@/components/record-sheet";
@@ -34,6 +35,8 @@ export function ApplicationRecord({
   children?: ReactNode;
   footer?: ReactNode;
 }) {
+  // The employer list keeps its search, stage, offer and sort in the URL; return to the same view.
+  const { search } = useLocation();
   const candidate = audience === "candidate";
   const title = candidate ? application.jobTitle : application.candidateName;
   const context = candidate ? application.candidateName : application.jobTitle;
@@ -42,7 +45,7 @@ export function ApplicationRecord({
   return (
     <article className="recruiting-record">
       <header className="recruiting-header">
-        <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"} current={title}>
+        <BackLink to={candidate ? "/app/aplikacje" : `/app/kandydaci${search}`} current={title}>
           {candidate ? "Moje aplikacje" : "Kandydaci"}
         </BackLink>
         <div className="ct-page__title">

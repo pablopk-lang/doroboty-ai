@@ -41,8 +41,11 @@ describe("job filters", () => {
 
   it("filters deterministic jobs by taxonomy and text", () => {
     const items = joinJobsWithCompanies();
-    expect(filterJobs(items, { category: "build", page: 1 })).toHaveLength(2);
+    expect(filterJobs(items, { category: "build", page: 1 })).toHaveLength(6);
     expect(filterJobs(items, { query: "northstar", page: 1 }).map((job) => job.slug)).toEqual([
+      "data-engineer-dane-kliniczne",
+      "ai-evaluation-specialist-dokumentacja-medyczna",
+      "clinical-ai-product-manager",
       "staff-ai-engineer",
       "growth-lead-ai-products",
     ]);

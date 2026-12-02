@@ -9,7 +9,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
 import { usePrototype } from "./store";
-import { currentPerson, publishedJobs, stageLabels, MIN_APPLICATION_ANSWER_LENGTH } from "./model";
+import {
+  currentPerson,
+  publishedJobs,
+  stageLabels,
+  stages,
+  MIN_APPLICATION_ANSWER_LENGTH,
+  type Application,
+  type Stage,
+} from "./model";
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
@@ -61,7 +69,7 @@ export function PersonPicker() {
       <ul className="ct-list">
         {people.map((person, index) => (
           <li key={person.id}>
-            <div className="ct-row person-picker__row">
+            <div className="ct-row ct-row--action person-picker__row">
               <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
               <div>
                 <h3 className="ct-row__title">{person.name}</h3>
@@ -72,6 +80,7 @@ export function PersonPicker() {
               <div className="ct-row__side">
                 <Button
                   variant="outline"
+                  className="ct-row__action"
                   onClick={() => {
                     run({ type: "select_person", id: person.id });
                     navigate(
@@ -502,24 +511,102 @@ export function ApplyPage() {
     </section>
   );
 }
+/* Employer candidate list: stage groups, offer and sort live in the URL so the detail view's back link keeps them. */
+type StageGroup = "all" | "new" | "active" | "closed";
+const stageGroups: [StageGroup, string, string, readonly Stage[]][] = [
+  ["all", "", "Wszyscy", stages],
+  ["new", "do-decyzji", "Do decyzji", ["submitted"]],
+  [
+    "active",
+    "w-procesie",
+    "W procesie",
+    ["reviewed", "interview_invited", "first_conversation_held", "continued"],
+  ],
+  ["closed", "zakonczone", "Zakończone", ["hired", "rejected", "withdrawn"]],
+];
+const sortOptions = [
+  ["", "Sortuj: najnowsze"],
+  ["najstarsze", "Sortuj: najstarsze"],
+  ["match", "Sortuj: najwyższy Match"],
+  ["etap", "Sortuj: najdalszy etap"],
+  ["nazwisko", "Sortuj: nazwisko A–Z"],
+] as const;
+// Furthest along first; closed processes last.
+const stageRank: Record<Stage, number> = {
+  hired: 0,
+  continued: 1,
+  first_conversation_held: 2,
+  interview_invited: 3,
+  reviewed: 4,
+  submitted: 5,
+  withdrawn: 6,
+  rejected: 7,
+};
+const surname = (name: string) => name.trim().split(/\s+/).at(-1) ?? name;
+const sentAt = (a: Application) => a.events[0].at;
+function sortApplications(list: Application[], sort: string) {
+  const byName = (a: Application, b: Application) =>
+    surname(a.candidateName).localeCompare(surname(b.candidateName), "pl") ||
+    a.candidateName.localeCompare(b.candidateName, "pl");
+  const compare: Record<string, (a: Application, b: Application) => number> = {
+    najstarsze: (a, b) => sentAt(a).localeCompare(sentAt(b)),
+    match: (a, b) => b.score - a.score || byName(a, b),
+    etap: (a, b) => stageRank[a.stage] - stageRank[b.stage] || b.score - a.score,
+    nazwisko: byName,
+  };
+  return [...list].sort(compare[sort] ?? ((a, b) => sentAt(b).localeCompare(sentAt(a))));
+}
+
 export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
-  const [query, setQuery] = useState("");
-  const [params] = useSearchParams();
-  const applications = state.applications.filter(
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") ?? "";
+  const setParam = (key: string, value: string) =>
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        next.delete("wyslano");
+        return next;
+      },
+      { replace: true },
+    );
+  const own = state.applications.filter((x) =>
+    employer ? x.companyId === person.companyId : x.candidateId === person.id,
+  );
+  const companyJobs = employer
+    ? state.jobs.filter((job) => own.some((a) => a.jobId === job.id))
+    : [];
+  const jobSlug = params.get("oferta") ?? "";
+  const job = companyJobs.find((x) => x.slug === jobSlug);
+  const group =
+    stageGroups.find(([, param]) => param === (params.get("etap") ?? "")) ?? stageGroups[0];
+  const sort = sortOptions.some(([value]) => value === params.get("sort"))
+    ? (params.get("sort") ?? "")
+    : "";
+  const searched = own.filter(
     (x) =>
-      (employer ? x.companyId === person.companyId : x.candidateId === person.id) &&
+      (!job || x.jobId === job.id) &&
       `${x.candidateName} ${x.jobTitle}`
         .toLocaleLowerCase("pl")
         .includes(query.toLocaleLowerCase("pl")),
   );
+  const applications = employer
+    ? sortApplications(
+        searched.filter((x) => group[3].includes(x.stage)),
+        sort,
+      )
+    : searched;
+  const filtered = Boolean(query || job || group[0] !== "all");
+  const reset = () => setParams({}, { replace: true });
   return (
     <>
       <PageTitle
         lead={
           <>
-            {applications.length} {pl(applications.length, "aplikacja", "aplikacje", "aplikacji")}.{" "}
+            {own.length} {pl(own.length, "aplikacja", "aplikacje", "aplikacji")}.{" "}
             <span className="ct-ctx">
               {employer ? "Zgłoszenia do ofert Twojej firmy." : "Twoje zgłoszenia i ich etap."}
             </span>
@@ -531,33 +618,103 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
       {params.has("wyslano") && (
         <Notice label="Aplikacja wysłana">Aplikacja została wysłana.</Notice>
       )}
-      <label className="ct-search applications-search">
-        <span className="ct-sr-only">
-          {employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
-        </span>
-        <input
-          className="ct-input"
-          aria-label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
-          placeholder={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </label>
+      <div className={employer ? "applications-toolbar" : undefined}>
+        <label className="ct-search applications-search">
+          <span className="ct-sr-only">
+            {employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
+          </span>
+          <input
+            className="ct-input"
+            aria-label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
+            placeholder={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}
+            value={query}
+            onChange={(e) => setParam("q", e.target.value)}
+          />
+        </label>
+        {employer && (
+          <>
+            <label>
+              <span className="ct-sr-only">Oferta</span>
+              <select
+                className="ct-input app-native-select"
+                aria-label="Oferta"
+                value={job?.slug ?? ""}
+                onChange={(e) => setParam("oferta", e.target.value)}
+              >
+                <option value="">Wszystkie oferty</option>
+                {companyJobs.map((x) => (
+                  <option key={x.id} value={x.slug}>
+                    {x.title} ({own.filter((a) => a.jobId === x.id).length})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="ct-sr-only">Sortowanie</span>
+              <select
+                className="ct-input app-native-select"
+                aria-label="Sortowanie"
+                value={sort}
+                onChange={(e) => setParam("sort", e.target.value)}
+              >
+                {sortOptions.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
+      </div>
+      {employer && (
+        <div className="applications-filters">
+          <div className="ct-seg" role="group" aria-label="Etap procesu">
+            {stageGroups.map(([key, param, label, members]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={group[0] === key}
+                onClick={() => setParam("etap", param)}
+              >
+                {label} <b>{searched.filter((x) => members.includes(x.stage)).length}</b>
+              </button>
+            ))}
+          </div>
+          {filtered && (
+            <button type="button" className="ct-btn app-btn--sm" onClick={reset}>
+              <span>Wyczyść filtry</span>
+            </button>
+          )}
+        </div>
+      )}
       <div className="ct-section">
-        <div className="ct-rule">
+        <div className="ct-rule applications-head">
           <h2 className="ct-label">
             <span className="ct-ix">01</span> {employer ? "Zgłoszenia" : "Aplikacje"}
           </h2>
+          {employer && (
+            <span className="ct-label" role="status">
+              {filtered ? `${applications.length} z ${own.length}` : own.length}
+            </span>
+          )}
         </div>
         {applications.length ? (
           <ul className="ct-list">
             {applications.map((a, index) => (
               <li key={a.id}>
-                <div className="ct-row">
+                <div className="ct-row ct-row--action">
                   <span className="ct-label">{String(index + 1).padStart(2, "0")} /</span>
                   <div>
                     <h3 className="ct-row__title">
-                      <Link to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}>
+                      <Link
+                        className="ct-row__action"
+                        to={
+                          employer
+                            ? `/app/kandydaci/${a.id}${params.size ? `?${params}` : ""}`
+                            : `/app/aplikacje/${a.id}`
+                        }
+                      >
                         {employer ? a.candidateName : a.jobTitle}
                       </Link>
                     </h3>
@@ -565,7 +722,10 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
                       {employer
                         ? a.jobTitle
                         : state.companies.find((x) => x.id === a.companyId)?.name}{" "}
-                      <span className="ct-ctx">· {stageLabels[a.stage]}</span>
+                      <span className="ct-ctx">
+                        · {stageLabels[a.stage]}
+                        {employer && ` · wysłane ${shortDate(sentAt(a))}`}
+                      </span>
                     </p>
                     {employer && <p className="ct-row__meta application-summary">{a.summary}</p>}
                   </div>
@@ -582,12 +742,27 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
             ))}
           </ul>
         ) : (
-          <Empty>Brak aplikacji spełniających kryteria.</Empty>
+          <Empty>
+            Brak aplikacji spełniających kryteria.
+            {employer && filtered && (
+              <>
+                {" "}
+                <button type="button" className="ct-btn app-btn--sm" onClick={reset}>
+                  <span>Wyczyść filtry</span>
+                </button>
+              </>
+            )}
+          </Empty>
         )}
       </div>
     </>
   );
 }
+const shortDate = (iso: string) => {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
+};
 export function ApplicationDetail({ employer = false }: { employer?: boolean }) {
   const { id } = useParams();
   const { state } = usePrototype();

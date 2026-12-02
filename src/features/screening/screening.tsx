@@ -1,5 +1,5 @@
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import {
   currentPerson,
   nextStages,
@@ -101,6 +101,31 @@ function useCompanyApplications() {
   return { company, applications };
 }
 
+/** Metric tiles double as list filters (v1.36); the choice lives in the URL so the detail view keeps it. */
+type Filter = "all" | "described" | "unclear" | "decided";
+const filterParam: Record<Exclude<Filter, "all">, string> = {
+  described: "opisany",
+  unclear: "niejasny",
+  decided: "decyzje",
+};
+const matches = (a: Application, filter: Filter) =>
+  filter === "all" ||
+  (filter === "described" && a.contribution?.status === "described") ||
+  (filter === "unclear" && a.contribution?.status !== "described") ||
+  (filter === "decided" && a.stage !== "submitted");
+
+function useFilter() {
+  const [params, setParams] = useSearchParams();
+  const value = params.get("filtr");
+  const filter: Filter =
+    (Object.keys(filterParam) as Exclude<Filter, "all">[]).find((k) => filterParam[k] === value) ??
+    "all";
+  const setFilter = (next: Filter) =>
+    setParams(next === "all" ? {} : { filtr: filterParam[next] }, { replace: true });
+  const search = filter === "all" ? "" : `?filtr=${filterParam[filter]}`;
+  return { filter, setFilter, search };
+}
+
 function Scope({ children }: { children: ReactNode }) {
   return <div className="screening">{children}</div>;
 }
@@ -109,10 +134,12 @@ function Rows({
   applications,
   currentId,
   compact = false,
+  search = "",
 }: {
   applications: Application[];
   currentId?: string;
   compact?: boolean;
+  search?: string;
 }) {
   return (
     <ul className="ct-list">
@@ -120,7 +147,7 @@ function Rows({
         <li key={a.id}>
           <Link
             className="ct-row"
-            to={`/app/screening/${a.id}`}
+            to={`/app/screening/${a.id}${search}`}
             aria-current={a.id === currentId ? "page" : undefined}
           >
             <span className="ct-label">{pad(index + 1)} /</span>
@@ -150,6 +177,8 @@ function Rows({
 
 export function ScreeningList() {
   const { company, applications } = useCompanyApplications();
+  const { filter, setFilter, search } = useFilter();
+  const visible = applications.filter((a) => matches(a, filter));
   const n = applications.length;
   const described = applications.filter((a) => a.contribution?.status === "described").length;
   const decided = applications.filter((a) => a.stage !== "submitted").length;
@@ -168,31 +197,42 @@ export function ScreeningList() {
           </p>
         </div>
       </div>
-      <div className="ct-metrics">
-        <div>
-          <b>{n}</b>
-          <span className="ct-label">{pl(n, "zgłoszenie", "zgłoszenia", "zgłoszeń")}</span>
-        </div>
-        <div>
-          <b>{described}</b>
-          <span className="ct-label">wkład opisany</span>
-        </div>
-        <div>
-          <b>{n - described}</b>
-          <span className="ct-label">wkład niejasny lub brak</span>
-        </div>
-        <div>
-          <b>{decided}</b>
-          <span className="ct-label">{pl(decided, "decyzja", "decyzje", "decyzji")}</span>
-        </div>
+      <div className="ct-metrics ct-metrics--filter" role="group" aria-label="Filtruj zgłoszenia">
+        {(
+          [
+            ["all", n, pl(n, "zgłoszenie", "zgłoszenia", "zgłoszeń")],
+            ["described", described, "wkład opisany"],
+            ["unclear", n - described, "wkład niejasny lub brak"],
+            ["decided", decided, pl(decided, "decyzja", "decyzje", "decyzji")],
+          ] as const
+        ).map(([key, count, label]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={filter === key}
+            onClick={() => setFilter(filter === key ? "all" : key)}
+          >
+            <b>{count}</b>
+            <span className="ct-label">{label}</span>
+          </button>
+        ))}
       </div>
       <div className="ct-rule screening-gap">
         <h2 className="ct-label">
           <span className="ct-ix">01</span> Zgłoszenia
         </h2>
       </div>
-      {n ? (
-        <Rows applications={applications} />
+      {visible.length ? (
+        <Rows applications={visible} search={search} />
+      ) : n ? (
+        <div className="ct-empty">
+          <span className="ct-label">Brak zgłoszeń w tym filtrze</span>
+          <p>
+            <button type="button" className="ct-btn" onClick={() => setFilter("all")}>
+              <span>Pokaż wszystkie</span>
+            </button>
+          </p>
+        </div>
       ) : (
         <div className="ct-empty">
           <span className="ct-label">Brak zgłoszeń</span>
@@ -468,7 +508,11 @@ function DecisionStep({ application }: { application: Application }) {
 
 export function ScreeningDetail() {
   const { id } = useParams();
-  const { applications } = useCompanyApplications();
+  const { applications: all } = useCompanyApplications();
+  const { filter, search } = useFilter();
+  const filtered = all.filter((a) => matches(a, filter));
+  // A decision can move the open application out of the filter; then the whole list stays in view.
+  const applications = filtered.some((a) => a.id === id) ? filtered : all;
   // Each application opens at the top; hash navigation keeps the previous scroll otherwise.
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -481,7 +525,7 @@ export function ScreeningDetail() {
   return (
     <Scope>
       <nav className="screening-nav" aria-label="Nawigacja po zgłoszeniach">
-        <Link className="ct-btn" to="/app/screening">
+        <Link className="ct-btn" to={`/app/screening${search}`}>
           <span>← Lista</span>
         </Link>
         <span className="ct-label">
@@ -489,7 +533,7 @@ export function ScreeningDetail() {
         </span>
         <span className="screening-nav__pn">
           {prev ? (
-            <Link className="ct-btn" to={`/app/screening/${prev.id}`}>
+            <Link className="ct-btn" to={`/app/screening/${prev.id}${search}`}>
               <span>↑ Poprzednie</span>
             </Link>
           ) : (
@@ -498,7 +542,7 @@ export function ScreeningDetail() {
             </span>
           )}
           {next ? (
-            <Link className="ct-btn" to={`/app/screening/${next.id}`}>
+            <Link className="ct-btn" to={`/app/screening/${next.id}${search}`}>
               <span>↓ Następne</span>
             </Link>
           ) : (
@@ -515,7 +559,12 @@ export function ScreeningDetail() {
               <span className="ct-ix">01</span> Zgłoszenia
             </h2>
           </div>
-          <Rows applications={applications} currentId={application.id} compact />
+          <Rows
+            applications={applications}
+            currentId={application.id}
+            search={applications === filtered ? search : ""}
+            compact
+          />
         </aside>
         <article className="ct-panel" key={application.id}>
           <header className="ct-panel__head">
