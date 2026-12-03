@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { initialState, transition, type Action, type State } from "./model";
-import { parseState, readState, saveState, type StoragePort } from "./storage";
+import { STORAGE_KEY, parseState, readState, saveState, type StoragePort } from "./storage";
 function browserStorage(): StoragePort | null {
   try {
     return window.localStorage;
@@ -54,6 +54,24 @@ function useStore() {
   useEffect(() => {
     document.documentElement.classList.remove("dark");
   }, []);
+  // Another tab of this browser saved the shared scenario: adopt it before this tab's next
+  // change, so a stale tab never overwrites newer work. Unreadable or removed values are ignored.
+  useEffect(() => {
+    if (blocked) return;
+    function adoptForeignSave(e: StorageEvent) {
+      if (e.key !== STORAGE_KEY || e.newValue === null) return;
+      try {
+        const next = parseState(e.newValue);
+        latest.current = next;
+        setState(next);
+        setIssue("");
+      } catch {
+        // Keep the current state; this tab's next save stays readable.
+      }
+    }
+    window.addEventListener("storage", adoptForeignSave);
+    return () => window.removeEventListener("storage", adoptForeignSave);
+  }, [blocked]);
   return {
     state,
     issue,

@@ -275,6 +275,54 @@ test("storage denial keeps the app usable and offers export", async ({ page }) =
   await page.goto("/#/app/profil");
   await expect(page.getByLabel("Imię i nazwisko")).toHaveValue("Anna Kowalska");
 });
+test("a tab adopts changes saved in another tab instead of overwriting them", async ({
+  context,
+}) => {
+  const first = await context.newPage();
+  await choose(first, "Anna Kowalska");
+  const second = await context.newPage();
+  await second.goto("/#/app/profil");
+  await expect(second.getByLabel("Imię i nazwisko")).toHaveValue("Anna Kowalska");
+  await first.goto("/#/aplikuj/ai-product-manager");
+  await first
+    .getByLabel("Dlaczego pasujesz do tej roli?")
+    .fill(
+      "Zaprojektowałam proces automatyzacji i przeprowadziłam badania użytkowników. Wynik: krótszy czas obsługi zgłoszeń o 30%.",
+    );
+  await first.getByRole("checkbox").check();
+  await first.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
+  await expect(first.getByText("Aplikacja została wysłana.", { exact: false })).toBeVisible();
+  const submitted = await first.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key)!).applications.length,
+    STORAGE_KEY,
+  );
+  await second.getByLabel("Nagłówek zawodowy").fill("Nagłówek zapisany w drugiej karcie");
+  await second.getByRole("button", { name: "Zapisz profil", exact: true }).click();
+  const saved = await second.evaluate((key) => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY);
+  expect(saved.applications).toHaveLength(submitted);
+  await first.goto("/#/app/aplikacje");
+  await expect(first.getByRole("link", { name: "AI Product Manager", exact: true })).toBeVisible();
+});
+test("an unexpected render error shows a recovery screen with the saved data", async ({ page }) => {
+  await choose(page, "Anna Kowalska");
+  await page.addInitScript(() => {
+    const fail = () => {
+      throw new Error("Injected render failure");
+    };
+    for (const proto of [Intl.NumberFormat.prototype, Intl.DateTimeFormat.prototype])
+      Object.defineProperty(proto, "format", { get: () => fail });
+  });
+  await page.goto("/#/oferty");
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Coś poszło nie tak" })).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Pobierz kopię danych" }).click();
+  const file = await (await download).path();
+  const exported = JSON.parse(await readFile(file, "utf8"));
+  expect(exported).toEqual(
+    await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY),
+  );
+});
 test("map, hash deep links and unknown records work without external requests", async ({
   page,
 }) => {
