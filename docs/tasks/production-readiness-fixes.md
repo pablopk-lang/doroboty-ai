@@ -35,3 +35,7 @@ Reviewed the diff after the gate. The listener depends on `blocked`, so a blocke
 ## Follow-up: hosting decision
 
 The owner chose Vercel (Hobby) on 2026-12-03. docs/release.md now contains Vercel project settings, Hobby limits, Instant Rollback steps (previous deployment only on Hobby), recovery and failure-notification facts checked against the Vercel documentation that day. The owner then confirmed the audience (course participants, instructors and usability testers) and that they respond to outages via Vercel failure e-mails; both are recorded in docs/release.md. Only the Hobby fair-use fit remains for the owner to confirm (a recommendation, not a release blocker). The final audit rates the preparation stage 20/20, "Gotowe do wdrożenia"; deployment checks wait for Q4.2.
+
+## Follow-up: flaky employer list test
+
+CI on PR #3 failed in `./scripts/verify`. Locally with CI settings (`CI=1`: 2 workers, 1 retry) only `employer candidate list … keeps the view after the detail` failed, 3 of 3 runs, also on the unchanged 38bd225 code. The test clicked "Kandydaci" before the candidate detail rendered, so `.last()` resolved to the navigation link on the list, which drops the view parameters. The app keeps them (row link `workspace.tsx:714`, back link `application-record.tsx:48`). The test now waits for the detail heading first. Verification: 20 of 20 repeats with `CI=1 --retries=0`, then the full suite 39/39 in 3 of 3 CI-mode runs; the rest of `./scripts/verify` passed (e2e there still needs Chromium 1243 locally).

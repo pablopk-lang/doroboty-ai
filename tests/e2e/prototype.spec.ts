@@ -187,6 +187,9 @@ test("employer candidate list filters by stage and offer, sorts, and keeps the v
   await page.getByRole("combobox", { name: "Sortowanie", exact: true }).selectOption("nazwisko");
   await expect(rows.first()).toContainText("Weronika Adamczyk");
   await rows.first().getByRole("link").click();
+  // Wait for the detail before going back: on the list, the only "Kandydaci" link is the
+  // navigation item, which (correctly) drops the list view parameters.
+  await expect(page.getByRole("heading", { level: 1, name: "Weronika Adamczyk" })).toBeVisible();
   await page.getByRole("link", { name: "Kandydaci", exact: true }).last().click();
   await expect(page).toHaveURL(/sort=nazwisko/);
   await expect(rows.first()).toContainText("Weronika Adamczyk");
