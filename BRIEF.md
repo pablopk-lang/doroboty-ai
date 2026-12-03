@@ -27,7 +27,7 @@ A shareable static build contains no secrets and provides no confidentiality bet
 
 Participants investigate user needs, choose a solution, change the prototype and test it with a real person. The historical case distinguishes completed applications and text-based proxy scores from recruiting outcomes. Synthetic evidence does not establish product effectiveness.
 
-Canonical original Polish materials in docs/source are historical instructor references, not setup instructions or participant package content.
+Canonical original Polish materials in docs/source are historical instructor references, not setup instructions or participant package content. They are kept only in local copies: the folder is in .gitignore and is not part of the public repository.
 
 ## Success
 
