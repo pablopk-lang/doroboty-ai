@@ -35,7 +35,29 @@ Chosen by the owner on 2026-12-03. Facts below were checked against the Vercel d
 - Do not add a rewrite to `/index.html`: routes use `#`, so every address is served by `index.html` already.
 - Production deploys come from the `main` branch; pull requests get preview addresses.
 - Hobby includes 100 GB Fast Data Transfer and 1,000,000 CDN requests per month and allows 100 MB per static upload. The build is about 15 MB and a first visit downloads about 1 MB. When a Hobby limit is exceeded, the feature stops until the 30-day cycle ends; the Hobby pages list no overage charges.
-- The pages above do not state who may use Hobby. Before publishing, read Vercel's fair-use guidelines and confirm a course prototype fits the Hobby plan (not checked in this pass).
+- Who may use Hobby (checked 2026-12-03): the [Terms of Service](https://vercel.com/legal/terms), section 4 "Hobby Plan" (last updated 2026-10-19), limit Hobby to "personal or non-commercial use" and let Vercel disable or remove Hobby deployments at its discretion. The [Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) (last updated 2026-11-12) list static sites and single page applications as examples of fair use. This prototype is a free, non-commercial course project with no ads, payments or data collection, so it fits Hobby. Revisit this if the site starts serving a business (paid use, a client, promotion of a company).
+
+## Deployments
+
+| Date       | Address                              | Commit             | Smoke check |
+| ---------- | ------------------------------------ | ------------------ | ----------- |
+| 2026-12-03 | https://doroboty-ai-seven.vercel.app | `33d45d7` (`main`) | 9/9 passed  |
+
+The Vercel project `doroboty-ai` (account "pablopk-5910's projects", Hobby) is linked to `pablopk-lang/doroboty-ai`: pushes to `main` deploy to production and pull requests get preview addresses. Settings were set explicitly: Framework Preset Vite, Build Command `npm run build`, Output Directory `dist`, Node.js 24.x, no environment variables, no `vercel.json` and no rewrites. The build log shows the clone of `main` @ `33d45d7`, `tsc --noEmit && vite build` and no errors.
+
+Deployment Protection is Vercel's standard setting ("Vercel Authentication", all deployments except production domains). The production address returns 200 without logging in. Deployment-specific, branch and preview addresses (`*-ideye.vercel.app`) redirect to the Vercel login. The name `doroboty-ai.vercel.app` was already taken, so Vercel assigned `doroboty-ai-seven.vercel.app`.
+
+Smoke check of 2026-12-03 (22:36–22:38 UTC) in a fresh browser session with empty localStorage, sessionStorage and cookies:
+
+1. Pass. `/#/` loads and the console is empty.
+2. Pass. `/#/oferty` shows 18 offers; the search "Junior" gives 1 and the category "twórz AI" gives 6.
+3. Pass. `/#/oferty/ai-product-manager` opens the offer after a reload.
+4. Pass. As Anna Kowalska, the application to "AI Product Manager" shows "Aplikacja została wysłana." and stays in "Moje aplikacje" after a reload.
+5. Pass. `cv/anna-kowalska-cv-v1.pdf` is served as `application/pdf`, is byte-identical to `public/cv/anna-kowalska-cv-v1.pdf` and renders as a one-page CV.
+6. Pass. As Tomasz Zieliński, "Kandydaci" lists 12 candidates and the detail of Igor Baran opens.
+7. Pass. "Eksportuj dane" produces `doroboty-scenariusz.json` (`application/json`, about 100 KB, valid JSON that includes the test application). The check captured the file in the page rather than saving it to disk.
+8. Pass. Every request and every loaded resource used `https://doroboty-ai-seven.vercel.app`; there were no external hosts.
+9. Pass. HTTPS with a valid `*.vercel.app` certificate (Google Trust Services, valid until 2027-01-29); plain HTTP redirects to HTTPS with 308.
 
 ## Roll back to the previous version
 
