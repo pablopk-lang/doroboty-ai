@@ -110,6 +110,7 @@ describe("analytics privacy", () => {
     expect(options.session_recording.maskAllInputs).toBe(true);
     expect(options.session_recording.maskTextSelector).toBe("*");
     expect(options.session_recording.recordBody).toBe(false);
+    expect(options.enable_recording_console_log).toBe(false);
     expect(options.disable_external_dependency_loading).toBe(true);
   });
 });

@@ -34,7 +34,7 @@ let loading: Promise<PostHog | null> | null = null;
 
 /* posthog-js and its recorder are fetched from this site only after consent. */
 function loadPostHog(settings: AnalyticsConfig) {
-  loading ??= Promise.all([import("posthog-js"), import("posthog-js/dist/recorder")])
+  loading ??= Promise.all([import("posthog-js"), import("posthog-js/dist/posthog-recorder")])
     .then(([{ default: posthog }]) => {
       posthog.init(settings.key, {
         ...posthogOptions(settings.host),

@@ -129,10 +129,12 @@ export function posthogOptions(host: string) {
     disable_surveys: true,
     disable_web_experiments: true,
     advanced_disable_feature_flags: true,
-    // The recorder is bundled with the app, so no script is fetched from PostHog's CDN.
+    // The recorder (posthog-recorder: rrweb plus the replay logic) is bundled with the app,
+    // so no script is fetched from PostHog's CDN.
     disable_external_dependency_loading: true,
     // Session replay with full masking: every input and every text node, no media.
     disable_session_recording: false,
+    enable_recording_console_log: false,
     session_recording: {
       maskAllInputs: true,
       maskTextSelector: "*",
