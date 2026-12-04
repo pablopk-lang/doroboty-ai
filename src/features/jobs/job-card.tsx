@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Link } from "react-router";
 import { Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { SalaryFact } from "./salary-fact";
 /** Offer row (Ciepły terminal `.ct-offer`, v1.32): avatar · what + where · pay. The title is the link. */
 export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }) {
   const { run } = usePrototype();
+  const posthog = usePostHog();
   return (
     <article className="ct-offer job-offer">
       <CompanyLogo company={job.company} />
@@ -39,7 +41,15 @@ export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }
             size="icon-sm"
             aria-label={`Zapisz ofertę: ${job.title}`}
             aria-pressed={saved}
-            onClick={() => run({ type: "toggle_saved", jobId: job.id })}
+            onClick={() => {
+              if (run({ type: "toggle_saved", jobId: job.id })) {
+                posthog?.capture("job_saved", {
+                  action: saved ? "removed" : "saved",
+                  job_id: job.id,
+                  job_category: job.category,
+                });
+              }
+            }}
           >
             <Bookmark />
           </Button>

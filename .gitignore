@@ -11,3 +11,4 @@ npm-debug.log*
 
 # Instructor course materials: kept locally only, never published
 docs/source/
+.env

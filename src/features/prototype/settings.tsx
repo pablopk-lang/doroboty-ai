@@ -1,9 +1,12 @@
+import { usePostHog } from "@posthog/react";
 import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { usePrototype } from "./store";
+import { currentPerson } from "./model";
 import { serializeState, MAX_IMPORT_BYTES } from "./storage";
 import { PageTitle } from "./shell";
+import { createPostHogLogger } from "@/lib/posthog-logger";
 
 export function downloadText(name: string, text: string, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -17,6 +20,8 @@ export function downloadText(name: string, text: string, type = "application/jso
 }
 export function SettingsPage() {
   const { state, reset, importState, original } = usePrototype();
+  const posthog = usePostHog();
+  const posthogLogger = createPostHogLogger(posthog);
   const [pending, setPending] = useState<"reset" | "import" | null>(null);
   const [raw, setRaw] = useState("");
   const [error, setError] = useState("");
@@ -39,10 +44,33 @@ export function SettingsPage() {
   }
   function confirm() {
     if (pending === "reset") {
+      posthog?.capture("scenario_reset");
+      posthogLogger.info("scenario reset completed", { outcome: "success" });
       reset();
       setMessage("Przywrócono scenariusz początkowy.");
-    } else if (importState(raw)) {
-      setMessage("Dane zostały zaimportowane.");
+    } else {
+      const importedState = importState(raw);
+      if (importedState) {
+        posthog?.capture("scenario_imported");
+        posthogLogger.info("scenario import completed", { outcome: "success" });
+        const previousPerson = currentPerson(state);
+        const importedPerson = currentPerson(importedState);
+        if (previousPerson?.id !== importedPerson?.id) {
+          if (previousPerson) posthog?.reset();
+          if (importedPerson) {
+            posthog?.identify(importedPerson.id, {
+              name: importedPerson.name,
+              role: importedPerson.role,
+            });
+          }
+        } else if (importedPerson) {
+          posthog?.identify(importedPerson.id, {
+            name: importedPerson.name,
+            role: importedPerson.role,
+          });
+        }
+        setMessage("Dane zostały zaimportowane.");
+      }
     }
     setPending(null);
   }
@@ -65,7 +93,10 @@ export function SettingsPage() {
         <div className="ct-actions">
           <Button
             variant="outline"
-            onClick={() => downloadText("doroboty-scenariusz.json", serializeState(state))}
+            onClick={() => {
+              downloadText("doroboty-scenariusz.json", serializeState(state));
+              posthog?.capture("scenario_exported");
+            }}
           >
             Eksportuj dane
           </Button>

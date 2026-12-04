@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MapPin } from "lucide-react";
@@ -96,6 +97,7 @@ function LocalMap({ jobs }: { jobs: JobWithCompany[] }) {
 }
 export function JobsPage() {
   const { state } = usePrototype();
+  const posthog = usePostHog();
   const person = currentPerson(state);
   const [params, setParams] = useSearchParams();
   const filters = parseJobFilters(Object.fromEntries(params));
@@ -145,6 +147,10 @@ export function JobsPage() {
       else next.delete(key);
     }
     setParams(next);
+    posthog?.capture("job_search_submitted", {
+      has_query: Boolean(String(data.get("query") ?? "").trim()),
+      has_location: Boolean(String(data.get("location") ?? "").trim()),
+    });
   }
   const locations = [...new Set(all.flatMap((x) => x.locations))];
   const active = Object.entries(filters).filter(([k, v]) => k !== "page" && v);
@@ -332,6 +338,7 @@ export function JobPage() {
     };
   }, [location.hash, location.key, slug]);
   const { state, run } = usePrototype();
+  const posthog = usePostHog();
   const person = currentPerson(state);
   const job = publishedJobs(state).find((x) => x.slug === slug);
   if (!job) return <NotFound />;
@@ -401,7 +408,15 @@ export function JobPage() {
                     variant="outline"
                     aria-label="Zapisz ofertę"
                     aria-pressed={saved}
-                    onClick={() => run({ type: "toggle_saved", jobId: job.id })}
+                    onClick={() => {
+                      if (run({ type: "toggle_saved", jobId: job.id })) {
+                        posthog?.capture("job_saved", {
+                          action: saved ? "removed" : "saved",
+                          job_id: job.id,
+                          job_category: job.category,
+                        });
+                      }
+                    }}
                   >
                     {saved ? "Zapisana" : "Zapisz ofertę"}
                   </Button>

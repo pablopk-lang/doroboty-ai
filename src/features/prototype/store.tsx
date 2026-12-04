@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { initialState, transition, type Action, type State } from "./model";
+import { usePostHog } from "@posthog/react";
+import { currentPerson, initialState, transition, type Action, type State } from "./model";
 import { STORAGE_KEY, parseState, readState, saveState, type StoragePort } from "./storage";
 function browserStorage(): StoragePort | null {
   try {
@@ -45,7 +46,7 @@ function useStore() {
     try {
       const next = parseState(raw);
       commit(next, true);
-      return true;
+      return next;
     } catch (e) {
       setError((e as Error).message);
       return false;
@@ -86,9 +87,38 @@ function useStore() {
 }
 type Store = ReturnType<typeof useStore>;
 const Context = createContext<Store | null>(null);
+
+function RestoredPersonIdentity() {
+  const posthog = usePostHog();
+  const { state } = usePrototype();
+  const restoredPerson = useRef(currentPerson(state)).current;
+
+  useEffect(() => {
+    if (restoredPerson) {
+      posthog?.identify(restoredPerson.id, {
+        name: restoredPerson.name,
+        role: restoredPerson.role,
+      });
+    }
+  }, [posthog, restoredPerson]);
+
+  return null;
+}
+
 export function PrototypeProvider({ children }: { children: ReactNode }) {
   const store = useStore();
-  return <Context.Provider value={store}>{children}</Context.Provider>;
+  const posthog = usePostHog();
+  const reset = () => {
+    if (currentPerson(store.state)) posthog?.reset();
+    store.reset();
+  };
+
+  return (
+    <Context.Provider value={{ ...store, reset }}>
+      <RestoredPersonIdentity />
+      {children}
+    </Context.Provider>
+  );
 }
 export function usePrototype() {
   const store = useContext(Context);

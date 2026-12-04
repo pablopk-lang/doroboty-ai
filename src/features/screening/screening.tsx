@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import {
@@ -405,6 +406,7 @@ function ContributionSteps({ application }: { application: Application }) {
 
 function DecisionStep({ application }: { application: Application }) {
   const { run } = usePrototype();
+  const posthog = usePostHog();
   const [note, setNote] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -430,6 +432,12 @@ function DecisionStep({ application }: { application: Application }) {
       if (!ok) return;
     }
     const after = decisionOf(path.at(-1)!);
+    posthog?.capture("application_stage_changed", {
+      application_id: application.id,
+      from_stage: application.stage,
+      to_stage: path.at(-1),
+      transition_count: path.length,
+    });
     setNote("");
     setAnnouncement(`Zapisano: ${after?.label ?? stageLabels[path.at(-1)!]}.`);
     pendingFocus.current = true;

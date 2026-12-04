@@ -1,5 +1,7 @@
+import { usePostHog } from "@posthog/react";
 import { PageTitle } from "./shell";
 export function CasePage() {
+  const posthog = usePostHog();
   return (
     <>
       <PageTitle>Materiały case study</PageTitle>
@@ -24,6 +26,7 @@ export function CasePage() {
             className="ct-btn ct-btn--primary"
             href={`${import.meta.env.BASE_URL}case/baseline.csv`}
             download
+            onClick={() => posthog?.capture("case_baseline_downloaded")}
           >
             <span>Pobierz dane etapu początkowego</span>
             <span aria-hidden="true">↓</span>

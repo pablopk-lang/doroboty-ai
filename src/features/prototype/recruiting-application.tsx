@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,6 +8,7 @@ import { usePrototype } from "./store";
 
 export function RecruitingApplication({ application }: { application: Application }) {
   const { state, run } = usePrototype();
+  const posthog = usePostHog();
   const [note, setNote] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -41,6 +43,11 @@ export function RecruitingApplication({ application }: { application: Applicatio
                     variant={index === 0 && stage !== "rejected" ? "default" : "outline"}
                     onClick={() => {
                       if (run({ type: "stage", applicationId: application.id, stage, note })) {
+                        posthog?.capture("application_stage_changed", {
+                          application_id: application.id,
+                          from_stage: application.stage,
+                          to_stage: stage,
+                        });
                         setNote("");
                         setAnnouncement(`Zapisano etap: ${stageLabels[stage]}.`);
                         pendingFocus.current = true;
