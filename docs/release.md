@@ -40,9 +40,10 @@ Chosen by the owner on 2026-12-03. Facts below were checked against the Vercel d
 
 ## Deployments
 
-| Date       | Address                              | Commit             | Smoke check |
-| ---------- | ------------------------------------ | ------------------ | ----------- |
-| 2026-12-03 | https://doroboty-ai-seven.vercel.app | `33d45d7` (`main`) | 9/9 passed  |
+| Date       | Address                              | Commit             | Smoke check                                                        |
+| ---------- | ------------------------------------ | ------------------ | ------------------------------------------------------------------ |
+| 2026-12-03 | https://doroboty-ai-seven.vercel.app | `33d45d7` (`main`) | 9/9 passed                                                         |
+| 2026-12-04 | https://doroboty-ai-seven.vercel.app | `098deea` (`main`) | Analytics checks (points 8 and 10) passed; other points not re-run |
 
 The Vercel project `doroboty-ai` (account "pablopk-5910's projects", Hobby) is linked to `pablopk-lang/doroboty-ai`: pushes to `main` deploy to production and pull requests get preview addresses. Settings were set explicitly: Framework Preset Vite, Build Command `npm run build`, Output Directory `dist`, Node.js 24.x, no environment variables, no `vercel.json` and no rewrites. The build log shows the clone of `main` @ `33d45d7`, `tsc --noEmit && vite build` and no errors.
 
@@ -59,6 +60,13 @@ Smoke check of 2026-12-03 (22:36–22:38 UTC) in a fresh browser session with em
 7. Pass. "Eksportuj dane" produces `doroboty-scenariusz.json` (`application/json`, about 100 KB, valid JSON that includes the test application). The check captured the file in the page rather than saving it to disk.
 8. Pass. Every request and every loaded resource used `https://doroboty-ai-seven.vercel.app`; there were no external hosts.
 9. Pass. HTTPS with a valid `*.vercel.app` certificate (Google Trust Services, valid until 2027-01-29); plain HTTP redirects to HTTPS with 308.
+
+Analytics check of 2026-12-04 (Q4.3) on `098deea`, with `VITE_POSTHOG_KEY` set for Production only, in a fresh browser session:
+
+- Before answering the banner: no requests outside the deployed address.
+- 20:54:32 Europe/Warsaw (19:54:32 UTC): "Zgadzam się", then "Zobacz oferty" on `/#/`. PostHog answered 200 to `eu-assets.i.posthog.com/array/<key>/config`, `eu.i.posthog.com/e/`, `/i/v0/e/` and `/s/` (replay); no other hosts.
+- The owner confirmed `Pageview` and `Autocapture` from `https://doroboty-ai-seven.vercel.app` in PostHog → Activity → Live.
+- The first analytics deployment (`ec820e0`, 2026-12-04 19:23 UTC) sent events that PostHog rejected with 400 (the event timestamp was broken by the URL scrub); `098deea` fixed it.
 
 ## Roll back to the previous version
 
