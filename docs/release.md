@@ -101,7 +101,7 @@ Added in Q4.3 (owner decisions 2026-12-04): PostHog Cloud EU, consent banner, se
 - PostHog project in the EU region (`eu.posthog.com`). Copy the project API key from Settings → Project → General.
 - Vercel → Project → Settings → Environment Variables: `VITE_POSTHOG_KEY` = the `phc_…` key, environment **Production** only, so preview deployments have no analytics. Then redeploy production (Deployments → ⋮ → Redeploy) because Vite reads the key at build time.
 - Session replay starts only when it is also enabled in PostHog (Settings → Session replay). The app's masking settings (all inputs, all text, media blocked) take precedence over the project's "Privacy and masking" settings.
-- Recommended in PostHog project settings: "Discard client IP data", so IP addresses are not stored. Until it is on, the privacy page says PostHog may derive an approximate location from the IP address.
+- PostHog project settings: "Discard client IP data" is on (owner, 2026-12-05), so IP addresses are not stored with events. PostHog still receives the IP and its GeoIP step derives country and city before the IP is dropped; the privacy page says exactly this. To drop location as well, disable the GeoIP transformation in the PostHog project (its transformations list) and update the privacy page.
 - To turn analytics off: delete `VITE_POSTHOG_KEY` in Vercel and redeploy. The banner and the library disappear; stored consent choices stay harmless.
 
 ## Audience

@@ -165,10 +165,11 @@ export function PrivacyPage() {
         </p>
         <p>
           PostHog otrzymuje też standardowe dane techniczne: typ przeglądarki, systemu i urządzenia,
-          rozmiar ekranu, adres strony odsyłającej oraz adres IP, z którego może wyznaczyć
-          przybliżoną lokalizację. Po zgodzie strona zapisuje w pamięci przeglądarki losowy
-          identyfikator, żeby połączyć zdarzenia z kolejnych wizyt w tej przeglądarce. Nie używamy
-          cookies. Nie łączymy zdarzeń z imieniem ani adresem e-mail.
+          rozmiar ekranu i adres strony odsyłającej. Dostaje też adres IP połączenia, ale go nie
+          zapisuje: przed usunięciem wyznacza z niego tylko przybliżoną lokalizację (kraj, miasto).
+          Po zgodzie strona zapisuje w pamięci przeglądarki losowy identyfikator, żeby połączyć
+          zdarzenia z kolejnych wizyt w tej przeglądarce. Nie używamy cookies. Nie łączymy zdarzeń z
+          imieniem ani adresem e-mail.
         </p>
         <p>
           Bez zgody biblioteka PostHog nie jest wczytywana i nic nie jest wysyłane. Zgodę możesz
