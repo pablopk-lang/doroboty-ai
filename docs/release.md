@@ -1,6 +1,6 @@
 # Release plan
 
-The prototype is a static site: Vite builds HTML, JavaScript, CSS, fonts, PDFs and images into `dist/`. It has no server, database, accounts, secrets or runtime requests. Every visitor's scenario stays in their own browser (localStorage).
+The prototype is a static site: Vite builds HTML, JavaScript, CSS, fonts, PDFs and images into `dist/`. It has no server, database, accounts or secrets. Every visitor's scenario stays in their own browser (localStorage). The only requests outside the site are PostHog analytics, and only after the visitor agrees in the consent banner (FEATURES SYS-03).
 
 ## Build a specific version
 
@@ -9,7 +9,7 @@ The prototype is a static site: Vite builds HTML, JavaScript, CSS, fonts, PDFs a
 3. Run `./scripts/verify` (CI does the same on every push to `main`).
 4. Run `npm run build`. Publish the contents of `dist/` as static files.
 
-Hosting settings: build command `npm run build`, output directory `dist`, no environment variables. Routes use `#`, so no server rewrite rules are needed. `vite.config.ts` uses `base: "./"`, so the site also works under a sub-path (for example GitHub Pages).
+Hosting settings: build command `npm run build`, output directory `dist`. Environment variables (read at build time, so a change needs a new deployment): `VITE_POSTHOG_KEY`, the PostHog project API key (`phc_…`, public by design), and optionally `VITE_POSTHOG_HOST` (default `https://eu.i.posthog.com`). Without the key the build has no analytics and no consent banner. Routes use `#`, so no server rewrite rules are needed. `vite.config.ts` uses `base: "./"`, so the site also works under a sub-path (for example GitHub Pages).
 
 ## Smoke check right after publishing
 
@@ -22,8 +22,9 @@ Open the deployed address in a private browser window and record the address, co
 5. The CV PDF in the profile downloads and opens.
 6. "Wejdź jako Tomasz Zieliński" → "Kandydaci" lists candidates and a candidate detail opens.
 7. Settings → "Eksportuj dane" downloads a JSON file.
-8. The network panel shows requests only to the deployed address (no external hosts).
+8. Before answering the consent banner, the network panel shows requests only to the deployed address. After "Zgadzam się", the only other hosts are `eu.i.posthog.com` and `eu-assets.i.posthog.com`. After "Wycofaj zgodę" on the privacy page, no further PostHog requests appear.
 9. The address uses HTTPS and the certificate is valid.
+10. With consent given, PostHog → Activity → Live shows a `Pageview` and an `Autocapture` click from the deployed address.
 
 If any step fails, roll back (below) and record what failed.
 
@@ -31,11 +32,11 @@ If any step fails, roll back (below) and record what failed.
 
 Chosen by the owner on 2026-12-03. Facts below were checked against the Vercel documentation on that date ([Instant Rollback](https://vercel.com/docs/instant-rollback), [Hobby plan](https://vercel.com/docs/plans/hobby), [limits](https://vercel.com/docs/limits), [notifications](https://vercel.com/docs/notifications)).
 
-- Project settings: Framework Preset Vite, Build Command `npm run build`, Output Directory `dist`, no environment variables. Set them explicitly rather than relying on detection, and confirm the Node.js version setting is 24.x.
+- Project settings: Framework Preset Vite, Build Command `npm run build`, Output Directory `dist`, environment variable `VITE_POSTHOG_KEY` for Production only (see "Analytics" below). Set them explicitly rather than relying on detection, and confirm the Node.js version setting is 24.x.
 - Do not add a rewrite to `/index.html`: routes use `#`, so every address is served by `index.html` already.
 - Production deploys come from the `main` branch; pull requests get preview addresses.
 - Hobby includes 100 GB Fast Data Transfer and 1,000,000 CDN requests per month and allows 100 MB per static upload. The build is about 15 MB and a first visit downloads about 1 MB. When a Hobby limit is exceeded, the feature stops until the 30-day cycle ends; the Hobby pages list no overage charges.
-- Who may use Hobby (checked 2026-12-03): the [Terms of Service](https://vercel.com/legal/terms), section 4 "Hobby Plan" (last updated 2026-10-19), limit Hobby to "personal or non-commercial use" and let Vercel disable or remove Hobby deployments at its discretion. The [Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) (last updated 2026-11-12) list static sites and single page applications as examples of fair use. This prototype is a free, non-commercial course project with no ads, payments or data collection, so it fits Hobby. Revisit this if the site starts serving a business (paid use, a client, promotion of a company).
+- Who may use Hobby (checked 2026-12-03): the [Terms of Service](https://vercel.com/legal/terms), section 4 "Hobby Plan" (last updated 2026-10-19), limit Hobby to "personal or non-commercial use" and let Vercel disable or remove Hobby deployments at its discretion. The [Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) (last updated 2026-11-12) list static sites and single page applications as examples of fair use. This prototype is a free, non-commercial course project with no ads or payments; its only data collection is consented, anonymous product analytics (SYS-03). It fits Hobby. Revisit this if the site starts serving a business (paid use, a client, promotion of a company).
 
 ## Deployments
 
@@ -83,7 +84,17 @@ Visitors' saved scenarios stay in their browsers; a rollback does not delete the
 
 ## Errors and monitoring
 
-The app sends no telemetry by design (privacy page, FEATURES SYS-03). Errors are found through the post-release smoke check, the Vercel deployment list and build logs, and reports from testers. Vercel emails the deployment's creator about failed deployments by default (My Notifications → Deployment Failures). A static site has no runtime function logs, so a broken page after a successful deployment is found only by the smoke check or by testers. The project owner responds to outages (decided 2026-12-03) and learns about failed deployments from Vercel's e-mail; keep Deployment Failures e-mails enabled for the owner's Vercel account.
+PostHog analytics (FEATURES SYS-03) record consented usage, not errors: exception capture is off. Errors are found through the post-release smoke check, the Vercel deployment list and build logs, and reports from testers. Vercel emails the deployment's creator about failed deployments by default (My Notifications → Deployment Failures). A static site has no runtime function logs, so a broken page after a successful deployment is found only by the smoke check or by testers. The project owner responds to outages (decided 2026-12-03) and learns about failed deployments from Vercel's e-mail; keep Deployment Failures e-mails enabled for the owner's Vercel account.
+
+## Analytics (PostHog)
+
+Added in Q4.3 (owner decisions 2026-12-04): PostHog Cloud EU, consent banner, session replay with full masking. Details and limits are in FEATURES SYS-03 and on the privacy page.
+
+- PostHog project in the EU region (`eu.posthog.com`). Copy the project API key from Settings → Project → General.
+- Vercel → Project → Settings → Environment Variables: `VITE_POSTHOG_KEY` = the `phc_…` key, environment **Production** only, so preview deployments have no analytics. Then redeploy production (Deployments → ⋮ → Redeploy) because Vite reads the key at build time.
+- Session replay starts only when it is also enabled in PostHog (Settings → Session replay). The app's masking settings (all inputs, all text, media blocked) take precedence over the project's "Privacy and masking" settings.
+- Recommended in PostHog project settings: "Discard client IP data", so IP addresses are not stored. Until it is on, the privacy page says PostHog may derive an approximate location from the IP address.
+- To turn analytics off: delete `VITE_POSTHOG_KEY` in Vercel and redeploy. The banner and the library disappear; stored consent choices stay harmless.
 
 ## Audience
 
