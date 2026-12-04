@@ -77,10 +77,18 @@ export function stripHashQuery(value: string): string {
   return value.replace(HASH_QUERY, "$1");
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== "object") return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+/* Copies only strings, arrays and plain objects; Dates and other objects are kept as they are
+   (PostHog sends the event timestamp as a Date). */
 export function scrubHashQueries<T>(value: T): T {
   if (typeof value === "string") return stripHashQuery(value) as T;
   if (Array.isArray(value)) return value.map((item) => scrubHashQueries(item)) as T;
-  if (value && typeof value === "object") {
+  if (isPlainObject(value)) {
     const out: Record<string, unknown> = {};
     for (const [key, item] of Object.entries(value)) out[key] = scrubHashQueries(item);
     return out as T;
