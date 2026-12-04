@@ -97,6 +97,19 @@ describe("analytics privacy", () => {
       },
     });
   });
+  it("keeps the event timestamp and other non-plain objects intact", () => {
+    const timestamp = new Date("2026-12-04T19:23:44.081Z");
+    const bytes = new Uint8Array([1, 2, 3]);
+    const event = scrubHashQueries({
+      event: "$pageview",
+      timestamp,
+      properties: { $current_url: "https://example.test/#/oferty?q=x", bytes },
+    });
+    expect(event.timestamp).toBe(timestamp);
+    expect(event.properties.bytes).toBe(bytes);
+    expect(JSON.parse(JSON.stringify(event)).timestamp).toBe("2026-12-04T19:23:44.081Z");
+    expect(event.properties.$current_url).toBe("https://example.test/#/oferty");
+  });
   it("captures clicks without text and records sessions fully masked", () => {
     const options = posthogOptions(DEFAULT_POSTHOG_HOST);
     expect(options.api_host).toBe("https://eu.i.posthog.com");
