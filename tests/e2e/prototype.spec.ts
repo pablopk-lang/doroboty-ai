@@ -347,6 +347,21 @@ test("map, hash deep links and unknown records work without external requests", 
   await page.goto("/#/oferty/missing");
   await expect(page.getByRole("heading", { name: "Nie znaleziono strony" })).toBeVisible();
 });
+test("analytics stay off in a build without a PostHog key", async ({ page }) => {
+  // CI and local builds have no VITE_POSTHOG_KEY (SYS-03): no consent banner, no PostHog
+  // library and no requests outside the site.
+  const external: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith("http://127.0.0.1:3106")) external.push(r.url());
+  });
+  await page.goto("/#/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Analityka" })).toHaveCount(0);
+  await page.goto("/#/polityka-prywatnosci");
+  await expect(page.getByRole("heading", { name: "Analityka" })).toBeVisible();
+  await expect(page.getByText("W tej wersji strony analityka jest wyłączona.")).toBeVisible();
+  expect(external).toEqual([]);
+});
 test("mobile navigation, dark Ciepły terminal appearance and keyboard person selection", async ({
   page,
 }) => {

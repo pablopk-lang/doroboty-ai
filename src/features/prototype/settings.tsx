@@ -4,6 +4,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { usePrototype } from "./store";
 import { serializeState, MAX_IMPORT_BYTES } from "./storage";
 import { PageTitle } from "./shell";
+import { ConsentControls } from "@/features/analytics/consent";
 
 export function downloadText(name: string, text: string, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -145,14 +146,35 @@ export function PrivacyPage() {
           ani poufnych informacji.
         </p>
         <p>
-          Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki. Aplikacja nie wysyła
-          ich do bazy, dostawcy AI ani systemu analitycznego. Plik eksportu zawiera cały lokalny
-          scenariusz, w tym notatki.
+          Profile, CV, aplikacje, notatki i ustawienia pozostają w pamięci tej przeglądarki.
+          Aplikacja nie wysyła ich do bazy, dostawcy AI ani systemu analitycznego. Plik eksportu
+          zawiera cały lokalny scenariusz, w tym notatki.
         </p>
         <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>
+        <h2>Analityka</h2>
+        <p>
+          Tylko jeśli się zgodzisz, strona wysyła do PostHog Cloud EU (serwery w Unii Europejskiej)
+          informacje o tym, jak używasz prototypu: odsłony stron, kliknięcia i nagranie sesji.
+          Nagranie ma zamaskowany cały tekst i wszystkie pola formularzy, a obrazy są w nim
+          zablokowane. Kliknięcia nie zawierają tekstu przycisków ani linków. Z adresów stron
+          usuwamy wyszukiwane frazy i filtry. Nie wysyłamy treści, które wpisujesz, ani danych
+          profilu, CV czy aplikacji.
+        </p>
+        <p>
+          PostHog otrzymuje też standardowe dane techniczne: typ przeglądarki, systemu i urządzenia,
+          rozmiar ekranu, adres strony odsyłającej oraz adres IP, z którego może wyznaczyć
+          przybliżoną lokalizację. Po zgodzie strona zapisuje w pamięci przeglądarki losowy
+          identyfikator, żeby połączyć zdarzenia z kolejnych wizyt w tej przeglądarce. Nie używamy
+          cookies. Nie łączymy zdarzeń z imieniem ani adresem e-mail.
+        </p>
+        <p>
+          Bez zgody biblioteka PostHog nie jest wczytywana i nic nie jest wysyłane. Zgodę możesz
+          wycofać tutaj w każdej chwili; wtedy usuwamy identyfikator z przeglądarki.
+        </p>
+        <ConsentControls />
       </div>
     </section>
   );

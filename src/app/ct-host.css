@@ -788,3 +788,21 @@ h3 {
   margin: 6px 0 0;
   max-width: 68ch;
 }
+
+/* ---------- analytics consent (SYS-03): a .ct-notice pinned to the bottom until the visitor
+   chooses; above the app bar, below toasts and dialogs. Both answers are equal outline buttons. */
+.analytics-consent {
+  position: fixed;
+  left: 50%;
+  bottom: var(--ct-s5);
+  transform: translateX(-50%);
+  z-index: 45;
+  width: min(720px, calc(100vw - 32px));
+}
+.analytics-consent h2.ct-label {
+  margin: 0 0 4px;
+}
+.analytics-consent__controls {
+  align-items: center;
+  gap: var(--ct-s3);
+}
